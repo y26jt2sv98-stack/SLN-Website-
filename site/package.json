@@ -1,0 +1,15 @@
+{
+  "name": "sln-website",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "astro": "^7.5.1"
+  },
+  "private": true
+}

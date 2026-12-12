@@ -1,0 +1,126 @@
+---
+import { primaryNav, getInvolved } from '../data/site';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const current = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="hdr__logo" href="/" aria-label="Student Leadership Network, home">
+      <img src="/brand/sln-logo.svg" alt="" width="102" height="45" />
+    </a>
+
+    <nav class="hdr__nav" aria-label="Primary">
+      <ul role="list">
+        {primaryNav.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <a class="btn btn--sm hdr__cta" href={getInvolved.href}>{getInvolved.label}</a>
+
+    <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" id="menubtn">
+      <span class="hdr__bars" aria-hidden="true"><i></i><i></i></span>
+      <span class="vh">Menu</span>
+    </button>
+  </div>
+
+  <div class="menu" id="menu" hidden>
+    <nav class="wrap" aria-label="Primary">
+      <ul role="list">
+        {primaryNav.map((item) => (
+          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn menu__cta" href={getInvolved.href}>{getInvolved.label}</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const hdr = document.getElementById('hdr')!;
+  const btn = document.getElementById('menubtn')!;
+  const menu = document.getElementById('menu')!;
+
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 4);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    btn.setAttribute('aria-expanded', String(open));
+    document.documentElement.classList.toggle('menu-open', open);
+    if (open) {
+      menu.hidden = false;
+      requestAnimationFrame(() => menu.classList.add('is-open'));
+      (menu.querySelector('a') as HTMLElement | null)?.focus();
+    } else {
+      menu.classList.remove('is-open');
+      setTimeout(() => { if (btn.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 260);
+    }
+  };
+  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+  window.matchMedia('(min-width: 1000px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+</script>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255, 255, 255, 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s var(--ease);
+  }
+  :global(.hdr.is-scrolled), :global(.menu-open) .hdr { border-bottom-color: var(--line); }
+  .hdr__in { display: flex; align-items: center; gap: 40px; height: var(--nav-h); }
+  .hdr__logo { flex: none; display: block; border-radius: 6px; }
+  .hdr__logo img { width: 102px; height: auto; }
+
+  .hdr__nav { margin-left: auto; }
+  .hdr__nav ul { display: flex; gap: 34px; margin: 0; }
+  .hdr__nav a {
+    font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.006em;
+    text-decoration: none; color: var(--ink-2);
+    padding-block: 8px; transition: color 0.15s var(--ease);
+  }
+  .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--ink); }
+  .hdr__cta { flex: none; }
+
+  .hdr__menu { display: none; }
+
+  .menu { display: none; }
+
+  @media (max-width: 999px) {
+    .hdr__nav, .hdr__cta { display: none; }
+    .hdr__menu {
+      display: grid; place-items: center; margin-left: auto;
+      width: 44px; height: 44px; margin-right: -10px;
+      background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); border-radius: 8px;
+    }
+    .hdr__bars { display: grid; gap: 6px; width: 20px; }
+    .hdr__bars i { display: block; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 0.25s var(--ease); }
+    .hdr__menu[aria-expanded='true'] .hdr__bars i:first-child { transform: translateY(3.75px) rotate(45deg); }
+    .hdr__menu[aria-expanded='true'] .hdr__bars i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+    .menu {
+      display: block; position: fixed; inset: var(--nav-h) 0 0 0; z-index: 49;
+      background: var(--white); overflow-y: auto;
+      opacity: 0; transform: translateY(-8px);
+      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
+    }
+    .menu[hidden] { display: none; }
+    :global(.menu.is-open) { opacity: 1; transform: none; }
+    .menu ul { margin: 0; padding-top: 12px; }
+    .menu li { border-bottom: 1px solid var(--line); }
+    .menu li a {
+      display: block; padding: 18px 0; text-decoration: none;
+      font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em;
+    }
+    .menu li a[aria-current='page'] { color: var(--blue); }
+    .menu__cta { margin-top: 32px; width: 100%; }
+    :global(html.menu-open) { overflow: hidden; }
+  }
+</style>

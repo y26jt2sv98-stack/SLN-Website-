@@ -1,0 +1,446 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import techImg from '../assets/photos/developer-blue.webp';
+import heroImg from '../assets/photos/crowd-day-2800.webp';
+import WorldMap from '../components/WorldMap.astro';
+import { branches, branchCountries, inWords, targets2030 } from '../data/site';
+
+import impactImg from '../assets/photos/br-how-1600.webp';
+import communityImg from '../assets/photos/cm-join-1600.webp';
+import advocacyImg from '../assets/photos/ad-wait-1600.webp';
+import horizonImg from '../assets/photos/br-start-2400.webp';
+import youngImg from '../assets/photos/cm-go-1800.webp';
+import proImg from '../assets/photos/ad-listen-1800.webp';
+import orgImg from '../assets/photos/rt-org-1600.webp';
+
+const cityImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/cities/*.webp', { eager: true });
+const cityImg = (key: string) => cityImgs[`../assets/photos/cities/${key === 'chennai' ? 'india' : key}.webp`]?.default;
+
+const audiences = [
+  { title: 'I’m a young person', text: 'Join the community, volunteer on projects, lead a branch or help build the organisation itself.', cta: 'Find your way in', href: '/get-involved#young-people', img: youngImg,
+    alt: 'A young man leading a session, speaking to a room of young people.' },
+  { title: 'I’m a professional', text: 'Mentor, advise or open a door. Share what you have learned and help young people go further.', cta: 'Support young leaders', href: '/get-involved#professionals', img: proImg,
+    alt: 'A professional woman in conversation with a young man, taking notes.' },
+  { title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies. Partner with us to create real opportunities.', cta: 'Partner with SLN', href: '/partnerships', img: orgImg,
+    alt: 'A team meeting around a long table in an office.' },
+];
+
+const capitalise = (t: string) => t[0].toUpperCase() + t.slice(1);
+const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/photos/team/*.webp', { eager: true })).map((m) => m.default);
+const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const };
+---
+<Base
+  title="Student Leadership Network | A generation of change"
+  description="An international movement of young people shaping the society they live in. Entirely youth-led, with branches in the United Kingdom, India, Pakistan and China."
+>
+  <!-- 1. Opening -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__photo">
+      <Picture src={heroImg} {...img} widths={[1000, 1600, 2200, 2800]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
+    </div>
+    <div class="wrap hero__text">
+      <h1 id="hero-title" class="hero__title">A generation<br /> of change.</h1>
+      <p class="hero__sub">An international movement of young people shaping the society they live in.</p>
+      <div class="hero__actions"><a class="btn btn--lg btn--white" href="/about">Discover SLN</a><a class="btn btn--lg btn--outline" href="/get-involved">Join SLN</a></div>
+    </div>
+  </section>
+
+  <!-- 2. Conviction, with the advocacy film -->
+  <section class="belief" aria-labelledby="belief-title">
+    <div class="wrap belief__grid">
+      <div class="belief__in" data-reveal>
+        <div>
+          <h2 id="belief-title" class="belief__title">Don&rsquo;t wait until<br /> you&rsquo;re ready. <span class="belief__key">Start now.</span></h2>
+        </div>
+        <div class="belief__body">
+          <p>The Student Leadership Network is an entirely youth-led international nonprofit, founded on the belief that age should not be an unnecessary barrier to ambition, responsibility or contribution.</p>
+          <p>Our mission is to engage young people in meaningful community action, build genuine communities and change the culture surrounding youth leadership.</p>
+          <p>We believe society should encourage initiative, trust young people with meaningful responsibility and recognise the contribution they are capable of making today.</p>
+        </div>
+        <div class="belief__foot">
+          <a class="btn btn--lg btn--black belief__btn" href="/advocacy">Our advocacy</a>
+        </div>
+      </div>
+      <div class="film belief__film" data-reveal>
+        <video class="film__video" src="/video/sln-advocacy.mp4" poster="/video/sln-advocacy-poster.jpg"
+          muted loop playsinline preload="metadata" aria-label="SLN advocacy film"></video>
+        <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. What we do: three photo cards -->
+  <section class="pillars" aria-labelledby="pillars-title">
+    <div class="wrap pillars__wrap">
+      <div class="pillars__head" data-reveal>
+        <h2 id="pillars-title">What we do.</h2>
+        <p class="pillars__sub">Impact. Community. Culture.</p>
+      </div>
+      <ul role="list" class="pillars__grid" data-reveal>
+        <li class="pillar"><a href="/impact">
+          <Picture src={impactImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 50% 50%" alt="Seen from above, a team of young people working around a table covered in notes, laptops and colour swatches." />
+          <div class="pillar__label"><h3 class="pillar__title">Impact</h3><p class="pillar__line">Young people leading projects that serve their communities.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
+        </a></li>
+        <li class="pillar"><a href="/community">
+          <Picture src={communityImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 50% 30%" alt="Five young friends laughing and posing together for a photo in a park." />
+          <div class="pillar__label"><h3 class="pillar__title">Community</h3><p class="pillar__line">Meaningful relationships, shared experiences and a real sense of belonging.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
+        </a></li>
+        <li class="pillar"><a href="/advocacy">
+          <Picture src={advocacyImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 30% 50%" alt="A young woman sitting on a bench in a long, sunlit corridor of an old building." />
+          <div class="pillar__label"><h3 class="pillar__title">Culture</h3><p class="pillar__line">Changing how society understands and encourages youth leadership.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Technology -->
+  <section class="tech" aria-labelledby="tech-title">
+    <div class="wrap tech__grid">
+    <div class="film tech__film" data-reveal>
+      <video class="film__video tech__video" src="/video/sln-technology.mp4" poster="/video/sln-technology-poster.jpg"
+        muted loop playsinline preload="metadata" aria-label="SLN technology film"></video>
+      <button class="film__sound tech__sound" type="button" aria-pressed="false">Sound on</button>
+    </div>
+    <div class="tech__in" data-reveal>
+      <h2 id="tech-title" class="tech__title">Technology for the public good.</h2>
+      <p class="tech__lead">We are developing digital products intended to be free for charities and nonprofits across the United Kingdom.</p>
+      <a class="btn btn--lg btn--white tech__link" href="/technology">Our technology</a>
+      <div class="tech__img">
+        <Picture src={techImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 50vw, 100vw"
+          alt="A young developer writing code at a desk with several screens, lit in blue." />
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- 5. Branches: one screen -->
+  <section class="branches" aria-labelledby="branches-title">
+    <div class="wrap branches__grid">
+      <div class="branches__intro" data-reveal>
+        <h2 id="branches-title">Branches</h2>
+        <p class="branches__sub">Locally led.<br /> Globally coordinated.</p>
+        <p class="branches__lead">Every community is different. Our branches are run by young people who decide what their own community needs, backed by an international network.</p>
+        <p class="branches__count"><strong>{capitalise(inWords(branches.length))} branches</strong> in {inWords(branchCountries.length)} countries</p>
+        <a class="btn branches__btn" href="/branches">Discover our branches</a>
+      </div>
+      <ul role="list" class="cities" data-reveal>
+        {branches.map((b) => {
+          const src = cityImg(b.key);
+          return (
+            <li class="city">
+              {src && <Picture src={src} {...img} widths={[400, 700]} sizes="(min-width: 900px) 18vw, (min-width: 560px) 33vw, 50vw" alt="" />}
+              <div class="city__label"><h3 class="city__name">{b.name}</h3><p class="city__country">{b.note ?? b.country}</p></div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Project 2030 -->
+  <section class="p2030" aria-labelledby="p2030-title">
+    <div class="p2030__stage">
+      <div class="wrap p2030__top">
+        <p class="p2030__name" aria-hidden="true">Project 2030</p>
+        <h2 id="p2030-title" class="p2030__title"><span class="vh">Project 2030. </span>Building for generations to come.</h2>
+        <a class="btn btn--lg btn--white p2030__cta" href="/project-2030">Explore Project 2030</a>
+      </div>
+      <div class="p2030__map">
+        <WorldMap />
+      </div>
+      <div class="wrap p2030__targets">
+        <p class="p2030__tlabel">2030 targets</p>
+        <ul role="list" class="p2030__stats">
+          {targets2030.map((t) => <li><strong>{t.value}</strong>{t.label}</li>)}
+        </ul>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 6a. Team -->
+  <section class="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="team__head" data-reveal>
+        <div>
+          <div class="team__title"><h2 id="team-title">Our team</h2><a class="btn btn--black" href="/leadership">Leadership team</a></div>
+          <p class="team__lead">Led by young people at every level.</p>
+        </div>
+        <div class="team__side">
+          <p>From international leadership to the teams that run each branch, SLN is built by the people it serves.</p>
+          <div class="team__actions">
+            <a class="btn" href="/join-our-team">Join our team</a>
+          </div>
+        </div>
+      </div>
+      <ul role="list" class="faces" data-reveal aria-label="Members of the SLN team">
+        {teamPhotos.map((src) => (
+          <li class="face"><Picture src={src} {...img} widths={[240, 400]} sizes="(min-width: 900px) 18vw, 45vw" alt="Portrait of a member of the SLN team" /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6b. Statement over a photo -->
+  <section class="today" aria-labelledby="today-title">
+    <Picture src={horizonImg} {...img} widths={[1000, 1600, 2400]} sizes="100vw" alt="Four young people at a railing, looking out over a city in the hills." />
+    <div class="wrap today__in" data-reveal>
+      <h2 id="today-title" class="today__title">Changing Lives Together</h2>
+    </div>
+  </section>
+
+  <!-- 7. Get involved -->
+  <section class="sec join" aria-labelledby="join-title">
+    <div class="wrap">
+      <header class="join__head" data-reveal>
+        <h2 id="join-title">Be part of the movement.</h2>
+        <p class="lead">There is more than one way to be part of SLN. Find yours.</p>
+      </header>
+      <ul role="list" class="paths">
+        {audiences.map((a) => (
+          <li class="path" data-reveal>
+            <a href={a.href}>
+              <div class="path__img"><Picture src={a.img} {...img} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 100vw" alt={a.alt} /></div>
+              <div class="path__body">
+                <h3 class="path__title">{a.title}</h3>
+                <p class="path__text">{a.text}</p>
+                <span class="btn btn--line path__btn">{a.cta}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="join__all" data-reveal><a class="btn btn--lg" href="/get-involved">Get involved</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- 1. Opening: the Earth at night, simple text ---------- */
+  .hero { position: relative; height: calc(100svh - var(--nav-h)); min-height: 620px; max-height: 1100px; background: #000; color: #fff; text-align: center; overflow: hidden; display: flex; flex-direction: column; }
+  .hero__text { position: relative; z-index: 2; margin-block: auto; padding-block: 24px; }
+  .hero__photo { position: absolute; inset: 0; overflow: hidden; }
+  .hero__photo :global(picture), .hero__photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,0.55), rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.3)); }
+  .hero__title { font-size: clamp(3.25rem, min(8.4vw, 13vh), 8.5rem); letter-spacing: -0.045em; line-height: 0.94; color: #fff; }
+  .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); color: rgba(255,255,255,0.9); max-width: 30ch; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
+  .hero__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 699px) { .hero { min-height: 600px; } .hero__photo :global(img) { object-position: 50% 55%; } }
+  :global(.btn--lg) { min-height: 54px; padding-inline: 30px; font-size: 1.0625rem; }
+  :global(.btn--white) { background: #fff; color: var(--ink); }
+  :global(.btn--white:hover) { background: #e8e8ed; color: var(--ink); }
+  :global(.btn--outline) { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.9); }
+  :global(.btn--outline:hover) { background: rgba(255,255,255,0.14); color: #fff; }
+  @media (max-width: 699px) {
+  }
+
+  /* ---------- 2. Conviction ---------- */
+  .belief { background: #fff; padding-block: clamp(40px, 5vh, 64px); }
+  .belief__grid { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: clamp(40px, 6vw, 96px); }
+  .belief__in { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(24px, 3.5vh, 40px); }
+  .belief__in { container-type: inline-size; }
+  .belief__title { font-size: clamp(2.25rem, 10.5cqi, 7rem); letter-spacing: -0.05em; line-height: 0.98; }
+  .belief__body { display: grid; gap: 0.8em; color: var(--ink-2); font-size: clamp(1.0625rem, min(1.8vw, 2.9vh), 1.75rem); line-height: 1.32; letter-spacing: -0.018em; font-weight: 500; }
+  .belief__body p { margin: 0; }
+  .belief__key { color: var(--muted); }
+  .belief__btn { margin-top: 0; }
+  .film { position: relative; height: min(76vh, 760px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #111; }
+  .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .film__sound:hover { background: rgba(0,0,0,0.8); }
+  @media (max-width: 899px) {
+    .belief { padding-block: var(--sec); }
+    .belief__grid { grid-template-columns: 1fr; gap: 40px; }
+    .belief__in { text-align: center; gap: 24px; }
+    .belief__title { margin-inline: auto; }
+    .belief__body { margin-inline: auto; }
+    .film { height: auto; width: 100%; max-width: 520px; margin-inline: auto; border-radius: 20px; }
+  }
+
+  /* ---------- 3. What we do ---------- */
+  .pillars { background: #fff; padding-block: clamp(40px, 5vh, 64px); }
+  .pillars__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vh, 36px); }
+  .pillars__head h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
+  .pillars__sub { font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; }
+  .pillars__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; }
+  .pillar a { position: relative; display: block; height: clamp(420px, 60vh, 640px); border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; background: var(--paper); }
+  .pillar :global(picture), .pillar :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+  .pillar a:hover :global(img) { transform: scale(1.03); }
+  .pillar a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82)); }
+  .pillar__label { position: absolute; left: clamp(20px, 2vw, 28px); right: clamp(20px, 2vw, 28px); bottom: clamp(20px, 2vw, 28px); z-index: 1; }
+  .pillar__title { font-size: clamp(1.75rem, 2.4vw, 2.5rem); letter-spacing: -0.035em; line-height: 1.05; }
+  .pillar__line { margin-top: 8px; max-width: 30ch; font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.4; opacity: 0.9; }
+  .pillar__btn { margin-top: 16px; min-height: 40px; padding-inline: 18px; font-size: 0.9375rem; }
+  @media (max-width: 899px) {
+    .pillars { padding-block: var(--sec); }
+    .pillars__grid { grid-template-columns: 1fr; }
+    .pillar a { height: auto; aspect-ratio: 4 / 3; }
+  }
+
+
+
+  /* ---------- 4. Branches ---------- */
+  .branches { padding-block: clamp(40px, 5vh, 64px); }
+  .branches__grid {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(32px, 4vw, 72px); align-items: center;
+    height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); min-height: 560px; max-height: 900px;
+  }
+  .branches__intro h2 { font-size: clamp(3.5rem, 7.4vw, 8rem); letter-spacing: -0.055em; line-height: 0.88; }
+  .branches__sub { font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; margin-top: 18px; line-height: 1.15; }
+  .branches__lead { color: var(--ink-2); max-width: 38ch; margin-top: 22px; }
+  .branches__btn { margin-top: 4px; }
+  .branches__count { margin: 22px 0 10px; color: var(--muted); }
+  .branches__count strong { color: var(--ink); font-weight: 600; }
+  .cities { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; margin: 0; height: 100%; }
+  .city { position: relative; border-radius: 16px; overflow: hidden; background: var(--paper); min-height: 0; }
+  .city :global(picture), .city :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .city::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.55)); }
+  .city__label { position: absolute; left: 14px; right: 12px; bottom: 12px; z-index: 1; color: #fff; }
+  .city__name { font-size: clamp(1.0625rem, 1.4vw, 1.375rem); letter-spacing: -0.02em; line-height: 1.15; }
+  .city__country { font-size: 0.8125rem; opacity: 0.85; margin-top: 1px; }
+  @media (max-width: 899px) {
+    .branches { padding-block: var(--sec); }
+    .branches__grid { grid-template-columns: 1fr; height: auto; max-height: none; min-height: 0; }
+    .cities { height: auto; grid-template-rows: none; }
+    .city { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 559px) { .cities { grid-template-columns: 1fr 1fr; } }
+
+  /* ---------- 5. Project 2030 ---------- */
+  .p2030 { background: #000; color: #f5f5f7; overflow: hidden; }
+  .p2030__stage {
+    position: relative; display: flex; flex-direction: column;
+    background: #000;
+  }
+  .p2030__top { position: relative; z-index: 1; text-align: center; padding-top: clamp(88px, 10vw, 160px); }
+  .p2030__cta { margin-top: clamp(16px, 2.4vh, 26px); }
+  .p2030__map { position: relative; z-index: 0; padding: clamp(20px, 4vh, 40px) 12px 0; text-align: center; }
+  .p2030__targets { position: relative; z-index: 1; text-align: center; padding-top: clamp(16px, 2.6vh, 28px); padding-bottom: clamp(24px, 4vh, 44px); }
+  .p2030__tlabel { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #86868b; margin-bottom: 10px; }
+  .p2030__stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px clamp(28px, 4.5vw, 72px); margin: 0; padding: 0; color: #a1a1a6; font-size: clamp(1rem, 1.3vw, 1.25rem); }
+  @media (max-width: 699px) { .p2030__stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; } .p2030__stats li { display: flex; flex-direction: column; align-items: center; } }
+  .p2030__stats strong { color: #fff; font-size: clamp(1.75rem, 2.6vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; margin-right: 4px; }
+  .p2030__map :global(.wmap-fig) { max-width: 1700px; margin-inline: auto; width: 100%; }
+  .team { background: #fff; padding-block: var(--sec); }
+  .team__head { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 48px); }
+  .team__head h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
+  .btn--black { background: #1d1d1f; color: #fff; }
+  .btn--black:hover { background: #000; }
+  .team__title { display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; }
+  .team__lead { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; margin-top: 14px; line-height: 1.15; }
+  .team__side { max-width: 34ch; }
+  .team__side p { color: var(--ink-2); }
+  .team__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
+  .faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.2vw, 16px); margin: 0; }
+  .face { aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--paper); }
+  .face :global(picture), .face :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 900px) and (min-height: 600px) {
+    .team { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 36px; }
+    .faces { width: min(100%, calc((100svh - var(--nav-h) - 300px) * 2.5)); margin-inline: auto; }
+  }
+  @media (max-width: 699px) { .faces { grid-template-columns: repeat(3, 1fr); } .face { border-radius: 14px; } }
+  .today { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1100px; overflow: hidden; color: #fff; }
+  .today > :global(picture), .today > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .today::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 70%); }
+  .today__in { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center; }
+  .today::before { background: rgba(0,0,0,0.32) !important; }
+  .today__title { font-size: clamp(3rem, min(8vw, 13vh), 8.5rem); letter-spacing: -0.04em; line-height: 1.04; color: #fff; }
+  @media (max-width: 699px) { .today { height: 80svh; } .today > :global(picture) :global(img) { object-position: 50% 70%; } }
+  .p2030__title { font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.08; color: #a1a1a6; margin-inline: auto; }
+  @media (min-width: 700px) { .p2030__title { white-space: nowrap; } }
+
+  @media (max-width: 899px) {
+      .p2030__stage { min-height: 0; }
+    }
+
+  /* ---------- 7. Get involved ---------- */
+  .join__head { text-align: center; margin-bottom: clamp(48px, 5vw, 80px); }
+  .join__head h2 { font-size: var(--t-h1); letter-spacing: -0.035em; }
+  .join__head .lead { margin: 20px auto 0; max-width: 44ch; }
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
+  .path a { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit; }
+  .path__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .path__img :global(picture), .path__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+  .path a:hover .path__img :global(img) { transform: scale(1.03); }
+  .path__body { display: flex; flex-direction: column; flex: 1; padding: clamp(20px, 2vw, 28px) clamp(22px, 2.2vw, 32px) clamp(22px, 2.2vw, 30px); }
+  .path__title { font-size: clamp(1.375rem, 1.8vw, 1.75rem); letter-spacing: -0.025em; line-height: 1.15; }
+  .path__text { color: var(--ink-2); margin-top: 8px; flex: 1; font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.45; }
+  .path__btn { align-self: flex-start; margin-top: 16px; }
+  .path a:hover .path__btn { background: var(--blue); color: #fff; }
+  .join__all { text-align: center; margin-top: clamp(48px, 5vw, 72px); }
+  @media (max-width: 899px) {
+    .paths { grid-template-columns: 1fr; gap: 12px; }
+    .path a { border-radius: 20px; }
+  }
+
+  /* ---------- 4. Technology: one dark slide, image first ---------- */
+  .tech { background: #000; color: #f5f5f7; padding-block: var(--sec); margin-top: var(--sec); }
+  .tech__grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); }
+  .tech__in { text-align: left; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+  .tech__img { margin-top: clamp(28px, 4vh, 48px); width: 100%; flex: 1; min-height: 240px; border-radius: 24px; overflow: hidden; }
+  .tech__img :global(picture), .tech__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
+  .tech__title { font-size: clamp(2.25rem, 4.4vw, 4rem); letter-spacing: -0.04em; line-height: 1.05; }
+  .tech__lead { font-size: clamp(1.1875rem, 1.8vw, 1.625rem); color: #a1a1a6; max-width: 30ch; margin: 18px 0 0; line-height: 1.35; letter-spacing: -0.012em; }
+  .tech__link { margin-top: 28px; }
+  @media (max-width: 699px) {
+    .tech__grid { grid-template-columns: 1fr; gap: 32px; }
+    .tech__in { text-align: center; align-items: center; }
+    .tech__img { flex: none; aspect-ratio: 4 / 3; border-radius: 20px; }
+    .tech__lead { margin-inline: auto; }
+  }
+
+  /* Project 2030 lockup */
+  .p2030__name { font-size: clamp(3.5rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; color: #fff; margin-bottom: clamp(16px, 2vw, 28px); }
+  /* ---------- Every section fits one screen on desktop ---------- */
+  @media (min-width: 900px) and (min-height: 600px) {
+    .belief { display: flex; align-items: center; min-height: calc(100svh - var(--nav-h)); padding-block: 0; }
+    .belief > .wrap { width: 100%; }
+    .belief__title { white-space: nowrap; }
+    .belief__grid { height: min(calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)), 820px); }
+    .film { height: calc(100svh - var(--nav-h) - 64px); max-height: 820px; }
+    .belief__film { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); }
+    .pillars__head { flex-wrap: nowrap; }
+    .pillars__sub { white-space: nowrap; }
+    .pillars__wrap { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); display: flex; flex-direction: column; }
+    .pillars__grid { flex: 1; min-height: 0; }
+    .pillar, .pillar a { height: 100%; }
+    .tech { height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 0; }
+    .tech__title { font-size: clamp(2.5rem, min(4.6vw, 8.4vh), 5.25rem); }
+    .tech__lead { margin-top: 12px; }
+    .tech__link { margin-top: 20px; }
+    .p2030__stage { height: calc(100svh - var(--nav-h)); }
+    .p2030__top { padding-top: clamp(28px, 5vh, 64px); }
+    .p2030__name { font-size: clamp(3.5rem, min(10vw, 14vh), 9rem); }
+    .p2030__stage { position: relative; }
+    .p2030__map { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
+    .p2030__map :global(.wmap-fig) { width: min(100%, calc((100svh - var(--nav-h) - 450px) * 2.69)); }
+          .join { height: calc(100svh - var(--nav-h)); padding-block: clamp(32px, 5vh, 56px); }
+    .join > .wrap { height: 100%; display: flex; flex-direction: column; }
+    .join__head { margin-bottom: clamp(20px, 3.5vh, 40px); }
+    .join__head h2 { font-size: clamp(2.5rem, 7vh, 5.25rem); }
+    .join__head .lead { margin-top: 10px; }
+    .paths { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; row-gap: 0; }
+    .path { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-height: 0; }
+    .path a { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-height: 0; height: auto; }
+    .path__img { aspect-ratio: auto; height: 100%; min-height: 0; }
+    .join__all { margin-top: clamp(20px, 3.5vh, 40px); }
+  }
+</style>
+
+<script>
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.film').forEach((box) => {
+    const film = box.querySelector<HTMLVideoElement>('video');
+    const sound = box.querySelector<HTMLButtonElement>('.film__sound');
+    if (!film || !sound) return;
+    if (still) film.controls = true;
+    else new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause())), { threshold: 0.35 }).observe(film);
+    sound.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) film.play().catch(() => {});
+      sound.textContent = film.muted ? 'Sound on' : 'Sound off';
+      sound.setAttribute('aria-pressed', String(!film.muted));
+    });
+  });
+</script>

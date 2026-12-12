@@ -1,0 +1,66 @@
+---
+import { org } from '../data/site';
+// Routes listed here are the planned architecture (brief 01, section 4).
+// Pages are being built one at a time; see docs/registers.md for which exist.
+const groups = [
+  { title: 'Our work', links: [
+    ['Impact', '/impact'], ['Branches', '/branches'], ['Community', '/community'], ['Advocacy', '/advocacy'], ['Technology', '/technology'],
+  ]},
+  { title: 'Organisation', links: [
+    ['About', '/about'], ['Project 2030', '/project-2030'], ['Leadership and governance', '/leadership'], ['Partnerships', '/partnerships'], ['News', '/news'],
+  ]},
+  { title: 'Get involved', links: [
+    ['Membership', '/membership'], ['Volunteering', '/volunteering'], ['Establish a branch', '/establish-a-branch'], ['Join our team', '/join-our-team'],
+  ]},
+  { title: 'Contact', links: [
+    ['Contact us', '/contact'], ['Media and press', '/media'], ['Safeguarding', '/safeguarding'], ['Privacy', '/privacy'], ['Accessibility', '/accessibility'],
+  ]},
+];
+const year = new Date().getFullYear();
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <a class="ftr__logo" href="/" aria-label="Student Leadership Network, home">
+        <img src="/brand/sln-logo.svg" alt="" width="124" height="55" loading="lazy" />
+      </a>
+      <nav class="ftr__nav" aria-label="Footer">
+        {groups.map((g) => (
+          <div>
+            <h2 class="ftr__h">{g.title}</h2>
+            <ul role="list">
+              {g.links.map(([label, href]) => <li><a href={href}>{label}</a></li>)}
+            </ul>
+          </div>
+        ))}
+      </nav>
+    </div>
+    <div class="ftr__base">
+      <p>© {year} Student Leadership Network. An entirely youth-led international nonprofit.</p>
+      <ul role="list" class="ftr__social">
+        <li><a href={org.social.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={org.social.linkedin} rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--paper); padding-block: 72px 40px; font-size: 0.875rem; color: var(--ink-2); }
+  .ftr__top { display: grid; grid-template-columns: 1fr 3fr; gap: 48px; padding-bottom: 56px; }
+  .ftr__logo { display: block; width: max-content; border-radius: 6px; }
+  .ftr__nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+  .ftr__h { font-size: 0.875rem; font-weight: 600; letter-spacing: -0.005em; color: var(--ink); margin-bottom: 14px; line-height: 1.3; }
+  .ftr ul { margin: 0; display: grid; gap: 10px; }
+  .ftr a { text-decoration: none; color: var(--ink-2); transition: color 0.15s var(--ease); }
+  .ftr a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ftr__base {
+    display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+    border-top: 1px solid var(--line); padding-top: 24px; color: var(--muted);
+  }
+  .ftr__social { display: flex !important; gap: 24px !important; }
+  @media (max-width: 899px) {
+    .ftr__top { grid-template-columns: 1fr; gap: 40px; }
+    .ftr__nav { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+  }
+</style>
