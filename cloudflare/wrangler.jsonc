@@ -1,0 +1,27 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // Same Worker, domain and database as the live site (sln-website-v2/cloudflare), so a deploy from here replaces
+  // the old site in place. The ADMIN_PASSWORD secret is stored on the Worker in Cloudflare and carries over.
+  "name": "sln-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  // The Astro build (cd ../site && npm run build writes ../site/dist).
+  "assets": {
+    "directory": "../site/dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+  // The site lives only on the domain: no workers.dev address, no preview links.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "studentleadershipnetwork.co.uk", "custom_domain": true },
+    { "pattern": "www.studentleadershipnetwork.co.uk", "custom_domain": true }
+  ],
+  // Form submissions (Get involved, App waitlist): the live database, unchanged.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "sln-forms", "database_id": "f61e9ee9-0f65-408a-ba56-c2444b20328c", "migrations_dir": "migrations" }
+  ]
+}

@@ -15,8 +15,7 @@ export const org = {
 
 // Primary navigation (brief 01, section 4).
 export const primaryNav = [
-  { label: 'About', href: '/about' },
-  { label: 'Impact', href: '/impact' },
+  { label: 'Branches', href: '/branches' },
   { label: 'Community', href: '/community' },
   { label: 'Advocacy', href: '/advocacy' },
   { label: 'Project 2030', href: '/project-2030' },
@@ -27,18 +26,31 @@ export const getInvolved = { label: 'Get involved', href: '/get-involved' };
 
 // Branches. Source: BRANCHES list in the live site's build.py (live on
 // studentleadershipnetwork.co.uk on 2026-12-11). status: 'operational'.
-// London is on the live site but not on the 8 Oct 2026 org chart: awaiting confirmation.
-export type Branch = { key: string; name: string; country: string; note?: string; confirm?: boolean };
+// London confirmed by Alex, 2026-12-12 (flagship branch for England).
+export type Branch = { key: string; name: string; country: string; region: string; detail: string; lead?: string; note?: string; confirm?: boolean; flagship?: string };
+// flagship: Alex, 2026-12-12: Edinburgh and London are the flagship branches for Scotland and England,
+// with teams of 10 that run larger-scale events.
+// lead: as published on the live site's team page (pages/team.html), 2026-12-12.
+// region and detail: from the live site's build.py (BRANCHES), live on 2026-12-11.
 export const branches: Branch[] = [
-  { key: 'edinburgh', name: 'Edinburgh', country: 'United Kingdom' },
-  { key: 'glasgow', name: 'Glasgow', country: 'United Kingdom' },
-  { key: 'aberdeen', name: 'Aberdeen', country: 'United Kingdom' },
-  { key: 'oxford', name: 'Oxford', country: 'United Kingdom' },
-  { key: 'exeter', name: 'Exeter', country: 'United Kingdom' },
-  { key: 'london', name: 'London', country: 'United Kingdom', confirm: true },
-  { key: 'chennai', name: 'Chennai', country: 'India' },
-  { key: 'pakistan', name: 'Pakistan', country: 'Pakistan', note: 'National branch' },
-  { key: 'china', name: 'China', country: 'China', note: 'National branch' },
+  { key: 'edinburgh', flagship: 'Scotland', lead: 'Sophie Holmes, Branch Director', name: 'Edinburgh', country: 'United Kingdom', region: 'Scotland',
+    detail: 'One of three Scottish branches, run by young people for their city.' },
+  { key: 'glasgow', name: 'Glasgow', country: 'United Kingdom', region: 'Scotland',
+    detail: 'One of three Scottish branches, run by young people for their city.' },
+  { key: 'aberdeen', name: 'Aberdeen', country: 'United Kingdom', region: 'Scotland',
+    detail: 'One of three Scottish branches, run by young people for their city.' },
+  { key: 'oxford', lead: 'Srilakshmi Sen, Branch Director', name: 'Oxford', country: 'United Kingdom', region: 'England',
+    detail: 'Led by its own Branch Director, who works out what young people in Oxford need.' },
+  { key: 'exeter', lead: 'Isabelle Bartlett, Branch Director', name: 'Exeter', country: 'United Kingdom', region: 'England',
+    detail: 'Led by its own Branch Director, who works out what young people in Exeter need.' },
+  { key: 'london', flagship: 'England', lead: 'Sydney Eleana, Branch Director', name: 'London', country: 'United Kingdom', region: 'England',
+    detail: 'Run by young people in London, backed by the rest of the network.' },
+  { key: 'chennai', lead: 'Moveeka Kaleeswaran, Executive Director, India', name: 'Chennai', country: 'India', region: 'Tamil Nadu, India',
+    detail: 'Our first branch outside the UK, led by the Executive Director, India, and a team of leads.' },
+  { key: 'pakistan', lead: 'Safiullah Shaikh, Branch Director', name: 'Pakistan', country: 'Pakistan', region: 'Asia-Pacific', note: 'National branch',
+    detail: 'Led by the Branch Director, Pakistan, as part of our Asia-Pacific region.' },
+  { key: 'china', lead: 'Sandy Mao, Branch Director', name: 'China', country: 'China', region: 'Asia-Pacific', note: 'National branch',
+    detail: 'Led by the Branch Director, China, as part of our Asia-Pacific region.' },
 ];
 
 export const branchCountries = [...new Set(branches.map((b) => b.country))];

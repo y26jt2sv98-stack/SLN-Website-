@@ -68,7 +68,7 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
 <style>
   .hdr {
     position: sticky; top: 0; z-index: 50;
-    background: rgba(255, 255, 255, 0.86);
+    background: var(--glass);
     -webkit-backdrop-filter: saturate(180%) blur(18px);
     backdrop-filter: saturate(180%) blur(18px);
     border-bottom: 1px solid transparent;
@@ -84,7 +84,7 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
   .hdr__nav a {
     font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.006em;
     text-decoration: none; color: var(--ink-2);
-    padding-block: 8px; transition: color 0.15s var(--ease);
+    padding-block: 8px; transition: color 0.15s var(--ease); white-space: nowrap;
   }
   .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--ink); }
   .hdr__cta { flex: none; }

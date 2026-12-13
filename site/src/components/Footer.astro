@@ -1,19 +1,19 @@
 ---
 import { org } from '../data/site';
-// Routes listed here are the planned architecture (brief 01, section 4).
-// Pages are being built one at a time; see docs/registers.md for which exist.
+// Every link goes to a page that exists (2026-12-13). Contact is the address published on the live site's policies.
 const groups = [
   { title: 'Our work', links: [
-    ['Impact', '/impact'], ['Branches', '/branches'], ['Community', '/community'], ['Advocacy', '/advocacy'], ['Technology', '/technology'],
+    ['Branches', '/branches'], ['Community', '/community'], ['Advocacy', '/advocacy'], ['Technology', '/technology'],
   ]},
   { title: 'Organisation', links: [
-    ['About', '/about'], ['Project 2030', '/project-2030'], ['Leadership and governance', '/leadership'], ['Partnerships', '/partnerships'], ['News', '/news'],
+    ['Project 2030', '/project-2030'], ['Leadership', '/leadership'], ['Partnerships', '/get-involved#organisations'],
   ]},
   { title: 'Get involved', links: [
-    ['Membership', '/membership'], ['Volunteering', '/volunteering'], ['Establish a branch', '/establish-a-branch'], ['Join our team', '/join-our-team'],
+    ['Membership', '/get-involved?route=Join+the+SLN+Community#form'], ['Volunteering', '/get-involved#young-people'],
+    ['Establish a branch', '/get-involved?route=Join+or+start+a+branch#form'], ['Join our team', '/get-involved?route=Join+the+SLN+team#form'],
   ]},
   { title: 'Contact', links: [
-    ['Contact us', '/contact'], ['Media and press', '/media'], ['Safeguarding', '/safeguarding'], ['Privacy', '/privacy'], ['Accessibility', '/accessibility'],
+    ['Contact us', '/get-involved#form'], ['Media and press', 'mailto:alexwreford.slnuk@gmail.com?subject=Media%20enquiry'], ['Safeguarding', '/safeguarding'], ['Privacy', '/privacy'],
   ]},
 ];
 const year = new Date().getFullYear();

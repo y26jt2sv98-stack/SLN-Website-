@@ -1,0 +1,52 @@
+---
+// A hero frame (system §G, §B): one photograph full-bleed (or wide, inside the page width) with its words in a calm
+// area, protected by a local gradient only where they sit. Full-bleed frames are photographic space: data-ground="photo".
+import { Picture } from 'astro:assets';
+import { img } from '../../data/img';
+interface Props {
+  id: string;
+  photo: ImageMetadata;
+  alt: string;
+  title: string;
+  line?: string;
+  position?: string;
+  place?: 'bottom-left' | 'top-left' | 'center';
+  width?: 'full' | 'wide';
+  ground?: 'white' | 'paper' | 'night';   // the ground around a "wide" frame
+}
+const { id, photo, alt, title, line, position = '50% 50%', place = 'bottom-left', width = 'full', ground = 'white' } = Astro.props;
+const g = width === 'full' ? 'photo' : ground;
+---
+<section class:list={['fr', `fr--${width}`, `fr--${place}`, width === 'wide' && `g-${ground}`]} data-ground={g} data-section="frame" aria-labelledby={id}>
+  <div class:list={['fr__box', 'on-photo', width === 'wide' && 'wrap']}>
+    <div class="fr__media">
+      <Picture src={photo} {...img} quality={80} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} style={`object-position:${position}`} />
+      <div class="fr__in" data-reveal>
+        <h2 id={id} class="t-h1 fr__title">{title}</h2>
+        {line && <p class="t-lead fr__line">{line}</p>}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fr--wide { padding-block: var(--sec); }
+  .fr__media { position: relative; overflow: hidden; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1000px; color: var(--white); background: var(--ink); }
+  .fr--wide .fr__media { height: min(78vh, 820px); border-radius: var(--radius); }
+  .fr__media > :global(picture), .fr__media > :global(picture) :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .fr__media::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .fr--bottom-left .fr__media::before { background: linear-gradient(20deg, var(--scrim) 0%, transparent 52%); }
+  .fr--top-left .fr__media::before { background: linear-gradient(160deg, var(--scrim) 0%, transparent 50%); }
+  .fr--center .fr__media::before { background: radial-gradient(ellipse 50% 40% at 50% 50%, var(--scrim), transparent 100%); }
+  .fr__in { position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; padding: clamp(28px, 6vh, 80px) max(var(--gutter), calc((100% - var(--max)) / 2)); }
+  .fr--wide .fr__in { padding: clamp(28px, 5vh, 64px); }
+  .fr--bottom-left .fr__in { justify-content: flex-end; }
+  .fr--center .fr__in { justify-content: center; align-items: center; text-align: center; }
+  .fr__title { color: var(--white); max-width: 12ch; }
+  .fr__line { color: var(--on-night); max-width: 36ch; margin-top: clamp(14px, 2.4vh, 24px); }
+  .fr--center .fr__line { margin-inline: auto; }
+  @media (max-width: 699px) {
+    .fr__media { height: 78svh; } .fr--wide .fr__media { height: 70svh; }
+    .fr--bottom-left .fr__media::before { background: linear-gradient(0deg, var(--scrim) 0%, var(--scrim) 22%, transparent 62%); }
+  }
+</style>

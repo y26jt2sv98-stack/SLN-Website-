@@ -1,0 +1,479 @@
+---
+import Base from '../layouts/Base.astro';
+import { branches, branchCountries, targets2030 } from '../data/site';
+
+// Project 2030: "the film", ported from the previous clean site (sln-website-v2, parked 2026-12-11) at Alex's
+// request (2026-12-12). "2030" is drawn in dots, the dots become the world, and scrolling moves through the years
+// while SLN blue spreads out from every branch. Without scripts the chapters read down the page.
+// Facts updated for this site: today's branches and countries come from the branch data; the 2030 goals are the
+// brief's (50+ branches, 15 countries, 100 projects a year, 500+ active volunteers). Old 2027 figures, the
+// "launching" labels and the link to a 2027 strategy page are removed. Branches beyond today's on the globe and in
+// the closing grid are example locations, not plans.
+
+const order = ['edinburgh', 'glasgow', 'aberdeen', 'oxford', 'exeter', 'london', 'chennai', 'pakistan', 'china'];
+const live = order.map((k) => branches.find((b) => b.key === k)).filter(Boolean);
+const names = live.map((b) => b!.name).join('|');
+const t = (label: string) => targets2030.find((x) => x.label === label)!.value;
+const goalBranches = parseInt(t('branches'), 10);
+const remaining = goalBranches - branches.length;
+const words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const nBranches = cap(words[branches.length] ?? String(branches.length));
+const nCountries = words[branchCountries.length] ?? String(branchCountries.length);
+---
+<Base
+  title="Project 2030 | Student Leadership Network"
+  description="Building for generations to come. Project 2030 is SLN's plan to 2030: 50+ youth-led branches, 15 countries, 100 projects a year and 500+ active volunteers."
+>
+<div class="v30">
+<div class="v30-film" id="film" data-names={names} data-goal={goalBranches} data-live={live.length}>
+  <div class="v30-stage">
+    <canvas aria-hidden="true"></canvas>
+
+    <section class="v30-ch v30-open" data-ch="0">
+      <h1 aria-label="Project 2030"><span class="pj">Project</span> <span class="yr"><i>2</i><i>0</i><i>3</i><i>0</i></span></h1>
+      <p>Building for generations to come.</p>
+      <span class="cue" aria-hidden="true">Scroll to 2030</span>
+    </section>
+
+    <div class="v30-year" aria-hidden="true"><span>20</span><span class="col"><i>2</i><i>3</i></span><span class="col"><i>6</i><i>7</i><i>8</i><i>9</i><i>0</i></span></div>
+
+    <section class="v30-ch v30-y" data-ch="1"><b class="sy">2026</b>
+      <h2>{nBranches} branches. {cap(nCountries)} countries.</h2>
+      <p>All of it built by young people, in the year SLN began. This is where we start.</p>
+    </section>
+    <section class="v30-ch v30-y" data-ch="2"><b class="sy">2027</b>
+      <h2>Strong branches first.</h2>
+      <p>Depth before expansion: every branch with a real team, local leadership and work to show for it.</p>
+    </section>
+    <section class="v30-ch v30-y" data-ch="3"><b class="sy">2028</b>
+      <h2>Scale is a consequence of impact.</h2>
+      <p>More branches, deeper partnerships and a growing community.</p>
+    </section>
+    <section class="v30-ch v30-y" data-ch="4"><b class="sy">2029</b>
+      <h2>We open where someone is ready to lead.</h2>
+      <p>What works in one branch reaches the rest, in more countries.</p>
+    </section>
+    <section class="v30-ch v30-y v30-there" data-ch="5"><b class="sy">2030</b>
+      <h2>The next generation, already leading.</h2>
+      <p>Four goals for the network we&rsquo;re building.</p>
+    </section>
+
+    <section class="v30-ch v30-goal" data-ch="6">
+      <h2><b>{t('branches')}</b> branches</h2>
+      <p>Every one run by young people, for their own community. We have {words[branches.length] ?? branches.length} today.</p>
+    </section>
+    <section class="v30-ch v30-goal" data-ch="7">
+      <h2><b>{t('countries')}</b> countries</h2>
+      <p>Wide enough that what one branch learns helps another on the other side of the world. We&rsquo;re in {nCountries} today.</p>
+    </section>
+    <section class="v30-ch v30-goal" data-ch="8">
+      <h2><b>{t('active volunteers')}</b> active volunteers</h2>
+      <p>Young people with real roles and real responsibility, doing the work in every branch.</p>
+    </section>
+    <section class="v30-ch v30-goal" data-ch="9">
+      <h2><b>{t('projects a year')}</b> projects a year</h2>
+      <p>Proposed and run by the young people in the network, all year round.</p>
+    </section>
+
+    <section class="v30-ch v30-keep" data-ch="10">
+      <h2>However big we get, this doesn&rsquo;t change.</h2>
+      <ul>
+        <li><b>Locally led</b>Every branch sets its own priorities.</li>
+        <li><b>Young people first</b>Responsibility sits with the people doing the work.</li>
+        <li><b>Built to be used</b>Everything we build has to make someone&rsquo;s project easier.</li>
+        <li><b>Measured by impact</b>Success is what changes for young people and their communities.</li>
+        <li><b>Depth before width</b>A branch opens only when someone is ready to lead it.</li>
+        <li><b>Nothing solved twice</b>What one branch works out reaches the rest quickly.</li>
+      </ul>
+    </section>
+
+    <section class="v30-ch v30-you" data-ch="11">
+      <h2><span>{remaining} of these branches don&rsquo;t exist yet.</span> <span>One could be yours.</span></h2>
+      <a class="v30-ring" href="/get-involved?route=Join+or+start+a+branch#form" tabindex="-1" aria-hidden="true"></a>
+      <a class="btn btn--lg btn--black" href="/get-involved?route=Join+or+start+a+branch#form">Establish a branch</a>
+    </section>
+
+    <nav class="v30-line" aria-label="Years"><i></i><button type="button" data-go="1">2026</button><button type="button" data-go="2">2027</button><button type="button" data-go="3">2028</button><button type="button" data-go="4">2029</button><button type="button" data-go="5">2030</button></nav>
+  </div>
+</div>
+</div>
+</Base>
+
+<script is:inline>
+  /* ---------- Project 2030: the film ---------- */
+  /* ---------- Project 2030: the film ----------
+     c is the position in the story: 0 "2030" in dots, 1-5 the years 2026-2030, 6-9 the four goals (branches, countries,
+     volunteers, projects), 10 principles, 11 your branch.
+     Everything on screen is a function of c (plus a slow idle drift), so it plays the same forwards and backwards. */
+  (function(){
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var film = document.querySelector('.v30-film');
+    if(!film) return;
+    var cv = film.querySelector('canvas'), ctx = cv.getContext('2d'), N = 12000, LAST = 11, LIVE = +film.getAttribute('data-live') || 9;
+    /* which points of an even 12,000-point sphere fall on land, one bit each (Natural Earth 110m, public domain) */
+    var MASK = atob('AAAAAIAQABJCRkJAAggpISkgpIQElIABMDcABkDAgRkZAAdi7sjMHJlpMfNkbu3Mpr30Nrf6Sttee7t/f+Xt//+Vv7/29v7/2tv5fzt/f+Wt/P2dt/P2Vtbu21n5eytj9++tvJ21lfJ3VmbOzUm5Oys7Z+a0zJ2Rl3N3UnbOyOmZOSE/Z+bU7Jy42zNzcn7Ozcm5OSG35+b0/Jyam3Nzcm7Ozem5OT035+bk3Jyam3Nzak7Oze25OTU3p+b0nJya23Nzek5Ozem5OTUn5+bUnJyakXNzak5OzKm5OTUn52bUnJyaUXMzek7PzKg5OTGjZmTknJ6aUXMyYk7NyYk5OTGnZuTEnJqRE3Nyak7NyMkZNSGnZsTEnJoRk3NyQk7NiIkZNSUnZsTEnJqRUzNyQkbOiKkZMSGjZ+SUjJwRU3NiQk7PiCkZPSGiZsSEjJ4QUzJ6QkbNiCkZNSGmZtSUjJoQUzJqSk7NiSk5NSGm5NSUnJoSU3JKSk5NKSk5JSWm5JSUnJJSU3IKSkzJKSk5JaWm5JSUjJpSUnIKSkzJKSk5BaWk5JSUiIpSUnIKSk1BKSkxBaWk4JSUioJSUnBKSklBKSkYJaWkoJSUCpJSUmBqSkkBKSk0JKWkiJSUmgpSUmBISEkBqSkUBKSkwJSUGgJSU2BISEkBKSkUBKSmwpCQmgJSUngISE0BISkUBKSmgBCQmgJCUkgISE0BISgVBISksBCQEgJCUUgISE0BISgFBISikBCQEgJCUUgICEVhISglBISisBCQggJCUUgICAEhISAFBISikBAQAgpCUEgoCAlhISAlFISikhAQEgpCQEkoCAEloSAkFYSCklAQEgpCQEsoCAFloSAlFISAklAQAgpCQEkoCAEFoSAkFQSAklAUAgpCQEkoCAAFoagEFQSAklRUAAoCQQEqCAAFoagAFASAglQQAAoCUQEqCAAFoagAFASiAlQQAIpCUQEoCEQFoKAAFASiAlQQAApAUQEoCEQFoKAAFICiAlRUiApAQQEoCERFoKgAFICiAlRQiArAUREoIERFoKgIFJCCIlRQCApAUREoIAQFoKgYFJCCIlRADApIQREoIAYFoIAYFJCCIlRADApIQREqIAQFoIAYFZCCIlBACApAQQEoIEUFoIgQFJCCAlBADApAUSEoIAUFoIAQFICCAlBACApAASEoAAUFoIAQFICCAlBACgpAASEoCgVFoIAQFICCAlAECgpAASEoAgVFoIgUFIAiAlAUCgpAESEoAAVFoCgUFIAiA1AUCopAUSkoAkVEoCgUFIEiAlAEiohAUQgoAkUEoCgUEYGiAlAEiohAUSggAkVEoAgUEYGiAFQEiohAESgiAkVFqAgUEYGiAFQEiohQESgiAkVBqAgUEYEiUFQEioBQESgCAkVBqAgUAaEiUEQEioBQESgCAkXAiAgUAaEiUAQEioAQESgCAkXgiAgUAaEiUAQEioARESgCAkWgCAgUASEiUAQEioARECgCQkWgCAgUASEiUAQEigARECgAQkSgCAgUACMgUAAECAARECgAQgCgAAgQAAIhQAAEAAABECAABECAAAgAAAIhQAAEAAABECAABACAAAgAAAIhQAAIAACBEAAABAAAAAAAAAIBAAAIAAABAAAABAAAABAAAAIgAAAIBAAAEAAABAAAABAIAAAgAAAIAAAAABAABAAAABAAAAAAIAAIAAAAIAAAAAAAABAAAABAAAAIAAAAIAAAAAAAADAAAABAAAAAAAAAIAAAAIAAAAAAAAJAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA');
+    /* one pin per country for the countries goal: today's four, then examples */
+    var LANDS = [[-1.5,52.8],[78.5,21],[69.4,29.6],[104,34.5],[10.2,51],[2.4,46.8],[54.5,24],[37.8,.3],[-98,39],[8.2,9.5],[-106,56],[-51,-11],[24.5,-29.5],[134,-25],[138.2,36.5]];
+    var D = Math.PI / 180, GA = Math.PI * (3 - Math.sqrt(5)), seed = 7;
+    function rnd(){ seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+    function cl(v){ return v < 0 ? 0 : v > 1 ? 1 : v; }
+    function sm(a, b, v){ v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); }
+    function mix(a, b, t){ return a + (b - a) * t; }
+    function vec(lo, la){ lo *= D; la *= D; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; }
+    function ang(a, b){ return Math.acos(Math.max(-1, Math.min(1, a[0]*b[0] + a[1]*b[1] + a[2]*b[2]))); }
+
+    /* branches in the order they appear: today's nine (from the site's branch data), then example locations to the 2030 goal */
+    var PINS = [[-3.19,55.95],[-4.25,55.86],[-2.1,57.15],[-1.26,51.75],[-3.53,50.72],[-.13,51.51],[80.27,13.08],[69.4,29.6],[104,34.5],
+      [13.4,52.5],
+      [-2.24,53.48],[2.35,48.86],[-5.93,54.6],[55.3,25.2],[16.37,48.2],[-3.18,51.48],[8.54,47.37],[36.8,-1.3],[10,53.55],
+      [-74,40.7],[3.4,6.5],[-79.4,43.7],[-46.6,-23.6],[18.4,-33.9],[103.8,1.35],[-95.4,29.8],[151.2,-33.9],[-99.1,19.4],[139.7,35.7],[114.1,30.6],
+      [77.2,28.6],[121.5,31.2],[-118.2,34],[11.6,48.1],[67,24.9],[151,-27.5],[-43.2,-22.9],[28,-26.2],[7.5,9.1],[-123.1,49.3],
+      [72.9,19.1],[-87.6,41.9],[4.8,45.8],[145,-37.8],[116.4,39.9],[88.4,22.6],[39.7,-4],[135.5,34.7],[-60,-3.1],[-103.3,20.7]
+    ].map(function(p, i){
+      return {v:vec(p[0], p[1]), ll:p, live:i < LIVE, born:i < LIVE ? .55 + i * .02 : i === 9 ? 1.75 : i < 19 ? 2.4 + (i - 10) * .055 : 3.1 + (i - 19) * .052};
+    });
+    var LINKS = [];
+    PINS.forEach(function(p, i){
+      if(!i) return;
+      var near = PINS.slice(0, i).map(function(q, j){ return [ang(p.v, q.v), j]; }).sort(function(a, b){ return a[0] - b[0]; });
+      LINKS.push([i, near[0][1]]); if(i > 5 && i < 30 && near[2]) LINKS.push([i, near[2][1]]); if(i % 4 === 2 && i > 6) LINKS.push([i, 5]);
+    });
+    LINKS = LINKS.map(function(l){
+      var a = PINS[l[0]].v, b = PINS[l[1]].v, w = ang(a, b), pts = [], n = Math.max(6, Math.round(w * 22));
+      for(var k = 0; k <= n; k++){
+        var t = k / n, s = Math.sin(w) || 1, f = Math.sin((1 - t) * w) / s, g = Math.sin(t * w) / s, h = 1.004 + Math.sin(Math.PI * t) * w * .085;
+        pts.push([(a[0]*f + b[0]*g) * h, (a[1]*f + b[1]*g) * h, (a[2]*f + b[2]*g) * h]);
+      }
+      return {p:pts.reverse(), born:Math.max(PINS[l[0]].born, PINS[l[1]].born), o:rnd()};
+    });
+
+    var dots = [];
+    for(var i = 0; i < N; i++) if(MASK.charCodeAt(i >> 3) >> (i & 7) & 1){
+      var la = Math.asin(1 - 2 * (i + .5) / N) / D, v = vec(i * GA / D, la), on = 9;
+      /* when the blue reaches this point: the nearest branch, plus the time to spread from it */
+      PINS.forEach(function(p){ on = Math.min(on, Math.max(p.born, 1) + .12 + ang(p.v, v) / .34); });
+      dots.push({v:v, lo:((i * GA / D + 180) % 360) - 180, la:la, on:Math.min(on, 4.35 + rnd() * .45), d:rnd(), s:rnd() - .5, qx:0, qy:0, tx:0, ty:0, rx:rnd(), ry:rnd()});
+    }
+    /* 500 people, gathered round the branches */
+    var FAR = PINS.concat(PINS.filter(function(p){ return ang(p.v, PINS[3].v) > .12; })), crowd = []; for(i = 0; i < 500; i++) crowd.push({p:FAR[i % 5 === 0 ? i % PINS.length : PINS.length + i % (FAR.length - PINS.length)], a:rnd() * 6.283, r:.025 + .2 * Math.sqrt(rnd()), w:(rnd() - .5) * .5, d:rnd()});
+
+    /* camera at each chapter: longitude, latitude, centre x and y, radius, strength. Wide screens, then tall ones. */
+    var CAM = {
+      wide:[[60,24,.69,.5,.39,1],[44,30,.69,.5,.39,1],[18,40,.71,.54,.52,1],[2,36,.70,.52,.47,1],[-62,14,.70,.5,.41,1],[-338,16,.69,.5,.43,1],[-346,26,.70,.5,.385,1],[-346,30,.70,.5,.46,1],[-346,30,.70,.5,.43,1],[-346,30,.70,.5,.40,1],[-338,16,.76,.5,.25,1],[-338,16,.76,.5,.25,1]],
+      tall:[[60,24,.5,.31,.40,1],[44,30,.5,.31,.40,1],[18,40,.5,.31,.46,1],[2,36,.5,.31,.43,1],[-62,14,.5,.31,.41,1],[-338,16,.5,.28,.40,1],[-346,26,.5,.31,.35,1],[-346,30,.5,.30,.39,1],[-346,30,.5,.30,.40,1],[-346,30,.5,.30,.37,1],[-338,16,.5,.145,.14,1],[-338,16,.5,.145,.14,1]]
+    };
+    var MK, markGap = .03, W = 0, H = 0, tall = false, dpr = 1, gap = 6, C, top = 0, step = 1;
+    var chs = Array.prototype.slice.call(film.querySelectorAll('.v30-ch')), year = film.querySelector('.v30-year'),
+        cols = year.querySelectorAll('.col'), line = film.querySelector('.v30-line'), btns = line.querySelectorAll('button');
+    film.classList.add('on');
+
+    var FONT = getComputedStyle(film).fontFamily;
+    var GRID = {}, FILL = Math.ceil(dots.length / LIVE), NAMES = film.getAttribute('data-names').split('|'), GOAL = +film.getAttribute('data-goal');
+    function grid(){
+      var n = tall ? 5 : 10, rows = Math.ceil(GOAL / n), named = 10 / n, area = Math.min(W - 2 * Math.max(16, W * .04), 1180), head = film.querySelector('.v30-you h2').offsetHeight, foot = film.querySelector('.v30-you .btn').offsetHeight + (tall ? Math.max(40, H * .06) : Math.max(40, H * .08));
+      var f = Math.max(11, Math.min(16, area / n * .145)), free = H - head - foot - 24, cw = area / n, R = Math.min(cw * .42, (free - named * f * 2.9) / (rows * 2.3));
+      cw = Math.min(cw, Math.max(R * 3.1, f * 5.3));   /* only the rows with names need room for them */
+      GRID = {n:n, w:cw, f:f, r:R, named:named, x:(W - cw * n) / 2 + cw / 2, y:head + 16 + (free - rows * R * 2.3 - named * f * 2.9) / 2 + R};
+      var y = cell(9), a = film.querySelector('.v30-ring'); a.style.left = y[0] - GRID.r + 'px'; a.style.top = y[1] - GRID.r + 'px'; a.style.width = a.style.height = GRID.r * 2 + 'px';
+    }
+    function cell(i){ var w = Math.floor(i / GRID.n); return [GRID.x + (i % GRID.n) * GRID.w, GRID.y + w * GRID.r * 2.3 + Math.min(w, GRID.named) * GRID.f * 2.9]; }
+    function colours(){
+      C = {ink:'#0b0b10', land:'#A4A4B4', lit:[52,52,240], calm:[150,150,248], pin:'#1F1FE8', man:'#1F1FE8', a:'#FFFFFF', b:'#E6E6EE', ring:'#B4B4C2', spark:'#1F1FE8', mark:'#1F1FE8'};
+    }
+    /* spread the land dots evenly through the four numerals, reading the size and place from the real heading */
+    function letters(){
+      var op = film.querySelector('.v30-open'), was = op.style.transform; op.style.transform = 'none';
+      var box = cv.getBoundingClientRect(), o = document.createElement('canvas'), q = o.getContext('2d', {willReadFrequently:true});
+      o.width = W; o.height = H; q.textBaseline = 'alphabetic'; q.textAlign = 'center';
+      Array.prototype.forEach.call(film.querySelectorAll('.v30-open .yr i'), function(e){
+        var r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        q.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var m = q.measureText(e.textContent);
+        q.fillText(e.textContent, r.left - box.left + r.width / 2, r.top - box.top + r.height / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+      });
+      op.style.transform = was;
+      var px = q.getImageData(0, 0, W, H).data, area = 0, x, y, k, pts = [];
+      for(k = 3; k < px.length; k += 4) if(px[k] > 128) area++;
+      if(!area) return;
+      gap = Math.sqrt(area / (dots.length * .985));
+      for(var row = 0, yy = gap / 2; yy < H; yy += gap * .9306, row++) for(var xx = (row % 2) * gap * .537; xx < W; xx += gap * 1.0746){
+        x = xx | 0; y = yy | 0; if(px[(y * W + x) * 4 + 3] > 128) pts.push([xx, yy]);
+      }
+      /* shuffle, so each numeral breaks up everywhere at once */
+      seed = 11; for(k = pts.length - 1; k > 0; k--){ var j = Math.floor(rnd() * (k + 1)), t = pts[k]; pts[k] = pts[j]; pts[j] = t; }
+      dots.forEach(function(d, n){ var p = pts[n % pts.length]; d.tx = p[0]; d.ty = p[1]; });
+      PINS.forEach(function(d, n){ var p = pts[(n * 83 + 5) % pts.length]; d.tx = p[0]; d.ty = p[1]; });
+    }
+    /* the same dots again as the SLN mark, in units of its own half-height */
+    (function(){
+      var o = document.createElement('canvas'), q = o.getContext('2d'), Z = 400, pts = [], k, area = 0; o.width = o.height = Z;
+      q.scale(Z / 40, Z / 40); q.beginPath(); q.arc(8, 12.5, 7, 0, 6.2832); q.fill(); q.translate(22.7, 19.5); q.rotate(21 * D); q.lineCap = 'round'; q.lineWidth = 13; q.beginPath(); q.moveTo(0, -11); q.lineTo(0, 11); q.stroke();
+      var px = q.getImageData(0, 0, Z, Z).data; for(k = 3; k < px.length; k += 4) if(px[k] > 128) area++;
+      var g = Math.sqrt(area / (dots.length * .97)), x0 = Z, x1 = 0, y0 = Z, y1 = 0;
+      for(var row = 0, y = g / 2; y < Z; y += g * .9306, row++) for(var x = (row % 2) * g * .537; x < Z; x += g * 1.0746) if(px[((y | 0) * Z + (x | 0)) * 4 + 3] > 128){
+        pts.push([x, y]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+      }
+      seed = 23; for(k = pts.length - 1; k > 0; k--){ var j = Math.floor(rnd() * (k + 1)), t = pts[k]; pts[k] = pts[j]; pts[j] = t; }
+      var h = (y1 - y0) / 2; markGap = g / h; MK = {x:(x0 + x1) / 2 * 40 / Z, y:(y0 + y1) / 2 * 40 / Z, h:h * 40 / Z};
+      dots.forEach(function(d, n){ var p = pts[n % pts.length]; d.qx = (p[0] - (x0 + x1) / 2) / h; d.qy = (p[1] - (y0 + y1) / 2) / h; });
+    })();
+    function size(){
+      var r = cv.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+      var st = film.querySelector('.v30-stage'), nav = parseFloat(getComputedStyle(st).top) || 0;
+      top = film.getBoundingClientRect().top + window.scrollY - nav; step = (film.offsetHeight - st.offsetHeight) / LAST;
+      if(w === W && Math.abs(h - H) < 1) return;
+      W = w; H = h; tall = W < 760 || W < H; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = W * dpr; cv.height = H * dpr; letters(); grid();
+    }
+
+    /* where dot n sits in each formation: [x, y, size, strength, blue?] */
+    function spot(lo, la){   /* flat map */
+      var w = tall ? W * .95 : Math.min(W * .60, H * 1.25), k = w / 350, cx = tall ? W / 2 : W * .685, cy = tall ? H * .30 : H * .5;
+      return [cx + (lo - 8) * k * (.62 + .38 * Math.cos(la * D)), cy - (la - 16) * k * 1.12, k];
+    }
+    var BODY = [[0,-.27],[-.11,.1],[.11,.1],[-.11,.25],[.11,.25],[0,.16],[0,.2]];
+    function form(f, n, d, X, Y, R, sec){
+      var i, k, a, q;
+      if(f === 7){ q = spot(d.lo, d.la); return [q[0], q[1], q[2] * .86, .8, 0]; }
+      if(f === 8){   /* 500 people, six or seven dots each */
+        i = n % 500; k = Math.floor(n / 500); var cw = tall ? Math.min(W * .9, H * .56) / 25 : Math.min(W * .52, H * .9) / 25, chh = cw * 1.13, b = BODY[k];
+        var sway = Math.sin(sec * 1.3 + i * 2.4) * .05;
+        return [(tall ? W / 2 : W * .70) + (i % 25 - 12.25 + (Math.floor(i / 25) % 2) * .5 + b[0] + sway * (k ? .4 : 1)) * cw, (tall ? H * .30 : H * .5) + (Math.floor(i / 25) - 9.5 + b[1]) * chh, cw * (k ? .17 : .155), 1, 1];
+      }
+      if(f === 9){   /* a year as a circle: 100 projects, 100 lines */
+        i = n % 100; k = Math.floor(n / 100); a = (i * 3.6 - 90) * D; var len = .74 + .26 * Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1), w = ((sec * 16 - i) % 100 + 100) % 100, up = w < 14 ? 1 - w / 14 : 0;
+        q = R * (.36 + (.66 * len + up * .05) * k / 31);
+        return [X + Math.cos(a) * q, Y + Math.sin(a) * q, R * (.0045 + .0075 * k / 31) * (1 + up * .35), 1, 1];
+      }
+      if(f === 10) return [X + d.qx * R * 1.06, Y + d.qy * R * 1.06, markGap * R * 1.06 * .43, 1, 1];
+      q = cell(n % LIVE); k = Math.floor(n / LIVE); a = k * GA; i = GRID.r * Math.sqrt((k + .5) / FILL) * .98;
+      return [q[0] + Math.cos(a) * i, q[1] + Math.sin(a) * i, GRID.r / Math.sqrt(FILL) * .84, 1, 1];
+    }
+
+    var c = 0, want = 0, t0 = null, last = 0, raf = null, mx = -999, my = -999;
+    function read(){ want = Math.max(0, Math.min(LAST, (window.scrollY - top) / step)); }
+    function hold(x){ var f = Math.floor(x); return f + sm(.2, .8, x - f); }   /* rest on each chapter, travel between them */
+
+    function layers(){
+      chs.forEach(function(el, n){
+        var d = c - n, o = 1 - sm(.24, .46, Math.abs(d)); if(n === LAST && d > 0) o = 1;
+        el.style.opacity = o.toFixed(3); el.style.setProperty('--y', (-d * 60).toFixed(1) + 'px'); el.classList.toggle('now', o > .5);
+      });
+      var y = Math.max(0, Math.min(4, hold(c) - 1)), yo = sm(.55, .85, c) * (1 - sm(5.24, 5.46, c));
+      year.style.opacity = yo; line.style.opacity = yo; line.classList.toggle('now', yo > .5);
+      cols[1].style.setProperty('--r', y.toFixed(3)); cols[0].style.setProperty('--r', cl(y - 3).toFixed(3));
+      line.style.setProperty('--p', (y / 4).toFixed(4));
+      for(var b = 0; b < 5; b++) btns[b].setAttribute('aria-current', Math.round(y) === b ? 'step' : 'false');
+    }
+
+    function draw(now){
+      var k = hold(c), f = Math.min(LAST - 1, Math.floor(k)), u = k - f, A = CAM[tall ? 'tall' : 'wide'][f], B = CAM[tall ? 'tall' : 'wide'][f + 1];
+      var solid = sm(9.8, 9.95, c) * (1 - sm(10.05, 10.2, c)), beam = sm(5.45, 5.95, c) * (1 - sm(6.08, 6.35, c)), sec = reduce ? 0 : now / 1000, lon = (mix(A[0], B[0], u) + Math.sin(sec * .12) * 5 * (1 - sm(5.6, 6, c)) + Math.sin(sec * .3) * 48 * beam) * D, lat = mix(A[1], B[1], u) * D;
+      var X = mix(A[2], B[2], u) * W, Y = mix(A[3], B[3], u) * H, base = tall ? Math.min(W, H * .6) : Math.min(H, W * .61), R = mix(A[4], B[4], u) * base, G = mix(A[5], B[5], u);
+      var m = sm(.1, .92, c), arrive = reduce ? 1 : cl((now - t0) / 1700), you = sm(10.15, 10.85, c), seg = Math.min(LAST - 1, Math.floor(c)), part = c - seg, ppl = sm(4.35, 4.95, c) * (1 - sm(5.2, 5.5, c)), net = 1 - sm(5.2, 5.5, c);
+      var cl0 = Math.cos(lon), sl0 = Math.sin(lon), ca = Math.cos(lat), sa = Math.sin(lat);
+      function proj(v){ var x = v[0] * cl0 - v[2] * sl0, z = v[0] * sl0 + v[2] * cl0, y = v[1] * ca - z * sa; return [X + x * R, Y - y * R, v[1] * sa + z * ca, x, y]; }
+      function hid(p){ return p[2] < 0; }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      if(G < .01) return;
+
+      /* the body of the world */
+      var body = sm(.6, 1, m) * (1 - sm(6.1, 6.5, c)) * G, litc = 'rgb(' + C.lit.map(function(v, n){ return Math.round(mix(v, C.calm[n], Math.max(ppl, beam))); }).join() + ')';
+      if(body > 0){
+        var g = ctx.createRadialGradient(X - R * .3, Y - R * .4, R * .1, X, Y, R); g.addColorStop(0, C.a); g.addColorStop(1, C.b);
+        ctx.globalAlpha = body; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, R, 0, 6.2832); ctx.fill();
+      }
+      /* land: from its place in the numerals to its place on the globe. Grouped by look, so each group is one fill */
+      var gr = {}, rt = gap * .43, rg = Math.min(3.4, Math.max(.9, R * .0074)), n, d, p, e, x, y, s, al, key;
+      for(n = 0; n < dots.length; n++){
+        d = dots[n]; p = proj(d.v); e = cl(m * 1.55 - d.d * .55); e = e * e * (3 - 2 * e);
+        if(e >= 1 && p[2] <= 0 && c <= 6.1) continue;
+        x = d.tx; y = d.ty;
+        if(arrive < 1){ var q = cl(arrive * 1.6 - d.d * .6); q = 1 - Math.pow(1 - q, 4); x = mix(d.rx * W, x, q); y = mix(d.ry * H, y, q); }
+        if(e < .5 && mx > -900){ var dx = x - mx, dy = y - my, dd = dx * dx + dy * dy; if(dd < 12100){ var w = Math.sqrt(dd) || 1, push = (1 - w / 110) * 26 * (1 - e * 2); x += dx / w * push; y += dy / w * push; } }
+        if(e > 0){ var sw = Math.sin(Math.PI * e) * d.s * H * .55; x = mix(x, p[0], e) + sw; y = mix(y, p[1], e) - Math.abs(sw) * .5; }
+        al = mix(1, p[2] > 0 ? .35 + .65 * Math.min(1, p[2] * 1.6) : 0, e) * G; s = mix(rt, rg * (.55 + .45 * Math.max(0, p[2])), e);
+        var lit = c > d.on ? 1 : 0;
+        if(c > 6.1){
+          /* between two formations: each dot leaves in its own time and takes its own curve */
+          var z = cl(sm(.12, .86, part) * 1.5 - d.d * .5); z = z * z * (3 - 2 * z);
+          var a1 = seg === 6 ? [x, y, s, al, 1] : form(seg, n, d, X, Y, R, sec), b1 = form(seg + 1, n, d, X, Y, R, sec), bow = Math.sin(Math.PI * z) * d.s * H * .42;
+          x = mix(a1[0], b1[0], z) + bow; y = mix(a1[1], b1[1], z) - Math.abs(bow) * .4; s = mix(a1[2], b1[2], z); al = mix(a1[3], b1[3], z); lit = z > .5 ? b1[4] : a1[4];
+        }
+        if(solid > 0) al *= 1 - solid;
+        if(al < .03 || x < -9 || y < -9 || x > W + 9 || y > H + 9) continue;
+        key = (e < .45 ? 'i' : lit ? 'l' : 'g') + Math.round(al * 6);
+        (gr[key] || (gr[key] = [])).push(x, y, s);
+      }
+      for(key in gr){
+        var a = gr[key]; ctx.fillStyle = key[0] === 'i' ? C.ink : key[0] === 'l' ? litc : C.land; ctx.globalAlpha = +key.slice(1) / 6; ctx.beginPath();
+        for(n = 0; n < a.length; n += 3){ ctx.moveTo(a[n] + a[n+2], a[n+1]); ctx.arc(a[n], a[n+1], a[n+2], 0, 6.2832); }
+        ctx.fill();
+      }
+      /* links between branches, drawn outwards from the older one */
+      ctx.strokeStyle = C.pin; ctx.lineWidth = Math.max(1, R / 420); ctx.lineCap = 'round';
+      LINKS.forEach(function(l){
+        var e = cl((c - l.born - .05) / .3) * net; if(e <= 0) return;
+        var upto = (l.p.length - 1) * e, pen = false; ctx.globalAlpha = .6 * G * e; ctx.beginPath();
+        for(var k = 0; k <= upto; k++){ var p = proj(l.p[l.p.length - 1 - k]); if(hid(p)){ pen = false; continue; } if(pen) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); pen = true; }
+        ctx.stroke();
+        if(e > .98 && !reduce){
+          var q = proj(l.p[Math.floor(((sec * .22 + l.o) % 1) * (l.p.length - 1))]);
+          if(!hid(q)){ ctx.globalAlpha = G; ctx.fillStyle = C.pin; ctx.beginPath(); ctx.arc(q[0], q[1], Math.max(1.3, R * .0055), 0, 6.2832); ctx.fill(); }
+        }
+      });
+      /* the people */
+      if(ppl > 0){
+        ctx.fillStyle = C.man; ctx.globalAlpha = G; ctx.beginPath();
+        crowd.forEach(function(h){
+          var v = h.p.v, z = cl(ppl * 1.5 - h.d * .5), r = h.r * z, t = h.a + sec * h.w; if(z <= 0) return;
+          var ex = v[2], ez = -v[0], el = Math.hypot(ex, ez) || 1; ex /= el; ez /= el;   /* east; north is v x east */
+          var nx = v[1] * ez, ny = v[2] * ex - v[0] * ez, nz = -v[1] * ex, co = Math.cos(t) * r, si = Math.sin(t) * r, hh = 1.015;
+          var p = proj([(v[0] + ex * co + nx * si) * hh, (v[1] + ny * si) * hh, (v[2] + ez * co + nz * si) * hh]);
+          if(p[2] > .02){ ctx.moveTo(p[0] + 2, p[1]); ctx.arc(p[0], p[1], Math.max(1.3, R * .0088) * z, 0, 6.2832); }
+        });
+        ctx.fill();
+      }
+      /* the branches */
+      PINS.forEach(function(b){
+        var p = proj(b.v), e = sm(0, 1, m), born = cl((c - b.born) / .16), x = mix(b.tx, p[0], e), y = mix(b.ty, p[1], e), r = mix(rt * 1.25, Math.max(2.6, R * .0155), e);
+        var a = Math.max((1 - sm(.2, .7, e)) * arrive, born) * (p[2] > 0 ? 1 : 1 - e) * G * (1 - sm(6.1, 6.45, c)); if(a <= 0) return;
+        if(beam > 0 && p[2] > -.05){ var tp = 1 + .2 * beam, q = proj([b.v[0] * tp, b.v[1] * tp, b.v[2] * tp]); ctx.globalAlpha = a; ctx.strokeStyle = C.pin; ctx.lineWidth = Math.max(1.5, R / 190); ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(q[0], q[1]); ctx.stroke(); x = q[0]; y = q[1]; r *= 1 + beam * .1; }
+        if(born > 0 && born < 1 && !b.live){ ctx.globalAlpha = (1 - born) * a; ctx.strokeStyle = C.pin; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, r + born * R * .12, 0, 6.2832); ctx.stroke(); }
+        ctx.fillStyle = e < .5 ? C.spark : C.pin; ctx.globalAlpha = a;
+        if(e > .9 && beam < .5){ ctx.globalAlpha = a * .16; ctx.beginPath(); ctx.arc(x, y, r * 2.3, 0, 6.2832); ctx.fill(); ctx.globalAlpha = a; } ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
+      });
+      /* country pins drop on to the map one after another */
+      var pin = sm(6.62, 6.98, c) * (1 - sm(7.1, 7.3, c));
+      if(pin > 0) LANDS.forEach(function(l, n){
+        var o = cl(pin * 2 - n / LANDS.length), q = spot(l[0], l[1]), h = Math.max(6.5, q[2] * 4.3), y = q[1] - (1 - o) * (1 - o) * 46; if(o <= 0) return;
+        ctx.globalAlpha = o; ctx.fillStyle = C.spark; ctx.beginPath(); ctx.moveTo(q[0], y);
+        ctx.bezierCurveTo(q[0] - h * .25, y - h * .75, q[0] - h, y - h * 1.1, q[0] - h, y - h * 1.85); ctx.arc(q[0], y - h * 1.85, h, Math.PI, 0);
+        ctx.bezierCurveTo(q[0] + h, y - h * 1.1, q[0] + h * .25, y - h * .75, q[0], y); ctx.fill();
+        ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(q[0], y - h * 1.85, h * .38, 0, 6.2832); ctx.fill();
+      });
+      /* the dots close up into the solid SLN mark */
+      if(solid > 0){
+        var k2 = R * 1.06 / MK.h; ctx.save(); ctx.globalAlpha = solid; ctx.translate(X - MK.x * k2, Y - MK.y * k2); ctx.scale(k2, k2); ctx.fillStyle = ctx.strokeStyle = C.mark;
+        (function(q){ q.beginPath(); q.arc(8, 12.5, 7, 0, 6.2832); q.fill(); q.translate(22.7, 19.5); q.rotate(21 * D); q.lineCap = 'round'; q.lineWidth = 13; q.beginPath(); q.moveTo(0, -11); q.lineTo(0, 11); q.stroke(); })(ctx); ctx.restore();
+      }
+      /* the months, round the year of projects */
+      var mon = sm(8.6, 8.95, c) * (1 - sm(9.1, 9.3, c));
+      if(mon > 0){
+        ctx.globalAlpha = mon; ctx.fillStyle = C.ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '500 ' + Math.max(12, Math.min(16, R * .05)) + 'px ' + FONT;
+        'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ').forEach(function(t, n){ var a = (n * 30 - 90) * D; ctx.fillText(t, X + Math.cos(a) * R * 1.13, Y + Math.sin(a) * R * 1.13); });
+        ctx.textBaseline = 'alphabetic';
+      }
+      /* every branch in the goal: today's filled and named, the next one 'Yours?', the rest still to be started */
+      if(you > 0){
+        ctx.textAlign = 'center'; ctx.font = '500 ' + GRID.f + 'px ' + FONT; ctx.lineWidth = 1.6;
+        for(n = 0; n < GOAL; n++){
+          var ce2 = cell(n), o = cl(you * 2.4 - .6 - n * .016); if(o <= 0) continue;
+          if(n >= LIVE){
+            ctx.strokeStyle = n === 9 ? C.pin : C.ring; ctx.lineWidth = n === 9 ? 3 : 1.6; ctx.globalAlpha = o; ctx.beginPath(); ctx.arc(ce2[0], ce2[1], GRID.r, 0, 6.2832); ctx.stroke();
+            if(n === 9){ var pr = reduce ? .3 : (sec * .55) % 1; ctx.globalAlpha = (1 - pr) * o * .8; ctx.beginPath(); ctx.arc(ce2[0], ce2[1], GRID.r * (1 + pr * .34), 0, 6.2832); ctx.stroke(); }
+          }
+          if(n < 10){ ctx.globalAlpha = sm(.75, 1, you); ctx.fillStyle = C.ink; if(n === 9) ctx.font = ctx.font.replace('500', '700'); ctx.fillText(n === 9 ? 'Yours?' : NAMES[n] || '', ce2[0], ce2[1] + GRID.r + GRID.f * 1.45); }
+        }
+      }
+      ctx.globalAlpha = 1;
+    }
+    function loop(now){
+      if(t0 === null) t0 = now;
+      var dt = Math.min(.05, (now - last) / 1000); last = now; read();
+      c = reduce ? Math.round(want) : Math.abs(want - c) < .0005 ? want : c + (want - c) * (1 - Math.exp(-dt * 9));
+      layers(); draw(now); raf = requestAnimationFrame(loop);
+    }
+    function go(n){ window.scrollTo({top:top + step * n, behavior:reduce ? 'auto' : 'smooth'}); }
+    Array.prototype.forEach.call(btns, function(b){ b.addEventListener('click', function(){ go(+b.getAttribute('data-go')); }); });
+    film.addEventListener('focusin', function(e){ var s = e.target.closest('.v30-ch'); if(s && !s.classList.contains('now')) go(+s.getAttribute('data-ch')); });
+    film.addEventListener('pointermove', function(e){ if(e.pointerType === 'mouse'){ var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; } });
+    film.addEventListener('pointerleave', function(){ mx = my = -999; });
+    colours();
+    size(); read(); c = want; window.addEventListener('resize', size);
+    function start(){ W = 0; size(); new IntersectionObserver(function(en){
+      if(en[0].isIntersecting){ if(raf === null) raf = requestAnimationFrame(loop); } else if(raf !== null){ cancelAnimationFrame(raf); raf = null; }
+    }).observe(film); }
+    if(document.fonts && document.fonts.load) document.fonts.load('800 100px "Inter Variable"', '2030').then(start, start); else start();
+  })();
+
+</script>
+
+<style is:global>
+/* Project 2030 (.v30): one continuous piece with its own layout. Drawing and timing in the script above. */
+.v30{background:#f5f5f7;color:#0b0b10;--soft:#424248;--nh:var(--nav-h,68px)}
+.v30 h1,.v30 h2{font-family:var(--font);letter-spacing:-.045em;text-wrap:balance;margin:0}
+.v30-film:not(.on){padding:120px var(--gutter)}
+.v30-film:not(.on) :is(canvas,.v30-year,.v30-line){display:none}
+.v30-film:not(.on) .v30-ch{margin:0 auto 90px;max-width:760px}
+.v30-ch p{font-size:clamp(1.1rem,1.5vw,1.4rem);line-height:1.45;color:var(--soft);margin:0;text-wrap:balance}
+.v30-ch ul{list-style:none;margin:0;padding:0}
+.v30-film.on{height:960vh;height:960svh}
+.on .v30-stage{position:sticky;top:var(--nh);height:calc(100vh - var(--nh));height:calc(100svh - var(--nh));overflow:hidden}
+.on canvas{position:absolute;inset:0;width:100%;height:100%}
+.on .v30-ch{position:absolute;z-index:2;opacity:0;pointer-events:none;transform:translateY(var(--y,0))}
+.on .v30-ch.now{pointer-events:auto}
+.on .sy{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.on .v30-open{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px var(--gutter) 40px;pointer-events:none!important;gap:clamp(18px,4vh,44px)}
+.v30-open .pj{display:block;font-size:clamp(2rem,min(5.4vw,9vh),5.2rem);font-weight:600;line-height:1}
+.v30-open .yr{display:block;font-size:min(39vw,60vh);font-weight:800;line-height:.82;letter-spacing:-.015em;white-space:nowrap}
+.v30-open .yr i{font-style:normal;display:inline-block}
+.on .v30-open .yr{color:transparent}
+.v30-open .cue{display:none}
+.on .v30-open .cue{display:block;position:absolute;bottom:clamp(14px,3.4vh,34px);font-size:1rem;color:var(--soft)}
+.on .v30-open .cue::after{content:"";display:block;width:10px;height:10px;border-radius:50%;background:#1F1FE8;margin:10px auto 0;animation:v30cue 1.8s ease-in-out infinite}
+@keyframes v30cue{50%{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.on .v30-open .cue::after{animation:none}}
+.v30-year{position:absolute;z-index:2;left:max(var(--gutter),calc(50vw - 640px));top:calc(50% - .98em);display:flex;font-family:var(--font);font-weight:800;font-size:clamp(5rem,min(15vw,28vh),15rem);line-height:.9;height:.9em;letter-spacing:-.06em;overflow:hidden;font-variant-numeric:tabular-nums;padding-right:.08em}
+.v30-year .col i{display:block;font-style:normal;height:.9em;transform:translateY(calc(var(--r,0)*-100%))}
+.on .v30-y{left:max(var(--gutter),calc(50vw - 640px));top:calc(50% + clamp(8px,2.4vh,26px));width:min(40vw,520px);display:grid;gap:clamp(10px,1.8vh,18px);justify-items:start}
+.v30-y h2{font-size:clamp(1.7rem,min(3vw,5.4vh),3rem);line-height:1.04}
+.v30-line{position:absolute;z-index:3;left:max(var(--gutter),calc(50vw - 640px));right:max(var(--gutter),calc(50vw - 640px));bottom:clamp(14px,3.4vh,34px);display:flex;justify-content:space-between;pointer-events:none}
+.v30-line.now{pointer-events:auto}
+.v30-line::before,.v30-line i{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:#C9C9D4}
+.v30-line i{background:#1F1FE8;transform:scaleX(var(--p,0));transform-origin:0 50%}
+.v30-line::after{content:"";position:absolute;top:-6px;left:calc(var(--p,0)*100%);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#1F1FE8}
+.v30-line button{background:none;border:0;padding:16px 0 10px;font:inherit;font-size:1rem;color:#62626E;cursor:pointer;min-width:44px}
+.v30-line button:first-of-type{text-align:left}.v30-line button:last-of-type{text-align:right}
+.v30-line button[aria-current=step],.v30-line button:hover{color:inherit;font-weight:600}
+.on .v30-goal{left:max(var(--gutter),calc(50vw - 640px));top:0;bottom:0;width:min(38vw,500px);display:flex;flex-direction:column;justify-content:center;gap:clamp(12px,2.4vh,22px)}
+.v30-goal h2{font-size:clamp(1.9rem,min(3.4vw,6.2vh),3.4rem);line-height:1.02}
+.v30-goal h2 b{display:block;font-weight:800;font-size:clamp(5rem,min(14vw,27vh),14rem);line-height:.86;letter-spacing:-.06em;margin:0 0 .1em -.04em;white-space:nowrap}
+.on .v30-keep{left:max(var(--gutter),calc(50vw - 640px));top:0;bottom:0;width:min(52vw,700px);display:flex;flex-direction:column;justify-content:center}
+.v30-keep h2{font-size:clamp(2.2rem,min(5vw,9.4vh),5rem);line-height:.96}
+.v30-keep ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3.2vh,32px) clamp(24px,3vw,48px);margin-top:clamp(22px,5.4vh,56px);color:var(--soft);line-height:1.4}
+.v30-keep li b{display:block;font-weight:600;font-size:clamp(1.2rem,1.6vw,1.5rem);letter-spacing:-.03em;color:#0b0b10;margin-bottom:3px}
+.on .v30-you{inset:0;transform:none}
+.v30-you h2{font-size:clamp(2.1rem,min(5.4vw,9.4vh),5.4rem);line-height:.98;text-align:center;max-width:none;margin:0 auto;padding:clamp(28px,6vh,72px) var(--gutter) 0}
+.v30-you h2 span{display:block}
+.v30-film:not(.on) .v30-ring{display:none}
+.v30-ring{position:absolute;border-radius:50%;transition:background .2s ease}
+.v30-ring:hover{background:rgba(31,31,232,.16)}
+.on .v30-you .btn{position:absolute;left:50%;bottom:clamp(20px,5vh,48px);transform:translateX(-50%);white-space:nowrap}
+@media (max-width:759px),(orientation:portrait){
+  .on .v30-keep{left:var(--gutter);right:var(--gutter);width:auto;top:27%;bottom:12px;justify-content:flex-start}
+  .v30-open .yr{font-size:min(35vw,40vh)}
+  .v30-year{left:var(--gutter);top:56%;font-size:clamp(4.4rem,23vw,11rem)}
+  .on .v30-y{left:var(--gutter);right:var(--gutter);width:auto;top:calc(56% + clamp(4.4rem,23vw,11rem)*.9 + 10px);gap:8px}
+  .v30-y h2{font-size:clamp(1.5rem,4.6vw,2.6rem)}
+  .v30-ch p{font-size:clamp(1rem,2.4vw,1.3rem)}
+  .on .v30-goal{left:var(--gutter);right:var(--gutter);width:auto;top:60%;bottom:auto;justify-content:flex-start;gap:8px}
+  .v30-goal h2{font-size:clamp(1.6rem,5vw,2.8rem)}
+  .v30-goal h2 b{font-size:clamp(4.4rem,23vw,11rem)}
+  .v30-line{left:var(--gutter);right:var(--gutter);bottom:10px}
+  .v30-line button{font-size:.9rem;padding:12px 0 6px}
+}
+@media (max-width:759px){
+  .v30-keep ul{grid-template-columns:minmax(0,1fr);gap:11px;margin-top:22px;font-size:.95rem;line-height:1.35}
+  .v30-keep li b{font-size:1.12rem;margin-bottom:1px}
+}
+@media (max-width:759px) and (max-height:720px){
+  .on .v30-keep{top:25.5%}
+  .v30-keep h2{font-size:1.75rem}
+  .v30-keep ul{gap:7px;margin-top:14px;font-size:.86rem;line-height:1.3}
+  .v30-keep li b{font-size:1rem}
+  .v30-you h2{font-size:1.75rem;padding-top:24px}
+  .on .v30-y{gap:5px}
+}
+</style>

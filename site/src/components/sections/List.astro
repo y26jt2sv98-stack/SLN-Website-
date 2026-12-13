@@ -1,0 +1,47 @@
+---
+// Ruled rows (system §G): title, one line, optional meta. Replaces icon grids and numbered card rows.
+interface Item { title: string; text: string; meta?: string }
+interface Props {
+  id: string;
+  title: string;
+  cont?: string;
+  lead?: string;
+  items: Item[];
+  ground?: 'white' | 'paper' | 'night';
+}
+const { id, title, cont, lead, items, ground = 'white' } = Astro.props;
+---
+<section class:list={['ls', `g-${ground}`, { night: ground === 'night' }]} data-ground={ground} data-section="list" aria-labelledby={id}>
+  <div class="wrap ls__grid">
+    <div class="ls__head" data-reveal>
+      <h2 id={id} class:list={['t-h2', { 't-two': cont }]}>{title}{cont && <> <span>{cont}</span></>}</h2>
+      {lead && <p class="t-lead ls__lead">{lead}</p>}
+    </div>
+    <ul role="list" class="ls__rows" data-reveal>
+      {items.map((it) => (
+        <li class="ls__row">
+          <h3 class="ls__title">{it.title}</h3>
+          <p class="t-body ls__text">{it.text}</p>
+          {it.meta && <p class="t-meta ls__meta">{it.meta}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .ls { padding-block: var(--sec); }
+  .ls__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(36px, 6vw, 112px); align-items: start; }
+  .ls__head { position: sticky; top: calc(var(--nav-h) + 32px); }
+  .ls__lead { margin-top: clamp(20px, 3vh, 32px); max-width: 32ch; }
+  .ls__rows { margin: 0; border-top: 1px solid var(--line); }
+  .ls__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; padding: clamp(18px, 2.6vh, 26px) 0; border-bottom: 1px solid var(--line); }
+  .night .ls__rows, .night .ls__row { border-color: var(--ink-2); }
+  .ls__title { grid-column: 1; font-size: var(--t-lead); font-weight: 600; letter-spacing: -0.02em; line-height: 1.25; }
+  .ls__text { grid-column: 1; margin-top: 4px; }
+  .ls__meta { grid-column: 2; grid-row: 1; align-self: start; padding-top: 4px; white-space: nowrap; }
+  @media (max-width: 899px) {
+    .ls__grid { grid-template-columns: 1fr; }
+    .ls__head { position: static; }
+  }
+</style>

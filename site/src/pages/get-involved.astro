@@ -1,0 +1,233 @@
+---
+// Get involved (/get-involved), built 2026-12-13 to the agreed page standard. It replaces the live site's Join page:
+// every line comes from pages/join.html on the live site, written by Alex.
+// The form posts to the same Cloudflare Worker as the live site (form-name "get-involved"; fields route, name, email,
+// location, age, message, consent; honeypot "company"), which stores it in the D1 database sln-forms. The fields
+// match cloudflare/worker.js FORMS exactly; do not rename them.
+import Base from '../layouts/Base.astro';
+import '../styles/reference.css';
+
+const email = 'alexwreford.slnuk@gmail.com'; // the contact address published on the live site's Privacy and Safeguarding pages
+
+// The three routes in (live Join page). `route` preselects the form's first question.
+const routes = [
+  { id: 'young-people', n: '01', title: 'I’m a young leader', text: 'Join SLN Community, join a branch team or start something of your own.', tags: ['You own it', 'Real responsibility', 'Any age under 25'], cta: 'Start building', route: 'Build something' },
+  { id: 'professionals', n: '02', title: 'I’m a professional', text: 'Mentor, advise or open a door for young people in SLN.', tags: ['Mentor', 'Advise', 'Open doors'], cta: 'Back a young leader', route: 'Mentor or advise' },
+  { id: 'organisations-route', n: '03', title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies can partner with SLN.', tags: ['Partner', 'Collaborate', 'Create opportunities'], cta: 'Partner with SLN', route: 'Partner with SLN' },
+];
+// The form's first question (live Join page), plus joining the SLN team, which the Leadership page links here.
+const choices = ['Build something', 'Lead something', 'Join or start a branch', 'Join the SLN team', 'Mentor or advise', 'Partner with SLN', 'Join the SLN Community', 'Submit an event', 'Still working it out'];
+const ages = ['Under 16', '16–18', '19–24', '25+', 'Prefer not to say'];
+// Partnering with SLN (live Join page).
+const partnerships = [
+  { title: 'Projects', text: 'Work with a branch on a project in your community.', tag: 'Collaboration' },
+  { title: 'Events', text: 'Co-host a flagship, panel or skill clinic, or offer a space.', tag: 'Events · Facilities' },
+  { title: 'Expertise', text: 'Mentoring, advice and skills.', tag: 'Mentoring' },
+  { title: 'Resources', text: 'Funding, sponsorship or in-kind support that helps branches deliver.', tag: 'Funding · In kind' },
+  { title: 'Access', text: 'Open doors to communities, students and opportunities.', tag: 'Reach' },
+  { title: 'Research', text: 'Support evidence and advocacy on young people’s leadership.', tag: 'Research · Advocacy' },
+];
+---
+<Base
+  title="Get involved | Student Leadership Network"
+  description="Join SLN as a young leader, back young people as a professional, or partner with SLN as an organisation. Pick your route, or just get in touch."
+>
+
+  <div class="rf-compact">
+
+  <!-- 1. Heading and the three routes in -->
+  <!-- No photo header (Alex 2026-12-13: "straight in"): the page opens on the heading and the three routes. -->
+  <section id="routes" class="rf-sec g-white gi-top" aria-labelledby="g-title">
+    <div class="wrap">
+      <div class="gi-headrow">
+        <div>
+          <h1 id="g-title" class="gi-title">Get involved.</h1>
+        </div>
+        <p class="rf-lead gi-left">Pick your route below, or <a href="#form">fill in the form</a>.</p>
+      </div>
+      <ul role="list" class="gi-routes">
+        {routes.map((r) => (
+          <li id={r.id}>
+            <span class="gi-n">{r.n}</span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+            <ul role="list" class="gi-tags">{r.tags.map((t) => <li>{t}</li>)}</ul>
+            <a class="btn btn--black gi-pick" href="#form" data-route={r.route}>{r.cta} <span aria-hidden="true">→</span></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. The form (posts to the live Worker; see the note at the top) -->
+  <section id="form" class="rf-sec g-paper" aria-labelledby="g-form">
+    <div class="wrap gi-formrow">
+      <div class="gi-formintro">
+                <h2 id="g-form" class="rf-statement gi-left">Get in touch.</h2>
+        <p class="rf-lead gi-left">Tell us what you’d like to do.</p>
+        <div class="gi-next">
+          <strong>What happens next</strong>
+          <p>Someone from the team reads every message and replies by email.</p>
+        </div>
+      </div>
+      <form class="gi-form" id="joinform" name="get-involved" method="POST" action="/" novalidate>
+        <input type="hidden" name="form-name" value="get-involved" />
+        <p class="gi-hp" aria-hidden="true"><label>Company <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+        <fieldset class="gi-field">
+          <legend class="gi-label">What brings you here?</legend>
+          <div class="gi-pills">
+            {choices.map((c, i) => <label class="gi-pill"><input type="radio" name="route" value={c} checked={i === 0} /><span>{c}</span></label>)}
+          </div>
+        </fieldset>
+        <div class="gi-two">
+          <div class="gi-field"><label class="gi-label" for="gf-name">Your name</label><input id="gf-name" name="name" type="text" required autocomplete="name" placeholder="First and last" /></div>
+          <div class="gi-field"><label class="gi-label" for="gf-email">Email</label><input id="gf-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" /></div>
+        </div>
+        <div class="gi-two">
+          <div class="gi-field"><label class="gi-label" for="gf-place">Where you’re based</label><input id="gf-place" name="location" type="text" required autocomplete="address-level2" placeholder="City and country" /></div>
+          <div class="gi-field"><label class="gi-label" for="gf-age">Age group</label>
+            <select id="gf-age" name="age" required><option value="">Select…</option>{ages.map((a) => <option>{a}</option>)}</select>
+          </div>
+        </div>
+        <div class="gi-field"><label class="gi-label" for="gf-msg">What do you want to build, or how would you like to help?</label><textarea id="gf-msg" name="message" required rows="4" placeholder="A few sentences is plenty."></textarea></div>
+        <label class="gi-consent"><input type="checkbox" name="consent" value="yes" required /><span>I’m happy for SLN to contact me about getting involved. We’ll only use your details to reply to you.</span></label>
+        <div class="gi-send">
+          <button class="btn btn--lg gi-submit" type="submit">Send it <span aria-hidden="true">→</span></button>
+          <p class="gi-status" id="gf-status" role="status" aria-live="polite"></p>
+        </div>
+        <p class="gi-note">By sending this you agree to our <a href="/privacy">Privacy Policy</a>, which explains how we handle your information and the extra protections that apply if you are under 18.</p>
+      </form>
+      <div class="gi-done" id="gf-done" hidden tabindex="-1">
+        <p class="rf-eyebrow">Sent</p>
+        <h3>Thank you. We’ve got it.</h3>
+        <p>Someone from the team will reply by email.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Partnering with SLN -->
+  <section id="organisations" class="rf-sec rf-dark" aria-labelledby="g-partners">
+    <div class="wrap">
+      <div class="gi-headrow gi-headrow--single">
+        <h2 id="g-partners" class="rf-statement gi-left">Ways to partner with&nbsp;SLN.</h2>
+      </div>
+      <ul role="list" class="gi-partners">
+        {partnerships.map((p) => <li><span>{p.tag}</span><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      </ul>
+      <p class="gi-partnercta"><a class="btn btn--lg btn--white gi-pick" href="#form" data-route="Partner with SLN">Talk to us about partnering <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
+  </div>
+</Base>
+
+<script define:vars={{ email }}>
+  const form = document.getElementById('joinform');
+  const status = document.getElementById('gf-status');
+  const done = document.getElementById('gf-done');
+  const pickRoute = (value) => {
+    const r = form?.querySelector(`input[name="route"][value="${CSS.escape(value)}"]`);
+    if (r) r.checked = true;
+  };
+  // Route buttons and ?route= links preselect the form's first question.
+  document.querySelectorAll('.gi-pick[data-route]').forEach((a) => a.addEventListener('click', () => pickRoute(a.dataset.route)));
+  const q = new URLSearchParams(location.search).get('route');
+  if (q) pickRoute(q);
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+    const btn = form.querySelector('.gi-submit');
+    btn.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const res = await fetch('/', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    } catch {
+      btn.disabled = false;
+      status.innerHTML = `That didn’t send. Please try again, or email us at <a href="mailto:${email}">${email}</a>.`;
+    }
+  });
+</script>
+
+<style>
+  .rf-compact :global(.rf-sec) { padding-block: clamp(44px, 4.6vw, 76px) !important; }
+  .rf-compact :global(.rf-statement) { font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem); }
+  .rf-compact :global(.rf-lead) { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem); }
+  .gi-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: clamp(24px, 2.8vw, 40px); }
+  .gi-left { text-align: left; margin: 0; }
+
+  /* Routes */
+  .gi-routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .gi-routes > li { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 34px); border-radius: 24px; background: var(--paper); scroll-margin-top: 80px; }
+  .gi-n { font-size: 0.875rem; font-weight: 600; color: var(--blue); }
+  .gi-routes h3 { margin: 14px 0 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  .gi-routes p { margin: 10px 0 0; color: var(--ink-2); line-height: 1.55; }
+  .gi-tags { list-style: none; margin: 16px 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .gi-tags li { padding: 5px 11px; border-radius: 999px; background: #fff; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
+  .gi-routes .btn { margin-top: auto; align-self: flex-start; }
+
+  /* Form */
+  .gi-formrow { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
+  .gi-formintro .rf-lead { margin-top: 14px; }
+  .gi-next { margin-top: clamp(22px, 2.4vw, 32px); padding: 20px 22px; border-radius: 20px; background: #fff; }
+  .gi-next strong { font-weight: 600; }
+  .gi-next p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.5; }
+  .gi-form, .gi-done { padding: clamp(22px, 2.6vw, 36px); border-radius: 28px; background: #fff; }
+  .gi-form { display: grid; gap: 16px; }
+  .gi-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .gi-field { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .gi-label { padding: 0; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
+  .gi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .gi-form input[type='text'], .gi-form input[type='email'], .gi-form select, .gi-form textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+    font: inherit; font-size: 1rem; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  }
+  .gi-form textarea { resize: vertical; min-height: 104px; }
+  .gi-form input:focus-visible, .gi-form select:focus-visible, .gi-form textarea:focus-visible { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-tint); }
+  .gi-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gi-pill { position: relative; cursor: pointer; }
+  .gi-pill input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+  .gi-pill span { display: block; padding: 8px 14px; border-radius: 999px; background: var(--paper); font-size: 0.875rem; font-weight: 500; color: var(--ink-2); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+  .gi-pill input:checked + span { background: var(--blue); color: #fff; }
+  .gi-pill input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .gi-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9375rem; color: var(--ink-2); line-height: 1.45; cursor: pointer; }
+  .gi-consent input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: var(--blue); }
+  .gi-send { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .gi-status { margin: 0; font-size: 0.9375rem; color: var(--ink-2); }
+  .gi-status a { color: var(--blue); }
+  .gi-note { margin: 0; font-size: 0.8125rem; color: var(--muted); line-height: 1.5; }
+  .gi-note a { color: inherit; }
+  .gi-done h3 { margin: 6px 0 0; font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; }
+  .gi-done p:not(.rf-eyebrow) { margin: 10px 0 0; color: var(--ink-2); }
+  .gi-done:focus { outline: none; }
+
+  /* Partnerships */
+  #organisations { scroll-margin-top: 68px; }
+  .gi-partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .gi-partners li { padding: clamp(20px, 2vw, 28px); border-radius: 22px; background: #141418; border: 1px solid #24242b; }
+  .gi-partners span { font-size: 0.8125rem; font-weight: 600; color: #a9a9ff; }
+  .gi-partners h3 { margin: 10px 0 0; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; color: #f5f5f7; }
+  .gi-partners p { margin: 8px 0 0; color: #a1a1a6; line-height: 1.5; }
+  .gi-partnercta { margin: clamp(22px, 2.4vw, 32px) 0 0; }
+
+  @media (max-width: 1000px) {
+    .gi-routes, .gi-partners { grid-template-columns: 1fr 1fr; }
+    .gi-formrow { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    .gi-headrow, .gi-two, .gi-routes, .gi-partners { grid-template-columns: 1fr; }
+  }
+  .gi-pick span, .gi-submit span { margin-left: 0.35em; }
+  .rf-compact :global(.rf-sec.gi-top) { padding-top: calc(var(--nav-h, 68px) + clamp(8px, 1.6vw, 28px)) !important; }
+  .gi-title { margin: 6px 0 0; font-size: clamp(2.5rem, 1.4rem + 3.2vw, 4.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+  .gi-headrow .rf-lead a { color: var(--blue); text-underline-offset: 3px; }
+  #routes > .wrap > .gi-headrow { margin-bottom: clamp(28px, 3vw, 44px); }
+  .gi-headrow--single { grid-template-columns: 1fr; }
+</style>

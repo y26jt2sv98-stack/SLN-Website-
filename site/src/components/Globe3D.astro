@@ -1,0 +1,96 @@
+---
+// The 3D dotted globe in Project 2030's style (Alex 2026-12-13: "use the 3d style the globe is in in project 2030 for
+// any stuff like that instead. its either photo or 3d"). The same land points (data/landmask.ts), soft white body,
+// depth shading and blue: the dots (Alex 2026-12-13: "just loads of dots like the project 2030 one") and map pins covering it ("pins with the pin part and the point, and just cover the globe in them"): blue spreads out from SLN's real branches
+// until every land dot is blue, while the world turns steadily (one turn every 40 s). Timed, never tied to scrolling.
+// Decorative: the words beside it carry the meaning.
+import { branches } from '../data/site';
+const GEO: Record<string, [number, number]> = {
+  edinburgh: [-3.19, 55.95], glasgow: [-4.25, 55.86], aberdeen: [-2.1, 57.15], oxford: [-1.26, 51.75], exeter: [-3.53, 50.72],
+  london: [-0.13, 51.51], chennai: [80.27, 13.08], pakistan: [69.4, 29.6], china: [104, 34.5],
+};
+const pins = branches.filter((b) => GEO[b.key]).map((b) => GEO[b.key]);
+// The places Project 2030's film uses for the branches still to come (its own list), so the globe is covered in pins.
+// Drawn paler than today's nine, so the real branches stay distinct.
+const more: [number, number][] = [[13.4,52.5],[-2.24,53.48],[2.35,48.86],[-5.93,54.6],[55.3,25.2],[16.37,48.2],[-3.18,51.48],[8.54,47.37],[36.8,-1.3],[10,53.55],
+  [-74,40.7],[3.4,6.5],[-79.4,43.7],[-46.6,-23.6],[18.4,-33.9],[103.8,1.35],[-95.4,29.8],[151.2,-33.9],[-99.1,19.4],[139.7,35.7],[114.1,30.6],
+  [77.2,28.6],[121.5,31.2],[-118.2,34],[11.6,48.1],[67,24.9],[151,-27.5],[-43.2,-22.9],[28,-26.2],[7.5,9.1],[-123.1,49.3],
+  [72.9,19.1],[-87.6,41.9],[4.8,45.8],[145,-37.8],[116.4,39.9],[88.4,22.6],[39.7,-4],[135.5,34.7],[-60,-3.1],[-103.3,20.7]];
+interface Props { lon?: number; lat?: number; class?: string }
+const { lon = 42, lat = 28, class: cls } = Astro.props;
+---
+<div class:list={['g3', cls]} data-pins={JSON.stringify(pins)} data-more={JSON.stringify(more)} data-lon={lon} data-lat={lat} aria-hidden="true"><canvas></canvas></div>
+
+<script>
+  import { MASK } from '../data/landmask';
+  const D = Math.PI / 180, N = 12000, GA = Math.PI * (3 - Math.sqrt(5));
+  const bits = atob(MASK);
+  const vec = (lo: number, la: number) => { lo *= D; la *= D; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+  const ang = (a: number[], b: number[]) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] * b[1] + a[2] * b[2])));
+  const cl = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
+  const sm = (a: number, b: number, v: number) => { v = cl((v - a) / (b - a)); return v * v * (3 - 2 * v); };
+  const land: number[][] = [];
+  for (let i = 0; i < N; i++) if ((bits.charCodeAt(i >> 3) >> (i & 7)) & 1) land.push(vec((i * GA) / D, Math.asin(1 - (2 * (i + 0.5)) / N) / D));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('.g3').forEach((el) => {
+    const cv = el.querySelector('canvas')!, ctx = cv.getContext('2d')!;
+    const P = (JSON.parse(el.dataset.pins || '[]') as [number, number][]).map(([lo, la]) => vec(lo, la));
+    const ALL = P.map((v) => ({ v, real: true })).concat((JSON.parse(el.dataset.more || '[]') as [number, number][]).map(([lo, la]) => ({ v: vec(lo, la), real: false })));
+    const lon0 = Number(el.dataset.lon), lat0 = Number(el.dataset.lat);
+    // each land point: how far it is from the nearest branch (blue spreads outward from the branches)
+    const dist = land.map((v) => Math.min(...P.map((p) => ang(p, v))));
+    let W = 0, H = 0, dpr = 1, on = false, raf = 0, t0 = performance.now();
+    const size = () => {
+      const r = el.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    };
+    // time since it first came into view, not scroll position: 0 to 1 over four seconds
+    let seen = 0;
+    const progress = () => (reduce ? 1 : seen ? cl((performance.now() - seen) / 6000) : 0);
+    const draw = (now: number) => {
+      const p = progress(), sec = reduce ? 0 : (now - t0) / 1000;
+      const lon = (lon0 - sec * 9) * D, lat = lat0 * D, cl0 = Math.cos(lon), sl0 = Math.sin(lon), ca = Math.cos(lat), sa = Math.sin(lat);
+      const R = Math.min(W, H) * 0.46, X = W / 2, Y = H / 2;
+      const proj = (v: number[]) => { const x = v[0] * cl0 - v[2] * sl0, z = v[0] * sl0 + v[2] * cl0, y = v[1] * ca - z * sa; return [X + x * R, Y - y * R, v[1] * sa + z * ca]; };
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      // the body of the world
+      const g = ctx.createRadialGradient(X - R * 0.3, Y - R * 0.4, R * 0.1, X, Y, R); g.addColorStop(0, '#FFFFFF'); g.addColorStop(1, '#E6E6EE');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(X, Y, R, 0, 6.2832); ctx.fill();
+      // land, grouped by colour and depth so each group is one fill
+      const reach = sm(0.1, 1, p) * 3.2, rg = Math.min(3.4, Math.max(0.9, R * 0.0074));
+      const groups: Record<string, number[]> = {};
+      for (let n = 0; n < land.length; n++) {
+        const q = proj(land[n]); if (q[2] <= 0) continue;
+        const lit = dist[n] < reach ? 1 : 0, band = Math.min(5, Math.floor(q[2] * 6));
+        (groups[lit + ':' + band] ||= []).push(q[0], q[1], rg * (0.55 + 0.45 * q[2]));
+      }
+      for (const k in groups) {
+        const [lit, band] = k.split(':').map(Number), a = 0.35 + 0.65 * Math.min(1, ((band + 0.5) / 6) * 1.6);
+        ctx.globalAlpha = a; ctx.fillStyle = lit ? 'rgb(52,52,240)' : '#A4A4B4'; ctx.beginPath();
+        const d = groups[k]; for (let i = 0; i < d.length; i += 3) { ctx.moveTo(d[i] + d[i + 2], d[i + 1]); ctx.arc(d[i], d[i + 1], d[i + 2], 0, 6.2832); }
+        ctx.fill();
+      }
+      // map pins, a round head on a point, back to front. Today's nine in SLN blue; the rest paler. They drop in once.
+      const ph = Math.max(16, R * 0.085), drop = sm(0, 0.3, p);
+      ALL.map((m) => ({ m, q: proj(m.v) })).filter((o) => o.q[2] > 0.08).sort((a, b) => a.q[2] - b.q[2]).forEach(({ m, q }) => {
+        const k = (0.7 + 0.3 * q[2]) * (m.real ? 1 : 0.82), h = ph * k, r = h * 0.36, x = q[0], y = q[1] - (1 - drop) * h * 1.5, cy = y - h + r;
+        ctx.globalAlpha = drop * (0.55 + 0.45 * q[2]);
+        ctx.fillStyle = 'rgba(11,11,16,0.18)'; ctx.beginPath(); ctx.ellipse(q[0], q[1], r * 0.55, r * 0.2, 0, 0, 6.2832); ctx.fill();
+        ctx.fillStyle = m.real ? '#1F1FE8' : '#8E8EF2'; ctx.beginPath();
+        ctx.arc(x, cy, r, Math.PI * 0.85, Math.PI * 0.15); ctx.lineTo(x, y); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(x, cy, r * 0.42, 0, 6.2832); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      if (on && !reduce) raf = requestAnimationFrame(draw);
+    };
+    size(); new ResizeObserver(() => { size(); draw(performance.now()); }).observe(el);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !seen) seen = performance.now(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }).observe(el);
+    if (reduce) draw(0);
+  });
+</script>
+
+<style>
+  .g3 { position: relative; width: 100%; height: 100%; min-height: 260px; }
+  .g3 canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+</style>

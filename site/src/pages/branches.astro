@@ -1,0 +1,486 @@
+---
+import Opener from '../components/Opener.astro';
+import branchesOpen from '../assets/photos/tm-join-1600.webp';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../data/img';
+import Dots from '../components/Dots.astro';
+import { branches, branchCountries, inWords, targets2030 } from '../data/site';
+
+import projectsImg from '../assets/photos/jn-org-1100.webp';
+import webinarImg from '../assets/photos/jn-pro-1100.webp';
+import meetupImg from '../assets/photos/cm-crowd-2400.webp';
+import clinicImg from '../assets/photos/jn-young-1100.webp';
+import communityImg from '../assets/photos/cm-build-1800.webp';
+import sophieImg from '../assets/photos/leaders/sophie-holmes.webp';
+import tylerImg from '../assets/photos/leaders/tyler-davies.webp';
+import Message from '../components/Message.astro';
+// Words for Tyler Davies (Alex, 2026-12-12: "add in branches a message from Tyler Davies, President & COO. since he runs branches").
+// Words supplied by Alex, 2026-12-12, verbatim.
+const tylerWords = [
+  "Leadership begins with taking responsibility for the world around us. I believe young people should have both the freedom to decide what that means for them and the opportunity to act on it.",
+  "Through our branches, we are bringing together a generation with the ambition, ideas and determination to address the challenges facing their own communities. We are giving young people the responsibility to lead projects, build partnerships and turn their ambitions into something tangible.",
+  "What excites me most about SLN is what we can achieve collectively. Every project, every branch and every individual contribution is part of a much greater ambition: to make youth-led community action an established part of society.",
+];
+// Branch leads' portraits (Alex, 2026-12-12: "add sophies photo to edinburgh flagship").
+const leadImgs: Record<string, ImageMetadata> = { edinburgh: sophieImg };
+// full titles as on the live team page
+const leadTitles: Record<string, string> = { edinburgh: 'Director of Legal Affairs and Branch Director, Edinburgh' };
+
+
+const capitalise = (t: string) => t[0].toUpperCase() + t.slice(1);
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const cityImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/cities/*.webp', { eager: true });
+const cityImg = (key: string) => cityImgs[`../assets/photos/cities/${key === 'chennai' ? 'india' : key}.webp`]?.default;
+const target = (label: string) => targets2030.find((t) => t.label === label)?.value;
+
+const stats = [
+  { value: String(branches.length), label: 'Branches today' },
+  { value: String(branchCountries.length), label: 'Countries' },
+  { value: target('branches') ?? '', label: 'Branches targeted by 2030' },
+];
+
+const order = ['aberdeen', 'edinburgh', 'glasgow', 'oxford', 'exeter', 'london', 'pakistan', 'china', 'chennai'];
+const film = (key: string) => branches.find((b) => b.key === key)!;
+const cityFilms = [
+  { b: film('edinburgh'), src: '/video/sln-edinburgh.mp4', poster: '/video/sln-edinburgh-poster.jpg', dark: false },
+  { b: film('london'), src: '/video/sln-london.mp4', poster: '/video/sln-london-poster.jpg', dark: true },
+];
+const route = [...branches].sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+
+const standards = [
+  { title: 'An active team', text: 'A Branch Director and a team of young people, each with a real role.' },
+  { title: 'A local focus', text: 'Real challenges and opportunities in its own community, chosen by the branch.' },
+  { title: 'Projects that deliver', text: 'Initiatives designed and led by the team, from first idea to finished work.' },
+  { title: 'Local partners', text: 'Relationships with schools, universities, charities and organisations nearby.' },
+  { title: 'Clear records', text: 'What was done and what changed, recorded and reported to the network.' },
+  { title: 'Sharing back', text: 'What one branch learns goes back to the network, so the next starts further ahead.' },
+];
+
+const director = { icon: 'lead', role: 'Branch Director', text: 'Leads the branch, builds the team and decides with them what the branch works on.' };
+const team = [
+  { icon: 'ops', role: 'Operations', text: 'Keeps the branch running day to day and deputises for the Director.' },
+  { icon: 'research', role: 'Research and policy', text: 'Looks into the issues the branch takes on, so its work rests on evidence.' },
+  { icon: 'people', role: 'Membership and volunteers', text: 'Brings young people in and finds each of them a role.' },
+  { icon: 'partners', role: 'Partnerships and outreach', text: 'Builds links with schools, universities, charities and local organisations.' },
+  { icon: 'story', role: 'Marketing', text: 'Tells the branch’s story locally and gets people to what it runs.' },
+];
+
+// Simple line icons (24x24, stroke) for the branch roles
+const icons: Record<string, string> = {
+  lead: '<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/>',
+  ops: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>',
+  research: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 6 6"/>',
+  people: '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.1c2.6.3 4.5 2.6 4.5 5.4"/>',
+  partners: '<path d="M10 14a4 4 0 0 0 5.7 0l3.6-3.6a4 4 0 0 0-5.7-5.7L12 6.3"/><path d="M14 10a4 4 0 0 0-5.7 0l-3.6 3.6a4 4 0 0 0 5.7 5.7l1.6-1.6"/>',
+  story: '<path d="M3 10v4h3l6 4V6L6 10z"/><path d="M16 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>',
+};
+
+const activities = [
+  { img: projectsImg, alt: 'Several pairs of hands planting seedlings in small pots of soil.', short: 'Projects', title: 'Community projects', text: 'Branch-led volunteering, school visits and community projects that members can join.' },
+  { img: webinarImg, alt: 'Two young men looking at a laptop together and smiling.', short: 'Webinars', title: 'Webinars', text: 'Online talks on practical topics, hosted by different branches for the whole network.' },
+  { img: meetupImg, alt: 'A large group of young people sitting close together, smiling.', short: 'Meetups', title: 'Local meetups', text: 'Informal get-togethers for members in the same city.' },
+  { img: clinicImg, alt: 'A young woman pointing to sticky notes on a wall during a workshop.', short: 'Clinics', title: 'Skill clinics and panels', text: 'Hands-on sessions that build one skill, and experienced speakers answering young people’s questions.' },
+];
+
+const steps = [
+  { title: 'Identify local needs', text: 'Work out what the community actually needs before building anything.' },
+  { title: 'Develop practical initiatives', text: 'Bring young people together around the need and give each a real role.' },
+  { title: 'Deliver meaningful work', text: 'Lead the initiative through, drawing on the network for help and ideas.' },
+  { title: 'Evaluate and share', text: 'Record what changed and feed it back so the next branch starts further ahead.' },
+];
+
+
+const start = [
+  { title: 'Talk to us', text: 'Tell us where you are and what young people there need.' },
+  { title: 'Lead it', text: 'Become the Branch Director and recruit a founding team.' },
+  { title: 'Get set up', text: 'Onboarding, training and a local plan for the branch.' },
+  { title: 'Deliver', text: 'Run a first project, then keep going with the network behind you.' },
+];
+---
+<Base
+  title="Branches | Student Leadership Network"
+  description="Local priorities, global backing. SLN's branches are run by young people who work out what their community needs and build the response."
+>
+  <div class="sub">
+  <!-- 1. Opening: one statement, three numbers -->
+  <Opener id="b-title" title="Local Priorities.<br />Global Backing." photo={branchesOpen} alt="Four young people with laptops on the steps of a city square, one taking a photo of the group." position="50% 40%" actions={[{ label: 'Find a branch', href: '#b-city-0' }, { label: 'Start a branch', href: '/get-involved?route=Join+or+start+a+branch#form' }]} />
+
+  <!-- The network: the globe, what a branch is, and the figures (moved from the opening, 2026-12-13) -->
+  <section class="b-hero b-hero--after" aria-label="Our branches">
+    <div class="wrap b-hero__in" data-reveal>
+      <div class="b-hero__globe"><Dots scene="globe" lon0={-20} lon1={60} lat={30} /></div>
+      <div class="b-hero__text">
+      <p class="b-label">Branches</p>
+      <p class="b-hero__lead b-hero__lead--big">Each branch is run by young people who work out what their own community needs, then build the response, with the whole network behind them.</p>
+      <dl class="b-stats">
+        {stats.map((s) => <div class="b-stat"><dd>{s.value}</dd><dt>{s.label}</dt></div>)}
+      </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The branches, Aberdeen to Chennai -->
+  <section class="b-route" aria-labelledby="b-route-title">
+    <div class="wrap">
+      <div class="b-head" data-reveal>
+        <div>
+          <p class="b-label b-label--dark">Where we are</p>
+          <h2 id="b-route-title" class="b-h2 b-h2--dark">From Aberdeen <span class="b-grey-dark">to Chennai.</span></h2>
+        </div>
+        <p class="b-head__note b-head__note--dark">{capitalise(inWords(branches.length))} branches across {list(branchCountries)}.</p>
+      </div>
+      <ul role="list" class="b-route__grid" data-reveal>
+      {route.map((b) => {
+        const src = cityImg(b.key);
+        return (
+          <li class="b-route__card">
+            <div class="b-route__img">{src && <Picture src={src} {...img} widths={[240, 480]} sizes="(min-width: 900px) 12vw, 120px" alt="" />}</div>
+            <div class="b-route__body">
+              <h3 class="b-route__name">{b.name}{b.flagship && <span class="b-route__flag">Flagship</span>}</h3>
+              <p class="b-route__region">{b.region}</p>
+              <p class="b-route__detail">{b.lead ? <>Led by <span class="b-route__who">{b.lead.split(',')[0]}</span>,{b.lead.slice(b.lead.indexOf(',') + 1)}.</> : b.detail}</p>
+            </div>
+          </li>
+        );
+      })}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2b. A message from Tyler Davies, who runs the branches -->
+  <Message id="b-msg" theme="grey" photo={tylerImg} name="Tyler Davies" role="President & Chief Operating Officer" label="A message from our President" words={tylerWords} />
+
+  <!-- 3. The people -->
+  <section class="b-people" aria-labelledby="b-people-title">
+    <div class="wrap">
+      <div class="b-people__head" data-reveal>
+        <p class="b-label">Inside a branch</p>
+        <h2 id="b-people-title" class="b-people__title">The people.</h2>
+      </div>
+      <ul role="list" class="b-roles2" data-reveal>
+        {[director, ...team].map((t) => (
+          <li class="b-role2">
+            <span class="b-role2__icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.icon]} /></span>
+            <h3 class="b-role2__name">{t.role}</h3>
+            <p class="b-role2__text">{t.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Flagship film: {cityFilms[0].b.name} -->
+  <section class="b-city b-city--dark" aria-labelledby="b-city-0">
+    <div class="wrap b-city__grid">
+      <div class="b-city__text" data-reveal>
+        <p class="b-label">Flagship branch · {cityFilms[0].b.flagship}</p>
+        <h2 id="b-city-0" class="b-city__title">{cityFilms[0].b.name}.</h2>
+        <p class="b-city__line">Our flagship branch in {cityFilms[0].b.flagship}.</p>
+        {cityFilms[0].b.lead && (
+          <div class="b-lead">
+            {leadImgs[cityFilms[0].b.key] && <Picture class="b-lead__img" src={leadImgs[cityFilms[0].b.key]} {...img} widths={[300, 600]} sizes="(min-width: 900px) 220px, 40vw" alt={cityFilms[0].b.lead.split(',')[0]} />}
+            <p class="b-lead__text">Led by<strong>{cityFilms[0].b.lead.split(',')[0]}</strong><span>{leadTitles[cityFilms[0].b.key] ?? cityFilms[0].b.lead.split(',')[1].trim()}</span></p>
+          </div>
+        )}
+      </div>
+      <div class="film b-city__film" data-reveal>
+        <video class="film__video" src={cityFilms[0].src} poster={cityFilms[0].poster} muted loop playsinline preload="metadata" aria-label={`SLN ${cityFilms[0].b.name} branch film`}></video>
+        <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3b. The work: homepage-style photo cards -->
+  <section class="b-work" aria-labelledby="b-work-title">
+    <div class="wrap b-work__wrap">
+      <div class="b-work__head" data-reveal>
+        <h2 id="b-work-title" class="b-work__h">The work.</h2>
+        <p class="b-work__sub">{activities.map((a) => a.short).join('. ')}.</p>
+      </div>
+      <ul role="list" class="b-work__grid" data-reveal>
+        {activities.map((a) => (
+          <li class="b-work__card">
+            <Picture src={a.img} {...img} widths={[500, 900]} sizes="(min-width: 900px) 25vw, 100vw" alt={a.alt} />
+            <div class="b-work__label"><h3 class="b-work__title">{a.title}</h3><p class="b-work__line">{a.text}</p></div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Standards -->
+  <section class="b-sec b-sec--tight" aria-labelledby="b-std-title">
+    <div class="wrap b-std">
+      <div class="b-std__intro" data-reveal>
+        <p class="b-label">What every branch does</p>
+        <h2 id="b-std-title" class="b-h2">Freedom to choose. <span class="b-grey">A standard to meet.</span></h2>
+        <p class="b-std__lead">Branches decide what to work on. In return, every branch works to the same values, policies and standards, so a young person gets the same SLN wherever they join.</p>
+      </div>
+      <ol class="b-std__grid" data-reveal>
+        {standards.map((s, i) => (
+          <li class="b-std__card"><p class="b-std__n">{String(i + 1).padStart(2, '0')}</p><h3 class="b-std__title">{s.title}</h3><p class="b-std__text">{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Flagship film: {cityFilms[1].b.name} -->
+  <section class="b-city b-city--light b-city--flip" aria-labelledby="b-city-1">
+    <div class="wrap b-city__grid">
+      <div class="b-city__text" data-reveal>
+        <p class="b-label">Flagship branch · {cityFilms[1].b.flagship}</p>
+        <h2 id="b-city-1" class="b-city__title">{cityFilms[1].b.name}.</h2>
+        <p class="b-city__line">Our flagship branch in {cityFilms[1].b.flagship}.</p>
+        {cityFilms[1].b.lead && (
+          <div class="b-lead">
+            {leadImgs[cityFilms[1].b.key] && <Picture class="b-lead__img" src={leadImgs[cityFilms[1].b.key]} {...img} widths={[300, 600]} sizes="(min-width: 900px) 220px, 40vw" alt={cityFilms[1].b.lead.split(',')[0]} />}
+            <p class="b-lead__text">Led by<strong>{cityFilms[1].b.lead.split(',')[0]}</strong><span>{leadTitles[cityFilms[1].b.key] ?? cityFilms[1].b.lead.split(',')[1].trim()}</span></p>
+          </div>
+        )}
+      </div>
+      <div class="film b-city__film" data-reveal>
+        <video class="film__video" src={cityFilms[1].src} poster={cityFilms[1].poster} muted loop playsinline preload="metadata" aria-label={`SLN ${cityFilms[1].b.name} branch film`}></video>
+        <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Approach -->
+  <section class="b-dark" aria-labelledby="b-steps-title">
+    <div class="wrap">
+      <div class="b-head" data-reveal>
+        <h2 id="b-steps-title" class="b-h2 b-h2--dark">From ideas <span class="b-grey-dark">to outcomes.</span></h2>
+      </div>
+      <ol class="b-steps" data-reveal>
+        {steps.map((s, i) => (
+          <li class="b-step"><p class="b-step__n">{i + 1}</p><h3 class="b-step__title">{s.title}</h3><p class="b-step__text">{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 6. Close to the community -->
+  <section class="b-close" aria-labelledby="b-close-title">
+    <Picture src={communityImg} {...img} widths={[1200, 1800]} sizes="100vw"
+      alt="A group of young people working together around a table with laptops and notes." />
+    <div class="wrap b-close__in" data-reveal>
+      <h2 id="b-close-title" class="b-close__title">Close to the community.</h2>
+      <p class="b-close__line">Branches bring young people into the heart of where they live: working out what it needs, and leading the response themselves.</p>
+    </div>
+  </section>
+
+  <!-- 7. Start a branch -->
+  <section class="b-dark b-cta" aria-labelledby="b-cta-title">
+    <div class="wrap b-cta__in" data-reveal>
+      <div class="b-cta__rings"><Dots scene="rings" theme="dark" names={branches.map((b) => b.name)} extra="Yours?" /></div>
+      <h2 id="b-cta-title" class="b-cta__title">Build something <span class="b-grey-dark">where you are.</span></h2>
+      <p class="b-cta__line">No branch where you are? That is the opening. Starting one means being the person who decides what SLN does in your community.</p>
+      <ol class="b-start">
+        {start.map((s, i) => <li class="b-start__item"><p class="b-start__n">{i + 1}</p><h3 class="b-start__title">{s.title}</h3><p class="b-start__text">{s.text}</p></li>)}
+      </ol>
+      <div class="b-actions"><a class="btn btn--lg btn--white" href="/get-involved?route=Join+or+start+a+branch#form">Establish a branch</a><a class="btn btn--lg btn--outline" href="/get-involved">Other ways to join</a></div>
+    </div>
+  </section>
+  </div>
+</Base>
+
+<script>
+  // Branch films: play muted while on screen, sound on request, only one with sound at a time.
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const films = [...document.querySelectorAll<HTMLElement>('.film')];
+  films.forEach((box) => {
+    const film = box.querySelector<HTMLVideoElement>('video');
+    const sound = box.querySelector<HTMLButtonElement>('.film__sound');
+    if (!film || !sound) return;
+    if (still) film.controls = true;
+    else new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause())), { threshold: 0.5 }).observe(film);
+    const label = () => { sound.textContent = film.muted ? 'Sound on' : 'Sound off'; sound.setAttribute('aria-pressed', String(!film.muted)); };
+    sound.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) {
+        films.forEach((o) => { const v = o.querySelector('video'); if (v && v !== film && !v.muted) { v.muted = true; o.querySelector('.film__sound')!.textContent = 'Sound on'; } });
+        film.play().catch(() => {});
+      }
+      label();
+    });
+  });
+</script>
+
+
+<style>
+  .b-grey { color: var(--muted); }
+  .b-grey-dark { color: #86868b; }
+  .b-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .b-label--dark { color: #86868b; }
+  .b-h2 { font-size: clamp(2.25rem, min(4.4vw, 8vh), 4.5rem); letter-spacing: -0.048em; line-height: 1.0; }
+  .b-h2--dark { color: #fff; }
+  .b-sec { padding-block: clamp(44px, 8vh, 120px); }
+  .b-sec--paper { background: var(--paper); }
+  .b-sec--tight { padding-block: clamp(32px, 5.5vh, 96px); }
+  .b-sec--tight .b-head { margin-bottom: clamp(20px, 3.5vh, 48px); }
+  .b-dark { background: #000; color: #f5f5f7; padding-block: clamp(56px, 9vh, 120px); }
+  .b-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 64px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vh, 64px); }
+  .b-head__note { color: var(--ink-2); font-size: clamp(1rem, 1.2vw, 1.1875rem); line-height: 1.5; max-width: 36ch; }
+  .b-head__note--dark { color: #a1a1a6; }
+  .b-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: clamp(28px, 4vh, 44px); }
+
+  /* 1. Hero */
+  .b-hero { padding-block: clamp(56px, 9vh, 120px); text-align: center; }
+  .b-hero__lead--big { margin-top: 0; font-size: clamp(1.5rem, min(2.6vw, 4.6vh), 2.625rem); line-height: 1.22; letter-spacing: -0.035em; font-weight: 500; color: var(--ink); max-width: 24ch; }
+  .b-hero__title { font-size: clamp(2.5rem, min(7.4vw, 12.5vh), 8rem); letter-spacing: -0.06em; line-height: 0.95; max-width: none; margin-inline: auto; white-space: nowrap; }
+  @media (max-width: 599px) { .b-hero__title { font-size: min(10.5vw, 3rem); } }
+  .b-hero__lead { margin: clamp(20px, 3.5vh, 36px) auto 0; max-width: 46ch; font-size: clamp(1.125rem, min(1.6vw, 2.8vh), 1.625rem); line-height: 1.4; color: var(--ink-2); letter-spacing: -0.015em; }
+  .b-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: clamp(40px, 7vh, 88px) auto 0; max-width: 980px; }
+  .b-stat { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+  .b-stat + .b-stat { border-left: 1px solid rgba(0,0,0,0.12); }
+  .b-stat dd { margin: 0; font-size: clamp(3rem, min(6vw, 10vh), 6rem); font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+  .b-stat dt { color: var(--muted); font-size: clamp(0.9375rem, 1.1vw, 1.0625rem); }
+
+  /* 2. All branches */
+  .b-route { background: #000; color: #f5f5f7; padding-block: clamp(36px, 6vh, 96px); }
+  .b-route .b-head { margin-bottom: clamp(20px, 3.5vh, 44px); }
+  .b-route__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1vw, 16px); }
+  .b-route__card { display: grid; grid-template-columns: clamp(96px, min(11vw, 17vh), 200px) 1fr; gap: clamp(14px, 1.3vw, 22px); align-items: center; padding: clamp(8px, 0.8vw, 12px); background: #161617; border-radius: 20px; }
+  .b-route__img { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #1d1d1f; }
+  .b-route__img :global(picture), .b-route__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .b-route__body { padding-right: 8px; }
+  .b-route__name { font-size: clamp(1.25rem, min(1.8vw, 3.2vh), 1.875rem); letter-spacing: -0.035em; line-height: 1.05; color: #fff; }
+  .b-route__region { margin-top: 3px; font-size: 0.8125rem; color: #86868b; }
+  .b-route__detail { margin-top: 8px; color: #a1a1a6; font-size: clamp(0.8125rem, min(0.95vw, 1.75vh), 1rem); line-height: 1.45; }
+
+  .b-route__flag { display: inline-block; margin-left: 10px; padding: 3px 9px; border-radius: 999px; background: var(--blue); color: #fff; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.02em; vertical-align: middle; }
+  .b-route__who { color: #f5f5f7; font-weight: 500; }
+
+  /* Flagship lead */
+  .b-lead { display: flex; align-items: flex-end; gap: clamp(16px, 2vw, 28px); margin-top: clamp(22px, 4vh, 44px); }
+  .b-lead :global(.b-lead__img), .b-lead :global(.b-lead__img img) { width: clamp(150px, min(15vw, 26vh), 240px); aspect-ratio: 4 / 5; height: auto; border-radius: 20px; object-fit: cover; object-position: 50% 22%; display: block; flex: none; filter: none !important; }
+  .b-lead__text { margin: 0; font-size: clamp(1.0625rem, 1.3vw, 1.25rem); line-height: 1.35; padding-bottom: 4px; }
+  .b-lead__text strong { display: block; font-size: 1.35em; font-weight: 600; letter-spacing: -0.02em; }
+  .b-lead__text span { display: block; font-size: .875em; opacity: .62; max-width: 18em; }
+  /* 2b. Flagship branches */
+  .b-city { padding-block: clamp(36px, 5.5vh, 80px); }
+  .b-city--dark { background: #000; color: #f5f5f7; }
+  .b-city--light { background: #f5f5f7; }
+  .b-city__grid { display: flex; gap: clamp(32px, 6vw, 112px); align-items: center; justify-content: space-between; }
+  .b-city--flip .b-city__text { order: 2; }
+  .b-city__text { flex: 1 1 0; min-width: 0; max-width: 520px; }
+  .b-city__title { font-size: clamp(3rem, min(7vw, 13vh), 8rem); letter-spacing: -0.06em; line-height: 0.92; }
+  .b-city--dark .b-city__title { color: #fff; }
+  .b-city--dark .b-label { color: #86868b; }
+  .b-city__line { margin-top: clamp(18px, 3vh, 28px); font-size: clamp(1.0625rem, min(1.35vw, 2.4vh), 1.375rem); line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
+  .b-city--dark .b-city__line { color: #a1a1a6; }
+  .b-city__film { flex: none; }
+  .film { position: relative; height: min(calc(100svh - var(--nav-h) - 2 * clamp(36px, 5.5vh, 80px)), 820px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #111; }
+  .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .film__sound:hover { background: rgba(0,0,0,0.8); }
+
+  /* 3. The people */
+  .b-people { padding-block: clamp(48px, 8vh, 112px); text-align: center; }
+  .b-people__title { font-size: clamp(3rem, min(6.4vw, 10.5vh), 6rem); letter-spacing: -0.05em; line-height: 0.92; }
+  .b-roles2 { list-style: none; margin: clamp(36px, 7vh, 80px) auto 0; padding: 0; max-width: 1180px; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(32px, 6vh, 64px) clamp(32px, 5vw, 80px); }
+  .b-role2 { display: flex; flex-direction: column; align-items: center; }
+  .b-role2__icon { width: clamp(48px, min(4.2vw, 7.5vh), 64px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; }
+  .b-role2__icon svg { width: 46%; height: 46%; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .b-role2__name { margin-top: clamp(12px, 2vh, 20px); font-size: clamp(1.1875rem, min(1.6vw, 2.9vh), 1.625rem); letter-spacing: -0.03em; line-height: 1.15; }
+  .b-role2__text { margin-top: 6px; color: var(--ink-2); font-size: clamp(0.9375rem, 1.05vw, 1.0625rem); line-height: 1.5; max-width: 32ch; }
+
+  /* 3b. The work (same treatment as the homepage's What we do cards) */
+  .b-work { background: #fff; padding-block: clamp(40px, 5vh, 64px); }
+  .b-work__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vh, 36px); }
+  .b-work__h { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
+  .b-work__sub { font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; }
+  .b-work__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 10px; }
+  .b-work__card { position: relative; height: clamp(420px, 60vh, 640px); border-radius: 20px; overflow: hidden; color: #fff; background: var(--paper); }
+  .b-work__card :global(picture), .b-work__card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .b-work__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82)); }
+  .b-work__label { position: absolute; left: clamp(18px, 1.8vw, 26px); right: clamp(18px, 1.8vw, 26px); bottom: clamp(18px, 1.8vw, 26px); z-index: 1; }
+  .b-work__title { font-size: clamp(1.375rem, 1.9vw, 2rem); letter-spacing: -0.035em; line-height: 1.05; }
+  .b-work__line { margin-top: 8px; max-width: 30ch; font-size: clamp(0.875rem, 1vw, 1rem); line-height: 1.4; opacity: 0.9; }
+
+  /* 4. Standards: editorial list with large numbers */
+  .b-std { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .b-std__lead { margin-top: clamp(18px, 2.6vh, 28px); color: var(--ink-2); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; max-width: 38ch; }
+  .b-std__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 4vw, 64px); }
+  .b-std__card { display: grid; grid-template-columns: clamp(56px, 5vw, 84px) 1fr; gap: 0 12px; padding: clamp(14px, 2.4vh, 26px) 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .b-std__n { grid-row: span 2; font-size: clamp(2rem, min(3.4vw, 6vh), 3.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: var(--ink); }
+  .b-std__title { font-size: clamp(1.125rem, 1.45vw, 1.4375rem); letter-spacing: -0.025em; line-height: 1.15; }
+  .b-std__text { margin-top: 6px; color: var(--ink-2); line-height: 1.5; font-size: clamp(0.875rem, 0.95vw, 0.9688rem); }
+
+  /* 5. Steps: a line joining four points */
+  .b-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 48px); position: relative; }
+  .b-steps::before { content: ''; position: absolute; left: 28px; right: 0; top: 28px; height: 1px; background: rgba(255,255,255,0.2); }
+  .b-step { position: relative; }
+  .b-step__n { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; font-size: 1.375rem; font-weight: 600; }
+  .b-step__title { margin-top: 24px; font-size: clamp(1.25rem, 1.7vw, 1.75rem); letter-spacing: -0.03em; line-height: 1.12; color: #fff; }
+  .b-step__text { margin-top: 10px; color: #a1a1a6; line-height: 1.5; font-size: clamp(0.9375rem, 1.05vw, 1.0625rem); max-width: 30ch; }
+
+  /* 6. Close to the community (full-screen photo, like the homepage) */
+  .b-close { position: relative; overflow: hidden; color: #fff; background: #000; min-height: clamp(520px, 80svh, 1000px); display: grid; }
+  .b-close > :global(picture), .b-close > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .b-close::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.42); }
+  .b-close__in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: clamp(56px, 9vh, 120px); }
+  .b-close__title { font-size: clamp(3rem, min(7.6vw, 13vh), 8.5rem); letter-spacing: -0.05em; line-height: 0.98; color: #fff; max-width: 12ch; }
+  .b-close__line { margin-top: clamp(18px, 3vh, 32px); font-size: clamp(1.125rem, min(1.6vw, 2.8vh), 1.625rem); line-height: 1.4; letter-spacing: -0.015em; max-width: 42ch; color: rgba(255,255,255,0.92); }
+
+  /* 7. CTA */
+  .b-cta { text-align: center; padding-block: clamp(40px, 6vh, 80px); }
+  .b-cta__rings { height: clamp(110px, 15vh, 170px); max-width: 1100px; margin: 0 auto clamp(20px, 3.4vh, 40px); }
+  @media (max-width: 559px) { .b-cta__rings { height: 230px; } }
+  .b-hero__globe { height: min(78vw, 420px); margin: 0 auto clamp(12px, 3vh, 32px); max-width: 520px; }
+  @media (min-width: 900px) {
+    .b-hero { text-align: left; }
+    .b-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: clamp(24px, 4vw, 72px); }
+    .b-hero__globe { order: 2; height: min(42vw, calc(100svh - var(--nav-h) - 80px), 720px); max-width: none; width: 100%; margin: 0; }
+    .b-hero__title, .b-hero__lead { margin-inline: 0; }
+    .b-hero__title { font-size: clamp(3rem, min(5.4vw, 9vh), 6.5rem); max-width: none; }
+    .b-hero .b-stats { margin-top: clamp(28px, 5vh, 64px); }
+    .b-hero .b-stat dd { font-size: clamp(2.5rem, min(4.4vw, 8vh), 4.75rem); }
+    .b-stats { margin-inline: 0; max-width: none; }
+    .b-stat:first-child { padding-left: 0; }
+  }
+  .b-cta__title { font-size: clamp(2.75rem, min(6vw, 10vh), 6.5rem); letter-spacing: -0.055em; line-height: 0.98; color: #fff; }
+  .b-cta__line { margin: clamp(18px, 2.6vh, 28px) auto 0; color: #a1a1a6; font-size: clamp(1.0625rem, 1.4vw, 1.375rem); line-height: 1.5; max-width: 44ch; }
+  .b-start { list-style: none; margin: clamp(40px, 6vh, 72px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1100px; text-align: left; }
+  .b-start__item { background: #161617; border-radius: 18px; padding: clamp(18px, 1.8vw, 26px); }
+  .b-start__n { font-size: 0.875rem; font-weight: 600; color: #86868b; }
+  .b-start__title { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.375rem); letter-spacing: -0.02em; color: #fff; }
+  .b-start__text { margin-top: 6px; color: #a1a1a6; line-height: 1.45; font-size: 0.9375rem; }
+
+  /* One screen per section on desktop */
+  @media (min-width: 900px) and (min-height: 600px) {
+    .b-hero { min-height: calc(100svh - var(--nav-h)); display: flex; align-items: center; padding-block: clamp(24px, 6vh, 80px); }
+    .b-hero > .wrap { width: 100%; }
+    .b-close { min-height: calc(100svh - var(--nav-h)); max-height: 1100px; }
+    .b-work__wrap { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); display: flex; flex-direction: column; }
+    .b-work__grid { flex: 1; min-height: 0; }
+    .b-work__card { height: 100%; }
+    .b-work__head { flex-wrap: nowrap; }
+  }
+  @media (max-width: 1099px) {
+    .b-route .b-head__note { display: none; }
+    .b-std { grid-template-columns: 1fr; }
+    .b-std__lead { max-width: 60ch; }
+  }
+  @media (max-width: 899px) {
+    .b-city__grid { flex-direction: column; align-items: stretch; gap: 28px; }
+    .b-city--flip .b-city__text { order: 0; }
+    .b-city__text { max-width: none; }
+    .film { height: auto; width: 100%; border-radius: 20px; }
+    .b-work__grid, .b-roles2 { grid-template-columns: 1fr 1fr; }
+
+    .b-route__grid { grid-template-columns: 1fr; }
+    .b-std__grid, .b-start { grid-template-columns: 1fr 1fr; }
+    .b-steps { grid-template-columns: 1fr 1fr; row-gap: 40px; }
+    .b-steps::before { display: none; }
+  }
+  @media (max-width: 559px) {
+    .b-stats { grid-template-columns: 1fr; gap: 24px; }
+    .b-stat + .b-stat { border-left: 0; }
+    .b-std__grid, .b-start, .b-steps { grid-template-columns: 1fr; }
+    .b-work__grid, .b-roles2 { grid-template-columns: 1fr; }
+    .b-work__card { height: auto; aspect-ratio: 4 / 3; }
+
+  }
+</style>

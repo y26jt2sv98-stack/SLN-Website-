@@ -1,0 +1,40 @@
+---
+// A live dot visual in the Project 2030 style (drawn by scripts/dots.ts). Decorative: the words around it carry
+// the meaning, so the canvas is hidden from assistive tech. Branch pins are SLN's real branches; Pakistan and
+// China are national branches, so their pins sit near the country's centre.
+import { branches } from '../data/site';
+
+interface Props {
+  scene: 'gather' | 'globe' | 'map' | 'network' | 'rings' | 'merge' | 'sizes' | 'reach';
+  hold?: number;            // freeze the scroll state (0 start … 1 end), for review sheets
+  theme?: 'light' | 'dark';
+  names?: string[];
+  extra?: string;
+  lon0?: number;
+  lon1?: number;
+  lat?: number;
+  class?: string;
+}
+const { scene, theme = 'light', names, extra, lon0, lon1, lat, hold, class: cls } = Astro.props;
+
+const GEO: Record<string, [number, number]> = {
+  edinburgh: [-3.19, 55.95], glasgow: [-4.25, 55.86], aberdeen: [-2.1, 57.15], oxford: [-1.26, 51.75], exeter: [-3.53, 50.72],
+  london: [-0.13, 51.51], chennai: [80.27, 13.08], pakistan: [69.4, 29.6], china: [104, 34.5],
+};
+const pins = branches.filter((b) => GEO[b.key]).map((b) => ({ name: b.name, lon: GEO[b.key][0], lat: GEO[b.key][1] }));
+const list = names ?? branches.map((b) => b.name);
+---
+<div class:list={['dots', `dots--${theme}`, cls]} data-scene={scene} data-theme={theme}
+  data-pins={JSON.stringify(pins)} data-names={JSON.stringify(list)} data-extra={extra}
+  data-lon0={lon0} data-lon1={lon1} data-lat={lat} data-hold={hold} aria-hidden="true">
+  <canvas></canvas>
+</div>
+
+<script>
+  import '../scripts/dots';
+</script>
+
+<style>
+  .dots { position: relative; width: 100%; height: 100%; min-height: 220px; }
+  .dots canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+</style>

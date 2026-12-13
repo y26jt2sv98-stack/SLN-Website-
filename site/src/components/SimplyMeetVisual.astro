@@ -1,0 +1,62 @@
+---
+// The SimplyMeet site's hero visual (~/simplymeet src/components/home/HeroConstellation.tsx), redrawn in SLN blue
+// (Alex 2026-12-13: "simply meet use visuals made blue from the simplymeet site"). People and the common ground between
+// them. The portraits are SimplyMeet's own sample imagery (Unsplash), shown on simplymeet.uk as sample people, not SLN members.
+import { Picture } from 'astro:assets';
+import { img } from '../data/img';
+import amelia from '../assets/photos/simplymeet/amelia-carter.webp';
+import tunde from '../assets/photos/simplymeet/tunde-adeyemi.webp';
+import margaret from '../assets/photos/simplymeet/margaret-oconnell.webp';
+import imani from '../assets/photos/simplymeet/imani-clarke.webp';
+import hannah from '../assets/photos/simplymeet/hannah-lindqvist.webp';
+
+const nodes = [
+  { p: amelia, x: 25, y: 25, d: 25 },
+  { p: tunde, x: 75, y: 63, d: 25 },
+  { p: margaret, x: 76, y: 15, d: 19 },
+  { p: imani, x: 22, y: 77, d: 21 },
+  { p: hannah, x: 48, y: 90, d: 14 },
+];
+const links = ['M25 25 C 42 48, 54 44, 75 63', 'M25 25 C 44 12, 58 12, 76 15', 'M22 77 C 30 88, 38 92, 48 90'];
+const pills = [
+  { x: 50, y: 44, t: 'Looking for each other', delay: 0 },
+  { x: 51, y: 12, t: 'Education', delay: 1.5 },
+  { x: 32, y: 93, t: 'Craft and art', delay: 3 },
+];
+---
+<div class="smv" role="img" aria-label="People on SimplyMeet, with lines showing the interests they have in common">
+  <div class="smv__wash" aria-hidden="true"></div>
+  <svg viewBox="0 0 100 100" aria-hidden="true" class="smv__lines">
+    <defs>
+      <linearGradient id="smv-link" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a9af6" /><stop offset="1" stop-color="#1f1fe8" /></linearGradient>
+    </defs>
+    {links.map((d) => <path d={d} fill="none" stroke="url(#smv-link)" stroke-width="0.55" stroke-linecap="round" pathLength="1" stroke-dasharray="1" />)}
+  </svg>
+  {nodes.map((n) => (
+    <div class="smv__node" style={`left:${n.x}%;top:${n.y}%;width:${n.d}%`} aria-hidden="true">
+      <Picture src={n.p} {...img} quality={82} widths={[200, 320]} sizes="160px" alt="" />
+    </div>
+  ))}
+  {pills.map((p) => <span class="smv__pill" style={`left:${p.x}%;top:${p.y}%;animation-delay:${p.delay}s`} aria-hidden="true">{p.t}</span>)}
+  <div class="smv__card" aria-hidden="true">
+    <div class="smv__who"><Picture src={tunde} {...img} quality={80} widths={[80]} sizes="28px" alt="" /><strong>Tunde is looking for</strong></div>
+    <p>Someone building an education startup</p>
+  </div>
+</div>
+
+<style>
+  .smv { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; margin-inline: auto; }
+  .smv__wash { position: absolute; inset: 6%; border-radius: 50%; background: linear-gradient(135deg, #dfe6ff, #ececff 55%, #fff); filter: blur(28px); }
+  .smv__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .smv__lines path { animation: smv-draw 1.2s ease-out both; }
+  @keyframes smv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  .smv__node { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 30px rgb(11 11 16 / 0.12); }
+  .smv__node :global(picture), .smv__node :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .smv__pill { position: absolute; z-index: 1; transform: translate(-50%, -50%); white-space: nowrap; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 6px 18px rgb(11 11 16 / 0.08); font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); font-weight: 600; color: var(--ink); animation: smv-drift 6s ease-in-out infinite; }
+  @keyframes smv-drift { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+  .smv__card { position: absolute; right: 0; top: 80%; z-index: 1; width: 44%; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 16px 40px rgb(11 11 16 / 0.12); animation: smv-drift 6s ease-in-out 2s infinite; }
+  .smv__who { display: flex; align-items: center; gap: 8px; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); }
+  .smv__who :global(picture), .smv__who :global(img) { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; }
+  .smv__card p { margin: 6px 0 0; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); line-height: 1.35; color: var(--ink-2); }
+  @media (prefers-reduced-motion: reduce) { .smv__lines path, .smv__pill, .smv__card { animation: none; } }
+</style>

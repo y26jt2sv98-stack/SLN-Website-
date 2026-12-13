@@ -1,0 +1,44 @@
+---
+// The page's closing invitation (system §G): one headline, one primary action (a secondary as a text link),
+// optionally up to four short points. Light by default; night allowed once per page.
+interface Props {
+  id: string;
+  title: string;
+  cont?: string;
+  line?: string;
+  action: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  points?: { title: string; text: string }[];
+  ground?: 'white' | 'paper' | 'night';
+}
+const { id, title, cont, line, action, secondary, points = [], ground = 'white' } = Astro.props;
+---
+<section class:list={['cl', `g-${ground}`, { night: ground === 'night' }]} data-ground={ground} data-section="close" aria-labelledby={id}>
+  <div class="wrap cl__in" data-reveal>
+    <h2 id={id} class:list={['t-h1', 'cl__title', { 't-two': cont }]}>{title}{cont && <> <span>{cont}</span></>}</h2>
+    {line && <p class="t-lead cl__line">{line}</p>}
+    {points.length > 0 && (
+      <ul role="list" class="cl__points">
+        {points.map((p) => <li><h3 class="cl__pt">{p.title}</h3><p class="t-body">{p.text}</p></li>)}
+      </ul>
+    )}
+    <div class="cl__actions">
+      <a class="btn btn--lg" href={action.href}>{action.label}</a>
+      {secondary && <a class="btn btn--lg btn--text" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cl { padding-block: var(--sec); }
+  .cl__in { text-align: center; }
+  .cl__title { margin-inline: auto; }
+  .cl__line { margin: clamp(18px, 3vh, 28px) auto 0; max-width: 40ch; }
+  .cl__points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 40px); margin: clamp(40px, 7vh, 80px) auto 0; max-width: 1180px; text-align: left; }
+  .cl__points li { border-top: 1px solid var(--line); padding-top: 16px; }
+  .night .cl__points li { border-color: var(--ink-2); }
+  .cl__pt { font-size: var(--t-body); font-weight: 600; letter-spacing: -0.01em; line-height: 1.35; margin-bottom: 4px; }
+  .cl__actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: clamp(36px, 6vh, 64px); }
+  @media (max-width: 899px) { .cl__points { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 499px) { .cl__points { grid-template-columns: 1fr; } }
+</style>

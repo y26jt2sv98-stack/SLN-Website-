@@ -1,0 +1,245 @@
+---
+// Leadership: SLN's team, built 2026-12-13 to the Technology and Community standard (compact sections that each fit
+// one screen, no scroll effects). Every name, role and line comes from the live Team page (sln-website-v2/pages/
+// team.html, written by Alex); nothing is added. Headshots are the team's own photos from the live site, unedited.
+// No board, trustee or governance arrangement is described: none is in the brief, and brief 02 forbids inventing one.
+import Opener from '../components/Opener.astro';
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../data/img';
+import '../styles/reference.css';
+
+// Opener photo: a council chamber, already in the project (about-chamber-2400.webp), not used elsewhere on the site.
+import chamber from '../assets/photos/about-chamber-2400.webp';
+import alex from '../assets/photos/team-real/alex-wreford.webp';
+import tyler from '../assets/photos/team-real/tyler-davies.webp';
+import connie from '../assets/photos/team-real/connie-kemmish.webp';
+import thomas from '../assets/photos/team-real/thomas-ansell.jpg';
+import curtis from '../assets/photos/team-real/curtis-reat.webp';
+import moveeka from '../assets/photos/team-real/moveeka-kaleeswaran.webp';
+import lovena from '../assets/photos/team-real/lovena-olasunbo.webp';
+import tegan from '../assets/photos/team-real/tegan-wreford.webp';
+import sophie from '../assets/photos/team-real/sophie-holmes.webp';
+import sandy from '../assets/photos/team-real/sandy-mao.webp';
+import ollie from '../assets/photos/technology/agents/ollie.webp';
+
+// The Leadership Team (Alex 2026-12-13: "just have Leadership Team"); Alex and Tyler have short bios that open on click.
+const team = [
+  { id: 'alex', name: 'Alex Wreford', role: 'Founder & CEO', photo: alex, bio: [
+    'Alex Wreford founded SLN as the youth-led organisation where young people run the network themselves. Alex studies LLB Law & Business at the University of Edinburgh.',
+    'Alongside SLN, Alex is the founder of OrgVisor AI and Autonomerce, built the edtech platforms LearnLaw and StudySprint, and was previously co-founder and CEO of Relique Jewellery.',
+    'Alex sits on the boards of advisors of HELLO Trust, Save School Humanities UK and Parhai Castle, is an advisor to the Library of Mistakes, is part of the core development group of One Voice One Hope, a suicide prevention collaboration, and is a member of the European Youth Parliament and Devon Youth Council.',
+  ], quote: 'Young people shouldn’t have to build alone.' },
+  { id: 'tyler', name: 'Tyler Davies', role: 'President & COO', photo: tyler, bio: [
+    'Tyler Davies is President & COO of SLN and Alex Wreford’s long-term partner in building it. Tyler has worked alongside Alex throughout: first as Chief of Staff, then as Deputy, then as Director of Operations, and now as President & COO.',
+    'Tyler is also SLN’s Designated Safeguarding Lead, and co-founded Save School Humanities UK alongside Anna Harcourt-Smith.',
+  ] },
+  { name: 'Connie Kemmish', role: 'Chief of Staff', photo: connie },
+  { name: 'Thomas Ansell', role: 'Chief Technology Officer', photo: thomas },
+  { name: 'Curtis Reat', role: 'Chief Marketing Officer', photo: curtis },
+  { name: 'Moveeka Kaleeswaran', role: 'Executive Director, India', photo: moveeka },
+  { name: 'Lovena Olasunbo', role: 'Director of Communications', photo: lovena },
+  { name: 'Tegan Wreford', role: 'Director of People (interim)', photo: tegan },
+  { name: 'Sophie Holmes', role: 'Director of Legal Affairs', photo: sophie },
+  { name: 'Sandy Mao', role: 'Director of Partnerships', photo: sandy },
+];
+---
+<Base
+  title="Leadership | Student Leadership Network"
+  description="SLN is run by young people. Every role on our Leadership Team is held by a young person."
+>
+  <!-- 1. Opening (the standard) -->
+  <Opener id="l-title" title="Run by young people." line="Most organisations let young people take part. SLN lets them run it. Every role here is held by a young person." photo={chamber} alt="An ornate council chamber with curved rows of wooden benches beneath a glass ceiling and chandeliers." position="50% 55%" actions={[{ label: 'Meet the team', href: '#team' }, { label: 'Join the team', href: '#join' }]} />
+
+  <!-- Running order (2026-12-13): Leadership Team (bios for Alex and Tyler); the SLN Agents;
+       join the team. Same rules as Technology and Community: compact, one heading style, no scroll effects. -->
+  <div class="rf-compact">
+
+  <!-- 2. The Leadership Team: ten portraits, five to a row (Alex 2026-12-13: one team, no separate Branch Directors); Alex and Tyler open a short bio -->
+  <section id="team" class="rf-sec g-white" aria-labelledby="l-team">
+    <div class="wrap">
+      <div class="ld-teamhead">
+        <h2 id="l-team" class="rf-statement">Leadership Team.</h2>
+        <p class="rf-lead">Every role here is held by a young person.</p>
+      </div>
+      <ul role="list" class="ld-people ld-people--ten">
+        {team.map((p) => (
+          <li>
+            <div class="ld-pic"><Picture src={p.photo} {...img} quality={70} widths={[240, 360, 480]} sizes="(min-width: 1100px) 190px, (min-width: 700px) 30vw, 45vw" alt={`${p.name}, ${p.role}.`} /></div>
+            <h3>{p.name}</h3><p>{p.role}</p>
+            {p.bio && <button class="ld-biobtn" type="button" data-bio={p.id} aria-haspopup="dialog">Read bio <span aria-hidden="true">›</span></button>}
+          </li>
+        ))}
+      </ul>
+    </div>
+    {team.filter((p) => p.bio).map((p) => (
+      <dialog class="ld-bio" id={`bio-${p.id}`} aria-labelledby={`bio-${p.id}-name`}>
+        <div class="ld-bio__in">
+          <div class="ld-bio__pic"><Picture src={p.photo} {...img} quality={72} widths={[240, 480]} loading="lazy" sizes="240px" alt="" /></div>
+          <div>
+            <p class="ld-bio__role">{p.role}</p>
+            <h3 id={`bio-${p.id}-name`}>{p.name}</h3>
+            {p.quote && <p class="ld-bio__quote">“{p.quote}”</p>}
+            {p.bio.map((t) => <p>{t}</p>)}
+          </div>
+          <button class="ld-bio__close" type="button" aria-label="Close">×</button>
+        </div>
+      </dialog>
+    ))}
+  </section>
+
+  <!-- 3. Working alongside the team: the SLN Agents, one line and a link -->
+  <section class="rf-sec g-paper ld-short" aria-labelledby="l-agents">
+    <div class="wrap">
+      <a class="ld-agents" href="/technology#agents">
+        <span class="ld-agents__pic"><Picture src={ollie} {...img} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+        <span class="ld-agents__words">
+          <span class="ld-kicker">Working alongside the team</span>
+          <strong id="l-agents">The SLN Agents.</strong>
+          <span>Six AI agents take on the routine work, from onboarding to research, so our team can spend its time leading. People stay in charge of every decision that matters.</span>
+        </span>
+        <span class="ld-go" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4. Join the team, on black -->
+  <section id="join" class="rf-sec rf-dark" aria-labelledby="l-join">
+    <div class="wrap ld-headrow ld-headrow--close">
+      <div>
+        <h2 id="l-join" class="rf-statement ld-left">Anyone can apply.</h2>
+        <p class="rf-lead ld-left">We recruit for roles across SLN, from branches to the global team. Tell us which area interests you and what you’d want to own.</p>
+      </div>
+      <div class="ld-actions">
+        <a class="btn btn--lg btn--white" href="/get-involved?route=Join+the+SLN+team#form">Join the team</a>
+        <a class="rf-more" href="/branches">Find your branch</a>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</Base>
+
+<script>
+  // Bios: the visible "Read bio" button opens a native dialog; Esc, the close button or a click outside closes it.
+  document.querySelectorAll<HTMLButtonElement>('.ld-biobtn').forEach((b) => {
+    const d = document.getElementById(`bio-${b.dataset.bio}`) as HTMLDialogElement | null;
+    if (!d) return;
+    b.addEventListener('click', () => d.showModal());
+    d.querySelector('.ld-bio__close')?.addEventListener('click', () => d.close());
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+</script>
+
+<style>
+  /* Leadership: tightly packed, each section one screen (the Technology standard, Alex 2026-12-13) */
+  .rf-sec { padding-block: clamp(44px, 4.6vw, 76px) !important; }
+  .rf-statement { font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem) !important; }
+  .rf-lead { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem) !important; margin-top: 14px !important; }
+  .ld-left { text-align: left; margin-inline: 0; max-width: none; text-wrap: balance; }
+  .rf-lead.ld-left { max-width: 36rem; }
+  .ld-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px clamp(40px, 5vw, 88px); align-items: end; margin-bottom: clamp(22px, 2.4vw, 36px); }
+  .ld-headrow--close { margin-bottom: 0; }
+
+  /* Founder */
+  .ld-founder { display: grid; grid-template-columns: 4fr 7fr; gap: clamp(32px, 5vw, 88px); align-items: center; }
+  .ld-founder__pic { aspect-ratio: 4 / 5; max-height: 600px; border-radius: 24px; overflow: hidden; }
+  .ld-founder__pic :global(picture), .ld-founder__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ld-founder__words { margin: 0; }
+  .ld-founder__words blockquote { margin: 0; }
+  .ld-quote { margin: 8px 0 0; font-size: clamp(1.875rem, 1.2rem + 2vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.06; color: #f5f5f7; text-wrap: balance; }
+  .ld-p { margin: 18px 0 0; max-width: 40rem; color: #a1a1a6; line-height: 1.6; }
+  .ld-founder figcaption { margin-top: 24px; display: grid; gap: 2px; }
+  .ld-founder figcaption strong { color: #f5f5f7; font-weight: 600; }
+  .ld-founder figcaption span { color: #86868b; }
+
+  /* Portrait rows */
+  .ld-people { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(14px, 1.6vw, 24px); }
+  .ld-people--five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ld-people--four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ld-pic { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: #e8e8ed; }
+  .ld-pic :global(picture), .ld-pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ld-people h3 { margin: 14px 0 0; font-size: clamp(1.125rem, 0.95rem + 0.5vw, 1.375rem); font-weight: 600; letter-spacing: -0.025em; }
+  .ld-people p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.4; font-size: 0.9375rem; }
+  .ld-people .ld-note { color: var(--blue); font-size: 0.875rem; font-weight: 600; }
+  .ld-people--four .ld-pic { aspect-ratio: 1; }
+
+  /* Across the network */
+  .ld-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ld-group { padding: clamp(20px, 2vw, 28px); border-radius: 24px; background: var(--paper); }
+  .ld-group h3 { margin: 0 0 6px; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; }
+  .ld-group ul { list-style: none; margin: 0; padding: 0; }
+  .ld-group li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .ld-group li:first-child { border-top: 0; }
+  .ld-av { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; display: block; }
+  .ld-av :global(picture), .ld-av :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ld-av--initials { display: grid; place-items: center; background: var(--blue-tint); color: var(--blue); font-size: 0.8125rem; font-weight: 700; }
+  .ld-who { display: grid; }
+  .ld-who strong { font-weight: 600; letter-spacing: -0.01em; }
+  .ld-who span { font-size: 0.875rem; color: var(--ink-2); }
+
+  /* SLN Agents strip */
+  .ld-short { padding-block: clamp(28px, 3vw, 44px) !important; }
+  .ld-agents { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 32px); padding: clamp(18px, 2vw, 28px); border-radius: 24px; background: #fff; color: var(--ink); text-decoration: none; }
+  .ld-agents__pic { flex: none; width: clamp(64px, 6vw, 88px); aspect-ratio: 1; border-radius: 22%; overflow: hidden; background: linear-gradient(160deg, #e6e9ff, #f6f6fb); padding: 8px; box-sizing: border-box; }
+  .ld-agents__pic :global(picture), .ld-agents__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .ld-agents__words { display: grid; gap: 4px; }
+  .ld-kicker { font-size: 0.8125rem; font-weight: 600; color: var(--blue); }
+  .ld-agents strong { font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem); font-weight: 600; letter-spacing: -0.035em; }
+  .ld-agents__words > span:last-child { color: var(--ink-2); line-height: 1.5; max-width: 52rem; }
+  .ld-go { margin-left: auto; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--paper); font-size: 1.375rem; transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease); }
+  .ld-agents:hover .ld-go, .ld-agents:focus-visible .ld-go { background: var(--blue); color: #fff; transform: translateX(3px); }
+
+  .ld-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; justify-content: flex-end; }
+
+  @media (max-width: 1100px) {
+    .ld-people--five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ld-people--four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ld-groups { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .ld-headrow, .ld-founder { grid-template-columns: 1fr; }
+    .ld-actions { justify-content: flex-start; }
+    .ld-people--five, .ld-people--four { grid-template-columns: 1fr 1fr; }
+    .ld-groups { grid-template-columns: 1fr; }
+    .ld-go { display: none; }
+  }
+
+  /* Leadership Team */
+  .ld-people--six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ld-biobtn { margin-top: 10px; padding: 7px 14px; border: 0; border-radius: 999px; background: var(--blue-tint); color: var(--blue); font: 600 0.875rem/1 var(--font); cursor: pointer; transition: background 0.3s var(--ease), color 0.3s var(--ease); }
+  .ld-biobtn:hover, .ld-biobtn:focus-visible { background: var(--blue); color: #fff; }
+  .ld-bio { width: min(860px, 92vw); padding: 0; border: 0; border-radius: 28px; background: #fff; color: var(--ink); box-shadow: 0 40px 120px rgb(0 0 0 / 0.35); }
+  .ld-bio::backdrop { background: rgb(0 0 0 / 0.55); backdrop-filter: blur(6px); }
+  .ld-bio__in { position: relative; display: grid; grid-template-columns: 240px 1fr; gap: clamp(20px, 3vw, 40px); padding: clamp(22px, 3vw, 40px); }
+  .ld-bio__pic { aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; }
+  .ld-bio__pic :global(picture), .ld-bio__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ld-bio__role { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--blue); }
+  .ld-bio h3 { margin: 4px 0 0; font-size: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem); font-weight: 600; letter-spacing: -0.04em; }
+  .ld-bio__quote { font-size: 1.25rem !important; font-weight: 600; letter-spacing: -0.02em; color: var(--ink) !important; }
+  .ld-bio p:not(.ld-bio__role) { margin: 14px 0 0; color: var(--ink-2); line-height: 1.6; }
+  .ld-bio__close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--paper); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+  /* Branch Directors */
+  .ld-bds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .ld-bds li { display: flex; align-items: center; gap: 16px; padding: clamp(16px, 1.8vw, 24px); border-radius: 22px; background: #fff; }
+  .ld-bds .ld-av { width: 56px; height: 56px; }
+  .ld-bds .ld-who strong { font-size: 1.125rem; }
+  @media (max-width: 1100px) { .ld-people--six { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ld-bds { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) { .ld-people--six { grid-template-columns: 1fr 1fr; } .ld-bds { grid-template-columns: 1fr; } .ld-bio__in { grid-template-columns: 1fr; } .ld-bio__pic { width: 140px; } }
+
+  .ld-people--eight { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+  .ld-people--eight .ld-pic { aspect-ratio: 4 / 5; border-radius: 16px; }
+  .ld-people--eight h3 { font-size: clamp(1rem, 0.85rem + 0.35vw, 1.1875rem); line-height: 1.15; }
+  .ld-people--eight p { font-size: 0.8125rem; }
+  @media (max-width: 1100px) { .ld-people--eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .ld-people--eight { grid-template-columns: 1fr 1fr; } }
+
+  .ld-people--ten { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 1.6vw, 24px) clamp(12px, 1.4vw, 20px); max-width: 1000px; margin-inline: auto; }
+  .ld-people--ten .ld-pic { aspect-ratio: 1; border-radius: 18px; }
+  .ld-people--ten h3 { font-size: clamp(1rem, 0.85rem + 0.35vw, 1.1875rem); line-height: 1.15; }
+  .ld-people--ten p { font-size: 0.8125rem; }
+  @media (max-width: 1100px) { .ld-people--ten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 700px) { .ld-people--ten { grid-template-columns: 1fr 1fr; } }
+  .ld-teamhead { text-align: center; margin-bottom: clamp(24px, 2.6vw, 36px); }
+  .ld-teamhead .rf-lead { margin: 8px auto 0; }
+</style>

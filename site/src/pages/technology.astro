@@ -1,0 +1,1177 @@
+---
+// Technology (OrgVisor), 2026-12-13, in the reference system (styles/reference.css). OrgVisor is SLN's technology
+// division, so the page follows orgvisor.co.uk most closely: the AI head as the hero picture, the three places it runs
+// labelled under one image, captioned cards, black sections; apple.com for the product sections and the scroll moments.
+// Every product, status and line is carried over from the previous version (registers D78–D86).
+// Status (brief 01): the SLN app and Oriolis "Coming soon"; the rest "In development".
+import SimplyMeetVisual from '../components/SimplyMeetVisual.astro';
+import Opener from '../components/Opener.astro';
+import Base from '../layouts/Base.astro';
+import { Picture } from 'astro:assets';
+import { img } from '../data/img';
+import '../styles/reference.css';
+import sketch from '../assets/photos/technology/sketch.webp';
+import sizesImg from '../assets/photos/technology/sizes.webp';
+import appIcon from '../assets/photos/technology/app-icon.webp';
+import aiHead from '../assets/photos/technology/ai-head.webp';
+import ollieImg from '../assets/photos/technology/agents/ollie.webp';
+import miloImg from '../assets/photos/technology/agents/milo.webp';
+import pipImg from '../assets/photos/technology/agents/pip.webp';
+import scoutImg from '../assets/photos/technology/agents/scout.webp';
+import kitImg from '../assets/photos/technology/agents/kit.webp';
+import adaImg from '../assets/photos/technology/agents/ada.webp';
+import ori from '../assets/photos/technology/ori.webp';
+import key from '../assets/photos/technology/key.webp';
+import lock from '../assets/photos/technology/padlock-ov.webp';
+import deskWhite from '../assets/photos/technology/desk-white.webp';
+import fibre from '../assets/photos/technology/fibre.webp';
+import e1 from '../assets/photos/technology/app/e1.webp';
+import e2 from '../assets/photos/technology/app/e2.webp';
+import e3 from '../assets/photos/technology/app/e3.webp';
+import mei from '../assets/photos/technology/app/mei-tanaka.webp';
+import tunde from '../assets/photos/technology/app/tunde-adeyemi.webp';
+import oriLine from '../assets/photos/technology/ori-line-fibre.png'; // word-mask style: fibre strands inside the letters (Alex 2026-12-13)
+import amelia from '../assets/photos/simplymeet/amelia-carter.webp';
+import imani from '../assets/photos/simplymeet/imani-clarke.webp';
+import hannah from '../assets/photos/simplymeet/hannah-lindqvist.webp';
+import corridor from '../assets/photos/technology/corridor.webp';
+import serverBox from '../assets/photos/technology/server-box.webp';
+import rack from '../assets/photos/technology/rack.webp';
+import laptopForest from '../assets/photos/technology/laptop-forest.webp';
+import curve from '../assets/photos/technology/curve.webp';
+import handsCode from '../assets/photos/technology/coding.webp';
+
+const ctoFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/leaders/thomas-ansell.{webp,jpg,jpeg,png}', { eager: true });
+const ctoImg = Object.values(ctoFiles)[0]?.default;
+// DRAFT for Thomas Ansell's approval: drawn from his answers in the In Conversation script (~/sln-promo/conversations/03-thomas-ansell.md).
+const ctoWords = [
+  'The tools communities use weren’t built for them. That is why we build socially minded technology, for SLN and for other charities and nonprofits.',
+  'Most small charities can’t afford a technology team. If we are building it anyway, it should help them make the impact they are after.',
+  'And we measure success by what people actually go and do, not by how long they spend on a screen.',
+];
+const parts = [
+  { name: 'Discover', text: 'Everything you can get involved in.' },
+  { name: 'SimplyMeet', text: 'Everyone you could meet.' },
+  { name: 'Spaces', text: 'Everything you can be part of.' },
+  { name: 'Messages', text: 'Everyone you talk to.' },
+  { name: 'Oriolis', text: 'Your personal AI assistant.' },
+];
+// The app as the technology film shows it (sln-promo src/Tech.tsx): an illustration, not live listings.
+const feed = [
+  { photo: e1, kind: 'Volunteering', title: 'Riverside clean-up', when: 'Saturday, 10:00' },
+  { photo: e2, kind: 'Ideas', title: 'Idea Night', when: 'Thursday, 18:30' },
+  { photo: e3, kind: 'Sport', title: 'Football in the park', when: 'Sunday, 14:00' },
+];
+// What Messages and Spaces bring into one place. Plain names, struck through; no third-party logos.
+const instead = {
+  messages: ['WhatsApp', 'Slack', 'Zoom', 'Teams', 'Discord', 'Messenger'],
+  spaces: ['Facebook Groups', 'Discord servers', 'Group chats', 'Mailing lists', 'Shared drives'],
+};
+// Messages and Spaces illustrations: SimplyMeet's sample people, sample conversations and spaces (not real SLN data).
+const chats = [
+  { who: 'Mei', photo: mei, line: 'See you at the clean-up on Saturday?', time: '09:41', unread: 2 },
+  { who: 'Amelia', photo: amelia, line: 'Idea Night is on Thursday, are you coming?', time: '09:12', unread: 1 },
+  { who: 'Tunde', photo: tunde, line: 'Sent you the plan for Thursday', time: 'Yesterday', unread: 0 },
+  { who: 'Imani', photo: imani, line: 'Thanks for the intro to the branch team', time: 'Yesterday', unread: 0 },
+];
+const spaces = [
+  { name: 'Branch team', meta: 'Your local branch', faces: [amelia, tunde, imani], n: 24, tone: 'a' },
+  { name: 'Idea Night', meta: 'Thursdays, 18:30', faces: [mei, hannah], n: 41, tone: 'b' },
+  { name: 'Education', meta: 'Interest space', faces: [imani, amelia, mei], n: 118, tone: 'c' },
+  { name: 'Craft and art', meta: 'Interest space', faces: [hannah, tunde], n: 63, tone: 'd' },
+];
+const policies = [
+  { n: '01', title: 'Private and secure.', text: 'Collect only what is needed, and protect what is held.', href: '#privacy' },
+  { n: '02', title: 'Environmentally conscious.', text: 'No more computing power than the work needs.', href: '#energy' },
+  { n: '03', title: 'Socially responsible.', text: 'Products intended to be free for charities and nonprofits.', href: '#charities' },
+];
+const asks = ['Find people at my university who care about the same things.', 'What’s on this week?', 'Summarise my chats.'];
+// Roles and lines from Alex's "Meet the SLN Agents" artwork, lightly edited (no "high-impact", no "worldwide").
+const agents = [
+  { name: 'Ollie', img: ollieImg, role: 'People and onboarding', text: 'Finds, welcomes and gets new people involved at SLN.' },
+  { name: 'Milo', img: miloImg, role: 'Operations', text: 'Keeps SLN running smoothly, from projects to performance.' },
+  { name: 'Pip', img: pipImg, role: 'Community', text: 'Builds and engages SLN’s community, including SimplyMeet.' },
+  { name: 'Scout', img: scoutImg, role: 'Partnerships', text: 'Finds and develops partnerships for SLN.' },
+  { name: 'Kit', img: kitImg, role: 'Marketing', text: 'Creates and shares the SLN story across channels.' },
+  { name: 'Ada', img: adaImg, role: 'Advocacy and research', text: 'Turns ideas into research, insight and advocacy.' },
+];
+const charge = [
+  { title: 'Clear permissions', text: 'Each agent sees and does only what its role needs.' },
+  { title: 'Everything recorded', text: 'A person can always see what happened and why.' },
+  { title: 'People decide', text: 'Anything significant goes to a person.' },
+  { title: 'No promises for us', text: 'Nothing is committed without a person agreeing.' },
+];
+// Four points under each policy (Alex 2026-12-13). Drawn from what the page already commits to; no new claims.
+const greenPts = [
+  { title: 'Small models', text: 'Efficient models, chosen for the job in hand.' },
+  { title: 'Hardware you have', text: 'Runs on equipment organisations already own.' },
+  { title: 'Runs on a laptop', text: 'Designed to work on an ordinary 8GB laptop.' },
+  { title: 'Made to last', text: 'Built to be relied on for years, not months.' },
+];
+const socialPts = [
+  { title: 'Free for charities', text: 'Intended to be free for UK charities and nonprofits.' },
+  { title: 'Built for communities', text: 'Made for how community groups really work.' },
+  { title: 'No endless feed', text: 'No followers, and nothing built to keep you scrolling.' },
+  { title: 'Measured by what people do', text: 'Success is time spent together, not time on screen.' },
+];
+const native = [
+  { title: 'Wherever it runs', text: 'What an organisation knows stays its own.' },
+  { title: 'Sees what you may see', text: 'Answers draw only on what each person can access.' },
+  { title: 'Learns from approvals', text: 'It improves from the changes people make and approve.' },
+  { title: 'Runs on a laptop', text: 'Designed to work on an ordinary 8GB laptop.' },
+];
+const principles = [
+  { photo: fibre, alt: 'Glass optical fibres catching the light on black.', title: 'Connected', text: 'Built to work with the tools organisations already use.' },
+  { photo: rack, alt: 'A server rack in the dark, cables running into its switches.', title: 'Dependable', text: 'Built to be relied on, day after day.' },
+  { photo: serverBox, alt: 'A single server unit on a pale grey surface.', title: 'Efficient', text: 'Smaller models, used well: no more computing power than the work needs.' },
+  { photo: curve, alt: 'The curved concrete edge of a building against a pale evening sky.', title: 'Made to last', text: 'Technology people can rely on for years, not months.' },
+];
+---
+<Base
+  title="OrgVisor: Technology | Student Leadership Network"
+  description="OrgVisor is the technology division of the Student Leadership Network: the SLN app, Oriolis, SLN Agents, OrgVisorAI, and digital products intended to be free for UK charities and nonprofits."
+>
+  <!-- 1. Opening (the standard; the heading types out on load) -->
+  <Opener id="t-title" typed title="Innovation for the public good." line="Developing technology that strengthens the organisations and communities working to improve society." photo={corridor} alt="A long corridor between glass server rooms, lit in deep blue." actions={[{ label: 'Explore our technology', href: '#app' }, { label: 'Partner with us', href: '/get-involved#organisations' }]} />
+
+  <!-- Running order agreed with Alex 2026-12-13: opener; CTO message (why); 01 Stronger at home (app, Oriolis, Agents);
+       02 Beyond SLN (OrgVisorAI); our three core policies; build it with us. "How we build" removed: it repeated the policies.
+       Same rules as Community: no scroll effects, compact, one heading style. -->
+  <div class="rf-compact">
+
+  <!-- A message from the CTO, straight after the opener: why OrgVisor exists (order agreed with Alex 2026-12-13) (words are a DRAFT for Thomas Ansell's approval) -->
+  <section class="rf-sec g-paper" aria-labelledby="t-cto">
+    <div class="wrap rf-connie tq-cto">
+      <div class="rf-pic rf-pic--port rf-connie__pic tq-cto__pic">
+        {ctoImg ? <Picture src={ctoImg} {...img} quality={85} widths={[480, 640]} sizes="(min-width: 960px) 30vw, 80vw" alt="Thomas Ansell, Chief Technology Officer." /> : <div class="tq-cto__blank" aria-hidden="true"></div>}
+      </div>
+      <figure class="rf-connie__words">
+        <p class="rf-eyebrow">A message from our Chief Technology Officer</p>
+        <blockquote>
+          <p class="rf-quote tq-quote">“{ctoWords[0]}</p>
+          {ctoWords.slice(1).map((w, i, a) => <p class="rf-quote-rest tq-quote-rest">{w}{i === a.length - 1 ? '”' : ''}</p>)}
+        </blockquote>
+        <figcaption><strong id="t-cto">Thomas Ansell</strong><span>Chief Technology Officer</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Chapter 01, on black: the line across the top; the film left, the three products right -->
+  <section class="rf-sec rf-dark" aria-labelledby="t-ch1">
+    <div class="wrap">
+      <div class="tq-chapterhead">
+        <p class="tq-n">01</p>
+        <h2 id="t-ch1" class="tq-chapter">Stronger at home. <span class="rf-grey-dark">Technology that strengthens SLN’s own&nbsp;work.</span></h2>
+      </div>
+      <div class="tq-home">
+        <div class="film tq-home__film">
+          <video class="film__video" src="/video/sln-technology.mp4" poster="/video/sln-technology-poster.jpg" muted loop playsinline preload="metadata" aria-label="SLN technology film"></video>
+          <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+        </div>
+        <ul role="list" class="tq-home__list">
+          <li><a href="#app">
+            <span class="tq-home__pic tq-home__pic--app"><Picture src={appIcon} {...img} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>Coming soon</small><strong>The SLN app</strong><span>One app, one account: people, events and spaces in one place.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+          <li><a href="#ori">
+            <span class="tq-home__pic tq-home__pic--ori"><Picture src={ori} {...img} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>Coming soon</small><strong>Oriolis</strong><span>A personal AI assistant, built into every part of the app.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+          <li><a href="#agents">
+            <span class="tq-home__pic tq-home__pic--agent"><Picture src={ollieImg} {...img} pictureAttributes={{ style: "display:block;width:100%;height:100%" }} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>In development</small><strong>SLN Agents</strong><span>Six AI agents, each with one job, taking on the routine work.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. The SLN app: the heading, then one tile per part of the app, each with its own visual
+       (Alex 2026-12-13: SimplyMeet visual from its site; Oriolis; Messages and Spaces with the apps they replace crossed out) -->
+  <section id="app" class="rf-sec g-paper" aria-labelledby="t-app">
+    <div class="wrap">
+      <div class="tq-headrow">
+        <div>
+          <div class="tx-icon tq-icon-sm"><Picture src={appIcon} {...img} quality={92} widths={[160, 320]} sizes="88px" alt="The SLN app icon: the SLN mark in blue glass." /></div>
+          <p class="rf-eyebrow">The SLN app <span class="tx-pill">Coming soon</span></p>
+          <h2 id="t-app" class="rf-statement tq-left">One app. <span class="rf-grey">One&nbsp;account.</span></h2>
+        </div>
+        <p class="rf-lead tq-left">Where young people meet people, find what’s happening around them and build communities of their own. No endless feed, and no followers.</p>
+      </div>
+
+      <div class="tq-appgrid">
+        <!-- Discover: the feed on a realistic phone, on a light stage, with two notes floating beside it -->
+        <article class="tq-part tq-part--discover">
+          <header><h3>Discover</h3><p>Everything you can get involved in.</p></header>
+          <div class="tq-part__stage tq-part__stage--discover" aria-hidden="true">
+            <div class="iph">
+              <span class="iph__btn iph__btn--a"></span><span class="iph__btn iph__btn--b"></span><span class="iph__btn iph__btn--c"></span>
+              <div class="iph__screen">
+                <span class="iph__island"></span>
+                <div class="iph__top"><span class="tq-mark"></span><b>Discover</b><i>SL</i></div>
+                <div class="iph__feed"><div class="iph__roll">
+                  {[...feed, ...feed].map((e, k) => (
+                    <div class="tq-event">
+                      <Picture src={e.photo} {...img} quality={80} widths={[480]} sizes="260px" alt="" />
+                      <div class="tq-event__body"><small>{e.kind}</small><strong>{e.title}</strong><span>{e.when}</span><em class={k % 3 === 2 ? 'is-going' : ''}>{k % 3 === 2 ? 'Going' : 'Join'}</em></div>
+                    </div>
+                  ))}
+                </div></div>
+                <div class="iph__tabs">{parts.map((p) => <span>{p.name}</span>)}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SimplyMeet: the visual from simplymeet.uk, in SLN blue -->
+        <article class="tq-part tq-part--meet">
+          <header><h3>SimplyMeet</h3><p>Everyone you could meet. Say what you care about, and find the people who share it.</p></header>
+          <div class="tq-part__stage tq-part__stage--soft"><SimplyMeetVisual /></div>
+        </article>
+
+        <!-- Messages: one inbox instead of many apps; the apps it replaces sit struck through above it -->
+        <article class="tq-part">
+          <header><h3>Messages</h3><p>Everyone you talk to, in one place.</p></header>
+          <div class="tq-mx" aria-hidden="true">
+            <ul role="list" class="tq-was">{instead.messages.map((x) => <li><s>{x}</s></li>)}</ul>
+            <div class="tq-inbox">
+              <p class="tq-inbox__head"><span class="tq-mark"></span>Messages</p>
+              {chats.map((c) => (
+                <div class="tq-chat-row">
+                  {c.photo ? <Picture class="tq-av" src={c.photo} {...img} quality={80} widths={[96]} sizes="36px" alt="" /> : <span class="tq-av tq-av--group">{c.group}</span>}
+                  <div class="tq-chat-row__words"><strong>{c.who}</strong><span>{c.line}</span></div>
+                  <div class="tq-chat-row__meta"><small>{c.time}</small>{c.unread > 0 && <b>{c.unread}</b>}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Spaces: the groups you belong to, in one place; scattered group tools struck through above -->
+        <article class="tq-part">
+          <header><h3>Spaces</h3><p>Everything you can be part of, without the scattered groups.</p></header>
+          <div class="tq-mx" aria-hidden="true">
+            <ul role="list" class="tq-was">{instead.spaces.map((x) => <li><s>{x}</s></li>)}</ul>
+            <div class="tq-spaces">
+              {spaces.map((x) => (
+                <div class={`tq-space tq-space--${x.tone}`}>
+                  <strong>{x.name}</strong><span>{x.meta}</span>
+                  <div class="tq-space__foot"><span class="tq-faces">{x.faces.map((f) => <Picture src={f} {...img} quality={80} widths={[96]} sizes="26px" alt="" />)}</span><small>{x.n} members</small></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Oriolis: one request, in brief; the full section follows -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Oriolis: words across the top, then Ori on a laptop, an iPad and a phone (Alex 2026-12-13). Illustrations in the
+       technology film's design: sample requests, sample people, not live data. -->
+  <section id="ori" class="rf-sec tq-black" aria-labelledby="t-ori">
+    <div class="wrap">
+      <div class="tq-orihead">
+        <div class="tx-orb tq-orb"><Picture src={ori} {...img} quality={90} widths={[320, 640]} sizes="110px" alt="The Oriolis mark: a dark sphere with a ribbon of blue light curving through it." /></div>
+        <p class="tq-orihead__name">Oriolis <span class="tx-pill tx-pill--dark">Coming soon</span></p>
+        <!-- Rendered as an image (Inter 600, the site font), fibre strands inside the letters; the words stay in the heading for screen readers and search -->
+        <h2 id="t-ori" class="tq-oriline"><span class="sr-only">But you can call me Ori.</span><Picture src={oriLine} {...img} quality={92} widths={[900, 1400, 2245]} sizes="(min-width: 1200px) 1000px, 96vw" alt="" loading="lazy" /></h2>
+        <p class="rf-lead">A personal AI assistant, built into every part of the SLN app. Ori searches people, spaces, events and opportunities at once, within the permissions you set.</p>
+        <ul role="list" class="tq-try" aria-label="Things you could ask">{asks.map((a) => <li>“{a}”</li>)}</ul>
+      </div>
+
+      <div class="tq-devices" role="img" aria-label="Ori on a laptop, a tablet and a phone, joined by strands of light, answering requests about events and people.">
+        <!-- Strands of light woven behind and in front of the devices: Ori is the same on all three (Alex 2026-12-13) -->
+        <canvas class="fb fb--back" aria-hidden="true"></canvas>
+        <div class="dv-stage">
+        <!-- Laptop -->
+        <div class="dv-laptop" aria-hidden="true">
+          <div class="dv-laptop__lid"><div class="dv-screen dv-screen--laptop">
+            <div class="ou-side"><span class="tq-mark tq-mark--white"></span>{parts.map((p) => <em class={p.name === 'Oriolis' ? 'on' : ''}>{p.name}</em>)}</div>
+            <div class="ou-main">
+              <p class="ou-name"><span class="ou-orb"></span>Ori</p>
+              <p class="ou-ask">Find me a way to help this weekend, and someone to go with.</p>
+              <div class="ou-card"><Picture src={e1} {...img} quality={80} widths={[320]} sizes="160px" alt="" /><div><strong>Riverside clean-up</strong><span>Saturday, 10:00</span></div></div>
+              <div class="ou-card ou-card--person"><Picture src={mei} {...img} quality={85} widths={[200]} sizes="80px" alt="" /><div><strong>Mei is going too</strong><span>Looking for a climate project</span></div></div>
+              <p class="ou-go">Say hello to Mei</p>
+              <p class="ou-input">Ask Ori anything<span></span></p>
+            </div>
+          </div></div>
+          <div class="dv-laptop__base"></div>
+        </div>
+        <!-- Tablet -->
+        <div class="dv-tablet" aria-hidden="true"><div class="dv-screen dv-screen--tablet">
+          <div class="ou-main ou-main--tab">
+            <p class="ou-name"><span class="ou-orb"></span>Ori</p>
+            <p class="ou-ask">What’s on this week?</p>
+            {feed.map((e) => <div class="ou-card"><Picture src={e.photo} {...img} quality={80} widths={[320]} sizes="120px" alt="" /><div><strong>{e.title}</strong><span>{e.when}</span></div></div>)}
+          </div>
+        </div></div>
+        <!-- Phone -->
+        <div class="dv-phone" aria-hidden="true"><div class="dv-screen dv-screen--phone">
+          <span class="dv-phone__island"></span>
+          <div class="ou-main ou-main--phone">
+            <p class="ou-name"><span class="ou-orb"></span>Ori</p>
+            <p class="ou-ask">Find people at my university who care about the same things.</p>
+            <div class="ou-card ou-card--person"><Picture src={mei} {...img} quality={85} widths={[200]} sizes="60px" alt="" /><div><strong>Mei</strong><span>A climate project</span></div></div>
+            <div class="ou-card ou-card--person"><Picture src={tunde} {...img} quality={85} widths={[200]} sizes="60px" alt="" /><div><strong>Tunde</strong><span>A co-founder</span></div></div>
+          </div>
+        </div></div>
+        </div>
+        <canvas class="fb fb--front" aria-hidden="true"></canvas>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 5. SLN Agents: six large cards, three to a row -->
+  <section id="agents" class="rf-sec g-white" aria-labelledby="t-agents">
+    <div class="wrap">
+      <div class="tq-headrow">
+        <div>
+          <p class="rf-eyebrow">SLN Agents <span class="tx-pill">In development</span></p>
+          <h2 id="t-agents" class="rf-statement tq-left">Meet the SLN&nbsp;Agents.</h2>
+        </div>
+        <p class="rf-lead tq-left">Six AI agents, each with one job. Together they take on the routine work, so young people can spend their time leading.</p>
+      </div>
+      <ul role="list" class="tq-agents">
+        {agents.map((a) => (
+          <li class="tq-agent">
+            <div class="tq-agent__pic"><Picture src={a.img} {...img} quality={90} widths={[320, 640]} sizes="(min-width: 1100px) 20vw, 45vw" alt={`${a.name}, the SLN ${a.role.toLowerCase()} agent.`} /></div>
+            <div class="tq-agent__words">
+              <p class="tq-agent__role">{a.role}</p>
+              <h3>{a.name}</h3>
+              <p>{a.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Chapter 02, OrgVisorAI: an organisation's own AI. A separate product from Oriolis (Alex 2026-12-13). -->
+  <section id="orgvisor-ai" class="rf-sec rf-dark tq-ovai" aria-labelledby="t-native">
+    <div class="wrap">
+      <div class="tq-chapterhead">
+        <p class="tq-n">02</p>
+        <p class="tq-chapter">Beyond SLN. <span class="rf-grey-dark">Technology for other organisations.</span></p>
+      </div>
+      <header class="tq-ovai__head">
+        <p class="rf-eyebrow rf-eyebrow--dark">OrgVisor <span class="tx-pill tx-pill--dark">In development</span></p>
+        <h2 id="t-native" class="tq-ovai__title">OrgVisorAI</h2>
+        <p class="tq-ovai__sub">An organisation’s own&nbsp;AI.</p>
+      </header>
+      <div class="tq-own">
+        <div class="tq-ai">
+          <div class="tq-ai__pic rf-pic">
+            <Picture src={aiHead} {...img} quality={88} widths={[900, 1400, 2000]} sizes="(min-width: 960px) 58vw, 100vw" alt="A sculpted head, opened at the top, holding the letters AI among points of light." />
+          </div>
+          <div class="tq-ai__side">
+            <p class="tq-p tq-p--dark">OrgVisorAI is AI an organisation can own: open models that learn how it works, and keep what it knows inside it.</p>
+            <ul role="list" class="tq-grid2 tq-grid2--dark">{native.map((c) => <li><h3>{c.title}</h3><p>{c.text}</p></li>)}</ul>
+          </div>
+        </div>
+        <div class="tq-runrow">
+        <div class="tq-runrow__words">
+          <h3 class="tq-h tq-h--dark">Three ways to run&nbsp;it.</h3>
+          <p class="rf-lead tq-left">In the cloud, on your own computer or on your own servers. Designed to work on an ordinary 8GB laptop.</p>
+        </div>
+        <div class="tq-runs rf-pic">
+          <Picture src={sizesImg} {...img} quality={88} widths={[1000, 1600, 2000]} sizes="(min-width: 1500px) 1360px, 100vw" alt="A small building model, a dark cabinet and a large server standing side by side on a grey surface." />
+          <ul role="list" class="tq-runs__labels" aria-label="Three ways to run it">
+            <li>Cloud hosted</li>
+            <li>On your own computer</li>
+            <li>On your own servers</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Our three core policies: a photograph and a paragraph each, side by side (Alex 2026-12-13) -->
+  <section id="policies" class="rf-sec g-paper" aria-labelledby="t-policies">
+    <div class="wrap">
+      <div class="tq-headrow">
+        <h2 id="t-policies" class="rf-statement tq-left">Our three core&nbsp;policies.</h2>
+        <p class="rf-lead tq-left">Everything OrgVisor builds, for SLN or for others, is held to the same three commitments.</p>
+      </div>
+      <ol role="list" class="tq-pol">
+        <li id="privacy">
+          <div class="rf-pic tq-pol__pic"><Picture src={lock} {...img} quality={86} widths={[600, 900, 1200]} sizes="(min-width: 960px) 30vw, 100vw" alt="A brushed steel padlock carrying the OrgVisor mark, on a pale grey surface." /></div>
+          <p class="tq-pol__n">01</p>
+          <h3>Private and secure.</h3>
+          <p class="tq-pol__p">We work with young people and the organisations that support them. What we build should collect only what it needs, and protect what it holds.</p>
+          <ul role="list" class="tq-keys">{charge.map((c) => <li><strong>{c.title}</strong>{c.text}</li>)}</ul>
+        </li>
+        <li id="energy">
+          <div class="rf-pic tq-pol__pic"><Picture src={laptopForest} {...img} quality={86} widths={[600, 900, 1200]} sizes="(min-width: 960px) 30vw, 100vw" alt="A laptop showing a forest, on a stone plinth." style="object-position: 70% 50%" /></div>
+          <p class="tq-pol__n">02</p>
+          <h3>Environmentally conscious.</h3>
+          <p class="tq-pol__p">Small, efficient models, on hardware organisations already have. No more computing power than the work needs.</p>
+          <ul role="list" class="tq-keys">{greenPts.map((c) => <li><strong>{c.title}</strong>{c.text}</li>)}</ul>
+        </li>
+        <li id="charities">
+          <div class="rf-pic tq-pol__pic"><Picture src={deskWhite} {...img} quality={86} widths={[600, 900, 1200]} sizes="(min-width: 960px) 30vw, 100vw" alt="A laptop showing code on a bright white desk, beside a second screen." /></div>
+          <p class="tq-pol__n">03</p>
+          <h3>Socially responsible.</h3>
+          <p class="tq-pol__p">We are developing digital products intended to be available free of charge to charities and nonprofits across the United Kingdom.</p>
+          <ul role="list" class="tq-keys">{socialPts.map((c) => <li><strong>{c.title}</strong>{c.text}</li>)}</ul>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 10. Close: the call left, hands at work right, on black -->
+  <section class="rf-sec rf-dark" aria-labelledby="t-close">
+    <div class="wrap tq-split tq-split--57">
+      <div class="tq-words">
+        <h2 id="t-close" class="rf-statement tq-left">Build it with&nbsp;us.</h2>
+        <p class="rf-lead tq-left">There is a place in this work for developers, designers and organisations who share our purpose.</p>
+        <div class="rf-actions tq-actions">
+          <a class="btn btn--lg btn--white" href="/get-involved?route=Join+the+SLN+team#form">Join our team</a>
+          <a class="rf-more" href="/get-involved#organisations">Partner with us</a>
+        </div>
+      </div>
+      <div class="rf-pic tq-fill">
+        <Picture src={handsCode} {...img} quality={85} widths={[800, 1200, 1600]} sizes="(min-width: 960px) 58vw, 100vw" alt="A developer typing code on a laptop." />
+      </div>
+    </div>
+  </section>
+  </div>
+</Base>
+
+<script>
+  /* Fibre ribbon in real 3D (three.js): a band of fine glowing tubes following a looping path through space around
+     the devices. The same scene is drawn twice: the canvas behind the devices keeps only what lies behind the screens'
+     plane (z < 0), the canvas in front keeps what lies in front, so the strands genuinely pass behind the laptop and in
+     front of the tablet and phone. Perspective makes near strands thicker and brighter. Slow timed drift only. */
+  document.querySelectorAll<HTMLElement>('.tq-devices').forEach(async (box) => {
+    if (!box.querySelector('.fb--back')) return; // fibre parked (Alex 2026-12-13: back to the earlier Oriolis)
+    // Fetch three.js only when the devices come near the screen, so it never slows the page's first load.
+    await new Promise<void>((go) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '800px 0px' }); io.observe(box); });
+    const THREE = await import('three');
+    const back = box.querySelector<HTMLCanvasElement>('.fb--back')!, front = box.querySelector<HTMLCanvasElement>('.fb--front')!;
+    if (!back || !front) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mk = (c: HTMLCanvasElement) => { const r = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setClearColor(0, 0); return r; };
+    const rb = mk(back), rf = mk(front);
+    const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
+    const D = 0.5 / Math.tan((20 * Math.PI) / 180); cam.position.set(0, 0, D);
+    const uni = { uTime: { value: 0 }, uSide: { value: -1 }, uFloor: { value: -0.3 } };
+    const mat = new THREE.ShaderMaterial({
+      uniforms: uni, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: `varying float vS; varying float vZ; varying float vI; varying float vY;
+        attribute float aI;
+        uniform float uTime;
+        void main(){ vS = uv.x; vI = aI; vec3 p = position;
+          float a = 6.2832 * vS * 1.3 - uTime * .55, e = sin(3.1416 * vS);
+          p.y += .06 * e * sin(a); p.z += .04 * e * cos(a + .8); p.x += .02 * e * sin(a * .7);
+          vec4 w = modelMatrix * vec4(p,1.0); vZ = w.z; vY = w.y; gl_Position = projectionMatrix * viewMatrix * w; }`,
+      fragmentShader: `uniform float uTime; uniform float uSide; uniform float uFloor; varying float vS; varying float vZ; varying float vI; varying float vY;
+        vec3 ramp(float t){ vec3 a=vec3(.37,.82,1.), b=vec3(.24,.36,1.), c=vec3(.12,.12,.91), d=vec3(.48,.36,1.), e=vec3(.75,.42,1.);
+          t=clamp(t,0.,1.)*4.; if(t<1.) return mix(a,b,t); if(t<2.) return mix(b,c,t-1.); if(t<3.) return mix(c,d,t-2.); return mix(d,e,t-3.); }
+        void main(){
+          if (vZ * uSide < 0.0) discard;
+          if (uSide > 0.0 && abs(vY - uFloor) > 0.05) discard;
+          float depth = clamp((vZ + .55) / 1.1, 0., 1.);
+          float pulse = smoothstep(.06, 0., abs(fract(vS * 1.0 - uTime * .05 + vI * .013) - .5) - .0);
+          vec3 col = ramp(vS) * (.45 + .75 * depth) + vec3(.85,.9,1.) * pulse * .55;
+          float edge = smoothstep(0., .02, vS) * smoothstep(1., .98, vS);
+          gl_FragColor = vec4(col, (.5 + .5 * depth) * edge);
+        }`,
+    });
+    const group = new THREE.Group(); scene.add(group);
+    const build = (A: number) => {
+      group.clear();
+      const N = 30, M = 360, TAU = Math.PI * 2;
+      // where the band comes towards the viewer it also dips low, so it crosses the devices' lower edges and the
+      // laptop's base rather than the screens' content; it rises again as it passes behind.
+      // Read where each device sits. The band runs behind a device and comes forward in the gaps between them and at
+      // the ends, so it is seen to pass behind and then in front, as in a broadband advert.
+      const br = box.getBoundingClientRect();
+      const spans = [...box.querySelectorAll<HTMLElement>('.dv-laptop, .dv-tablet, .dv-phone')].map((d) => { const r = d.getBoundingClientRect(); return [(r.left - br.left) / br.width, (r.right - br.left) / br.width]; });
+      const inside = (f: number) => { let v = 0; for (const [l, r] of spans) { const k = 0.03; const a = Math.min(1, Math.max(0, (f - l) / k)), b = Math.min(1, Math.max(0, (r - f) / k)); v = Math.max(v, Math.min(a, b)); } return v * v * (3 - 2 * v); };
+      // Behind the tablet and the phone, and behind the laptop's screen; it comes forward once, across the laptop's
+      // keyboard deck, where there is nothing to read.
+      const lapEl = box.querySelector<HTMLElement>('.dv-laptop')!, lr = lapEl.getBoundingClientRect();
+      const l0 = (lr.left - br.left) / br.width, l1 = (lr.right - br.left) / br.width;
+      const inLap = (f: number) => { const k = 0.06, a = Math.min(1, Math.max(0, (f - l0 - 0.09) / k)), b = Math.min(1, Math.max(0, (l1 - 0.09 - f) / k)), v = Math.min(a, b); return v * v * (3 - 2 * v); };
+      const base = 0.5 - (lr.bottom - br.top) / br.height + 0.012;
+      uni.uFloor.value = base;
+      const centre = (s: number) => { const f = 0.02 + 0.96 * s, front = inLap(f);
+        const yBack = 0.08 + 0.12 * Math.sin(TAU * 1.0 * s + 0.2) + 0.03 * Math.sin(TAU * 3 * s); void front;
+        return new THREE.Vector3(A * (f - 0.5), yBack, -0.25); };
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1) - 0.5, pts: THREE.Vector3[] = [];
+        for (let k = 0; k <= M; k++) {
+          const s = k / M, c = centre(s), n = centre(Math.min(1, s + 1 / M)), p = centre(Math.max(0, s - 1 / M));
+          const t = n.sub(p).normalize(), side = new THREE.Vector3(0, 0, 1).cross(t).normalize(), up = t.clone().cross(side).normalize();
+          const tw = TAU * 1.25 * s, fan = 0.022 + 0.1 * Math.pow(Math.abs(Math.cos(Math.PI * s)), 1.5);
+          const off = side.multiplyScalar(Math.cos(tw) * u * fan * 2).add(up.multiplyScalar(Math.sin(tw) * u * fan * 2));
+          // Sky-style ends: each strand curls into its own loop, the loops nested inside one another.
+          const pt = c.add(off), q = i / (N - 1), R = 0.03 + 0.16 * q;
+          if (s < 0.22) { const t = (0.22 - s) / 0.22, ang = t * t * TAU * 0.85; pt.x += -R * Math.sin(ang) * 0.9; pt.y += R * (1 - Math.cos(ang)) * 0.75; pt.z += R * Math.sin(ang) * 0.3; }
+          if (s > 0.78) { const t = (s - 0.78) / 0.22, ang = t * t * TAU * 0.85; pt.x += R * Math.sin(ang) * 0.9; pt.y += R * (1 - Math.cos(ang)) * 0.75; pt.z += R * Math.sin(ang) * 0.3; }
+          pts.push(pt);
+        }
+        const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 600, 0.0018 + 0.0012 * (1 - Math.abs(u) * 2), 5, false);
+        g.setAttribute('aI', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i), 1));
+        group.add(new THREE.Mesh(g, mat));
+      }
+    };
+    let A = 0, on = false, raf = 0, t0 = performance.now();
+    const size = () => {
+      const r = box.getBoundingClientRect(); if (!r.width) return;
+      const a = r.width / r.height; cam.aspect = a; cam.updateProjectionMatrix();
+      rb.setSize(r.width, r.height, false); rf.setSize(r.width, r.height, false);
+      if (Math.abs(a - A) > 0.01) { A = a; build(A); }
+    };
+    const render = () => {
+      const t = (performance.now() - t0) / 1000; uni.uTime.value = t;
+      group.rotation.y = 0.05 * Math.sin(t * 0.22); group.rotation.x = 0.03 * Math.sin(t * 0.13);
+      uni.uSide.value = -1; rb.render(scene, cam); uni.uSide.value = 1; rf.render(scene, cam);
+    };
+    const loop = () => { render(); if (on) raf = requestAnimationFrame(loop); };
+    size(); render();
+    new ResizeObserver(() => { size(); render(); }).observe(box);
+    if (!still) new IntersectionObserver((es) => es.forEach((en) => { on = en.isIntersecting; cancelAnimationFrame(raf); if (on) loop(); })).observe(box);
+  });
+
+  /* policies: one tile lit at a time, on a timer */
+  document.querySelectorAll<HTMLElement>('.tq-policies').forEach((el) => {
+    const items = el.querySelectorAll('li'); let n = 0;
+    const show = () => items.forEach((s, i) => s.classList.toggle('is-lit', i === n));
+    show();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % items.length; show(); }, 2600);
+  });
+  /* principles: one line lit at a time, on a timer */
+  document.querySelectorAll<HTMLElement>('.rf-beyond--timed .rf-beyond__lines').forEach((el) => {
+    const spans = el.querySelectorAll('span'); let n = 0;
+    const show = () => spans.forEach((s, i) => s.classList.toggle('is-lit', i === n));
+    show();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % spans.length; show(); }, 2200);
+  });
+  /* the film plays while on screen, as on the homepage */
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('.film').forEach((box) => {
+    const film = box.querySelector<HTMLVideoElement>('video'), sound = box.querySelector<HTMLButtonElement>('.film__sound');
+    if (!film || !sound) return;
+    if (still) film.controls = true;
+    else new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause())), { threshold: 0.35 }).observe(film);
+    sound.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) film.play().catch(() => {});
+      sound.textContent = film.muted ? 'Sound on' : 'Sound off';
+      sound.setAttribute('aria-pressed', String(!film.muted));
+    });
+  });
+
+  /* headings typed out with a blinking cursor, as in the film. The full text keeps its space while it types,
+     so nothing moves, and screen readers get the whole heading at once. */
+  document.querySelectorAll<HTMLElement>('[data-type]').forEach((el) => {
+    const full = (el.textContent || '').trim();
+    el.setAttribute('aria-label', full);
+    el.innerHTML = '';
+    const on = document.createElement('span'), caret = document.createElement('span'), off = document.createElement('span');
+    on.setAttribute('aria-hidden', 'true'); caret.className = 'ty-c'; caret.setAttribute('aria-hidden', 'true'); off.className = 'ty-off'; off.setAttribute('aria-hidden', 'true');
+    el.append(on, caret, off);
+    if (still) { on.textContent = full; return; }
+    off.textContent = full;
+    let started = false;
+    new IntersectionObserver((es, io) => es.forEach((e) => {
+      if (!e.isIntersecting || started) return;
+      started = true; io.disconnect();
+      let n = 0;
+      const step = () => { n++; on.textContent = full.slice(0, n); off.textContent = full.slice(n); if (n < full.length) setTimeout(step, full[n - 1] === ' ' ? 70 : 42 + Math.random() * 40); };
+      setTimeout(step, 250);
+    }), { threshold: 0.6 }).observe(el);
+  });
+</script>
+
+<style>
+  /* Technology: tightly packed sections */
+  .rf-sec { padding-block: clamp(44px, 4.6vw, 76px) !important; }
+
+  /* Typing (opener, on load) */
+  :global(.ty-off) { visibility: hidden; }
+  :global(.ty-c) { display: inline-block; width: 0.06em; height: 0.9em; margin: 0 -0.03em; background: currentColor; vertical-align: -0.08em; animation: ty-blink 1.05s steps(1) infinite; }
+  @keyframes ty-blink { 50% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { :global(.ty-c) { animation: none; opacity: 0; } .tq-phone__feed { animation: none; } .tq-ori__card--1, .tq-ori__card--2, .tq-ori__go { animation: none; opacity: 1; } }
+
+  /* Shared pieces */
+  .tq-left { text-align: left; margin-inline: 0; max-width: none; text-wrap: balance; }
+  .rf-lead.tq-left { max-width: 36rem; }
+  .tq-words { min-width: 0; }
+  .tq-h { margin: 0; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+  .tq-h--dark { color: var(--on-night); }
+  .tq-p { margin: 16px 0 0; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); line-height: 1.5; color: var(--ink-2); text-wrap: pretty; }
+  .tq-p--dark { color: var(--on-night-2); }
+  .tx-pill { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: var(--blue-tint); color: var(--blue); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0; vertical-align: 2px; }
+  .tx-pill--dark { background: rgb(123 123 255 / 0.16); color: #a9a9ff; }
+
+  /* Two columns that fill the width */
+  .tq-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 88px); align-items: center; }
+  .tq-split--57 { grid-template-columns: 1fr 1fr; }
+  .tq-chapterhead { margin-bottom: clamp(24px, 2.5vw, 40px); }
+  .tq-chapterhead .tq-chapter { max-width: 24ch; }
+  .tq-split--75 { grid-template-columns: 5fr 7fr; }
+  .tq-split--chapter { grid-template-columns: 7fr 5fr; }
+  .tq-fill { aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+  .tq-fill--tall { aspect-ratio: 4 / 5; }
+  .tq-fill :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Heading left, lead right */
+  .tq-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(40px, 5vw, 88px); align-items: end; margin-bottom: clamp(22px, 2.4vw, 36px); }
+  .tq-headrow .rf-lead { margin: 0 0 0.4em; }
+
+  /* Chapters */
+  .tq-n { margin: 0 0 16px; font-size: 1rem; font-weight: 600; color: #7b7bff; font-variant-numeric: tabular-nums; }
+  .tq-chapter { margin: 0; font-size: clamp(2.5rem, 1.2rem + 4vw, 5.25rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; color: var(--on-night); text-wrap: balance; }
+  .tq-index { list-style: none; margin: clamp(36px, 4vw, 56px) 0 0; padding: 0; border-top: 1px solid #2c2c33; max-width: 34rem; }
+  .tq-index a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-bottom: 1px solid #2c2c33; color: var(--on-night); text-decoration: none; font-size: clamp(1.125rem, 1rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; }
+  .tq-index a:hover span { color: #a9a9ff; }
+  .tq-index em { font-style: normal; font-size: 0.875rem; font-weight: 500; letter-spacing: 0; color: var(--on-night-2); }
+
+  /* The film */
+  .film { position: relative; border-radius: 24px; overflow: hidden; background: #111; }
+  .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .tq-film { aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; }
+
+  /* App grid */
+  .tq-bento { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; grid-template-rows: auto auto; gap: 16px; }
+  .tq-tile { display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(180px, 16vw, 240px); padding: clamp(22px, 2vw, 32px); border-radius: 24px; background: #fff; color: var(--ink); text-decoration: none; }
+  .tq-tile h3 { margin: 0; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.025em; }
+  .tq-tile p { margin: 6px 0 0; color: var(--ink-2); line-height: 1.45; }
+  .tq-tile--hero { grid-row: span 2; justify-content: space-between; gap: 32px; }
+  .tq-tile--hero .tx-icon { margin: 0; }
+  .tq-tile--ori { grid-column: span 2; flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 20px; background: var(--ink); color: var(--on-night); }
+  .tq-tile--ori p { color: var(--on-night-2); }
+  .tq-tile__orb { order: 2; width: clamp(80px, 8vw, 120px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; align-self: center; }
+  .tq-tile__orb :global(img), .tx-icon :global(img), .tx-orb :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tx-icon { width: clamp(96px, 8vw, 128px); aspect-ratio: 1; border-radius: 23%; overflow: hidden; box-shadow: 0 24px 60px -18px rgb(31 31 232 / 0.45); }
+
+  /* Oriolis */
+  .tq-orb { width: clamp(96px, 8vw, 128px); aspect-ratio: 1; margin: 0 0 24px; border-radius: 50%; overflow: hidden; }
+  .tq-chat { padding: clamp(24px, 3vw, 44px); border-radius: 28px; background: #141418; border: 1px solid #24242b; }
+  .tq-chat__label { margin: 0 0 20px; font-size: 0.875rem; font-weight: 600; color: var(--on-night-2); }
+  .tx-asks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .tx-asks li { justify-self: start; max-width: 88%; padding: 14px 20px; border-radius: 22px 22px 22px 6px; background: #22222a; color: var(--on-night); font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.4; }
+  .tx-asks li:nth-child(2) { justify-self: end; border-radius: 22px 22px 6px 22px; background: var(--blue); }
+
+  /* Agents */
+  .tx-agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 40px 20px; }
+  .tx-agent { position: relative; aspect-ratio: 1; border-radius: 24px; overflow: hidden; background: linear-gradient(160deg, #eef0ff, var(--paper)); }
+  .tx-agent :global(picture) { position: absolute; inset: 12%; display: block; }
+  .tx-agent :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .tx-agent__role { margin: 18px 0 0; font-size: 0.875rem; color: var(--muted); }
+  .tx-agents h3 { margin: 4px 0 0; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.025em; }
+  .tx-agents li > p:last-child { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+
+  /* Two-by-two points */
+  .tq-grid2 { list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 32px; }
+  .tq-grid2 li { border-top: 1px solid var(--line); padding-top: 16px; }
+  .tq-grid2 h3 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; }
+  .tq-grid2 p { margin: 6px 0 0; font-size: 1rem; line-height: 1.5; color: var(--ink-2); }
+  .tq-grid2--dark li { border-top-color: #2c2c33; }
+  .tq-grid2--dark h3 { color: var(--on-night); }
+  .tq-grid2--dark p { color: var(--on-night-2); }
+
+  /* Native AI */
+  .tq-ai { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 4vw, 72px); align-items: stretch; }
+  .tq-ai__pic { position: relative; min-height: clamp(360px, 36vw, 560px); border-radius: 24px; overflow: hidden; }
+  .tq-ai__pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tq-ai__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(24px, 3vw, 40px); background: linear-gradient(to top, rgb(0 0 0 / 0.72), transparent); }
+  .tq-ai__cap .rf-eyebrow { margin-bottom: 10px; }
+  .tq-ai__side { display: flex; flex-direction: column; justify-content: center; }
+  .tq-ai__side .tq-p { margin-top: 0; font-size: clamp(1.25rem, 1rem + 0.7vw, 1.625rem); color: var(--on-night); letter-spacing: -0.015em; }
+  .tq-runs { position: relative; margin-top: 16px; aspect-ratio: 2000 / 995; border-radius: 24px; overflow: hidden; }
+  .tq-runs :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tq-runs__labels { position: absolute; left: 0; right: 0; bottom: 0; list-style: none; margin: 0; padding: clamp(14px, 2vw, 28px) 0; display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: clamp(0.9375rem, 0.8rem + 0.7vw, 1.5rem); font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+
+  /* Principles: three long lines */
+  .tx-three { font-size: clamp(2.5rem, 0.8rem + 5.6vw, 6.5rem); }
+
+  /* Privacy and access cards */
+  .tq-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .tq-card { display: flex; flex-direction: column; border-radius: 28px; overflow: hidden; background: #fff; }
+  .tq-card--dark { background: var(--ink); }
+  .tq-card__pic { aspect-ratio: 16 / 10; overflow: hidden; }
+  .tq-card__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tq-card__words { padding: clamp(28px, 3vw, 48px); }
+  .tq-card .rf-eyebrow { margin-bottom: 12px; }
+  .tq-energy { margin: 24px 0 0; padding: 18px 20px; border-radius: 16px; background: var(--blue); color: rgb(255 255 255 / 0.88); line-height: 1.5; max-width: 34rem; }
+  .tq-energy strong { color: #fff; }
+
+  .tq-actions { justify-content: flex-start; }
+
+  /* Full-width photo bands with the words laid over the clear side */
+  .tq-band { position: relative; overflow: hidden; background: var(--paper); }
+  .tq-band__pic { position: absolute; inset: 0; }
+  .tq-band__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tq-band__words { position: relative; min-height: clamp(460px, 46vw, 720px); display: flex; flex-direction: column; justify-content: center; }
+  .tq-band__words > * { max-width: 30rem; }
+  .tq-band .tq-h { font-size: clamp(2.5rem, 1.2rem + 3.6vw, 4.5rem); }
+  .tq-n--blue { color: var(--blue); }
+  .tq-chapter--light { color: var(--ink); }
+
+  /* CTO message, on light grey */
+  .tq-cto .tq-quote { color: var(--ink); }
+  .tq-cto .tq-quote-rest { color: var(--ink-2); }
+  .tq-cto figcaption strong { color: var(--ink) !important; }
+  .tq-cto figcaption span { color: var(--muted) !important; }
+  .tq-cto__pic { aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; }
+  .tq-cto__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tq-cto__blank { width: 100%; height: 100%; background: linear-gradient(160deg, #e4e4ea, #d4d4dc); }
+
+  /* Chapter 01: film left, the three products right */
+  .tq-home { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); align-items: stretch; }
+  .tq-home__film { aspect-ratio: 4 / 5; width: 100%; }
+  .tq-home__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; }
+  .tq-home__list a { height: 100%; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(20px, 2.4vw, 36px); border-radius: 24px; background: #141418; border: 1px solid #24242b; color: var(--on-night); text-decoration: none; transition: background 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .tq-home__list a:hover { background: #1a1a24; border-color: #3a3a8a; }
+  .tq-home__pic { flex: none; width: clamp(72px, 7vw, 104px); aspect-ratio: 1; overflow: hidden; display: block; }
+  .tq-home__pic :global(picture) { display: block; width: 100%; height: 100%; }
+  .tq-home__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tq-home__pic--app { border-radius: 23%; }
+  .tq-home__pic--ori { border-radius: 50%; }
+  .tq-home__pic--agent { border-radius: 22%; background: linear-gradient(160deg, #e6e9ff, #f6f6fb); padding: 10px; box-sizing: border-box; }
+  .tq-home__pic--agent :global(img) { object-fit: contain; }
+  .tq-home__words { display: grid; gap: 6px; }
+  .tq-home__words small { font-size: 0.8125rem; font-weight: 600; color: #a9a9ff; }
+  .tq-home__words strong { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .tq-home__words > span { color: var(--on-night-2); line-height: 1.45; }
+
+  /* Discover phone, rebuilt: frame, screen, island, buttons */
+  .tq-part__stage--discover { place-items: center; padding: 36px 0; }
+  .iph { position: relative; width: min(290px, 86%); aspect-ratio: 9 / 19.3; padding: 9px; border-radius: 46px; background: linear-gradient(145deg, #5a5c66, #1d1e23 38%, #34363e 70%, #1d1e23); box-shadow: inset 0 0 0 1.5px #75777f, 0 46px 80px -24px rgb(20 24 60 / 0.5), 0 12px 26px rgb(20 24 60 / 0.16); }
+  .iph__btn { position: absolute; width: 3px; border-radius: 2px; background: #2d2f36; }
+  .iph__btn--a { left: -3px; top: 19%; height: 6%; } .iph__btn--b { left: -3px; top: 28%; height: 10%; } .iph__btn--c { right: -3px; top: 25%; height: 13%; }
+  .iph__screen { position: relative; height: 100%; border-radius: 37px; overflow: hidden; clip-path: inset(0 round 37px); isolation: isolate; background: #f4f4fc; color: #0e1230; }
+  .iph__island { position: absolute; z-index: 4; top: 9px; left: 50%; width: 84px; height: 24px; margin-left: -42px; border-radius: 14px; background: #000; }
+  .iph__top { position: absolute; z-index: 3; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 44px 16px 10px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); }
+  .iph__top b { font-size: 1.25rem; letter-spacing: -0.03em; }
+  .iph__top i { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: #2b2d8c; color: #fff; font: 600 0.6875rem/28px var(--font); text-align: center; font-style: normal; }
+  .iph__feed { position: absolute; inset: 0 12px; overflow: hidden; }
+  .iph__roll { padding-top: 92px; animation: tq-feed 20s linear infinite; }
+  .iph__tabs { position: absolute; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-around; padding: 10px 6px 18px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.5625rem; font-weight: 600; color: #5e6380; }
+  .iph__tabs span:first-child { color: var(--blue); }
+  @media (prefers-reduced-motion: reduce) { .iph__roll { animation: none; } }
+
+  /* Discover: a realistic phone on a light stage, with two notes floating beside it */
+  .tq-part__stage--discover { position: relative; background: radial-gradient(70% 60% at 50% 40%, #fff 0%, #eef0fb 60%, #e4e7f6 100%); padding: 24px 0 !important; }
+  .tq-float { position: absolute; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 16px; background: #fff; box-shadow: 0 14px 34px rgb(20 24 60 / 0.16); font-size: 0.8125rem; animation: smv-drift 6s ease-in-out infinite; }
+  .tq-float strong { display: block; font-size: 0.875rem; letter-spacing: -0.01em; }
+  .tq-float span { color: var(--muted); }
+  .tq-float--going { right: 4%; top: 30%; }
+  .tq-float--friends { left: 4%; bottom: 18%; animation-delay: 2s; }
+  .tq-float__tick { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff !important; font-weight: 700; }
+  @keyframes smv-drift { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+  .tq-faces { display: inline-flex; }
+  .tq-faces :global(picture) { display: block; width: 28px; height: 28px; margin-left: -8px; border-radius: 50%; overflow: hidden; border: 2px solid #fff; }
+  .tq-faces :global(picture:first-child) { margin-left: 0; }
+  .tq-faces :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* Messages and Spaces */
+  .tq-mx { flex: 1; display: flex; flex-direction: column; gap: 12px; margin: 14px; padding: 14px; border-radius: 20px; background: radial-gradient(80% 70% at 50% 100%, #e9ecfb, #f5f5f8 70%); }
+  .tq-was { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tq-was li { padding: 4px 10px; border-radius: 99px; background: rgb(255 255 255 / 0.7); font-size: 0.8125rem; color: #9a9aa3; }
+  .tq-was s { text-decoration-thickness: 1.5px; text-decoration-color: #b4b4bc; }
+  .tq-inbox { border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -12px rgb(20 24 60 / 0.22); padding: 6px 0; }
+  .tq-inbox__head { margin: 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px 8px; font-weight: 600; letter-spacing: -0.02em; }
+  .tq-inbox__head .tq-mark { width: 16px; height: 16px; }
+  .tq-chat-row { display: grid; grid-template-columns: 36px 1fr auto; align-items: center; gap: 10px; padding: 9px 16px; border-top: 1px solid #f0f0f4; }
+  .tq-chat-row :global(.tq-av), .tq-av { display: block; width: 36px; height: 36px; border-radius: 50%; overflow: hidden; }
+  .tq-chat-row :global(.tq-av img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tq-av--group { display: grid; place-items: center; background: #e6e9ff; color: var(--blue); font-size: 0.75rem; font-weight: 700; }
+  .tq-chat-row__words { min-width: 0; }
+  .tq-chat-row__words strong { display: block; font-size: 0.875rem; letter-spacing: -0.01em; }
+  .tq-chat-row__words span { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.8125rem; color: var(--muted); }
+  .tq-chat-row__meta { display: grid; justify-items: end; gap: 4px; }
+  .tq-chat-row__meta small { font-size: 0.6875rem; color: var(--muted); }
+  .tq-chat-row__meta b { min-width: 18px; padding: 1px 6px; border-radius: 99px; background: var(--blue); color: #fff; font-size: 0.6875rem; text-align: center; }
+  .tq-spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tq-space { display: flex; flex-direction: column; min-height: 120px; padding: 14px; border-radius: 16px; background: #fff; box-shadow: 0 12px 30px -14px rgb(20 24 60 / 0.25); }
+  .tq-space strong { font-size: 0.9375rem; letter-spacing: -0.02em; }
+  .tq-space > span { font-size: 0.75rem; color: var(--muted); }
+  .tq-space__foot { margin-top: auto; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .tq-space__foot small { font-size: 0.6875rem; color: var(--muted); }
+  .tq-space--a { background: var(--blue); color: #fff; } .tq-space--a > span, .tq-space--a small { color: rgb(255 255 255 / 0.75); }
+  .tq-space--b { background: #0e1230; color: #fff; } .tq-space--b > span, .tq-space--b small { color: #aeb9ff; }
+  .tq-space .tq-faces :global(picture) { width: 24px; height: 24px; }
+
+  /* App: one tile per part */
+  .tq-appgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tq-part { display: flex; flex-direction: column; border-radius: 28px; background: #fff; overflow: hidden; color: var(--ink); text-decoration: none; }
+  .tq-part header { padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2vw, 28px) 0; }
+  .tq-part h3 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; }
+  .tq-part header p { margin: 6px 0 0; max-width: 26rem; color: var(--ink-2); line-height: 1.45; }
+  .tq-part--discover { grid-row: span 2; }
+  .tq-part--meet { grid-column: span 2; }
+  .tq-part__stage { flex: 1; display: grid; place-items: center; margin: 14px; border-radius: 18px; min-height: 0; overflow: hidden; }
+  .tq-part--discover .tq-part__stage { min-height: 0; }
+  .tq-part__stage--soft { background: linear-gradient(160deg, #f1f3ff, #fafaff); padding: 8px; }
+  .tq-part--meet .tq-part__stage { padding: 8px 8px 56px; overflow: visible; }
+  .tq-part--meet .tq-part__stage :global(.smv) { max-width: 340px; }
+  .tq-instead { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; margin: 20px; padding: 22px; border-radius: 20px; background: var(--paper); }
+  .tq-instead ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tq-instead li { padding: 7px 13px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }
+  .tq-instead s { text-decoration-thickness: 2px; text-decoration-color: #9a9aa3; }
+  .tq-instead__one { align-self: flex-start; margin: 0; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 99px; background: var(--blue); color: #fff; font-weight: 600; font-size: 1.0625rem; }
+  .tq-mark--white { width: 16px; height: 16px; filter: brightness(0) invert(1); }
+  .tq-part--ori { grid-column: span 3; flex-direction: row; align-items: center; background: #020823; color: #fff; }
+  .tq-part--ori header { flex: 1; padding-bottom: clamp(22px, 2.2vw, 32px); }
+  .tq-part--ori header p { color: #c9d2f5; }
+  .tq-mini-ori { display: flex; align-items: center; gap: 18px; padding: 20px clamp(22px, 2.4vw, 36px); }
+  .tq-mini-ori__orb { width: 72px; height: 72px; border-radius: 50%; overflow: hidden; flex: none; }
+  .tq-mini-ori__orb :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tq-mini-ori__ask { margin: 0; padding: 12px 18px; border-radius: 18px; background: #fff; color: #0e1230; font-weight: 600; white-space: nowrap; }
+  .tq-mini-ori__more { margin: 0; color: #aeb9ff; font-weight: 600; white-space: nowrap; }
+
+  /* App: words and parts beside the phone */
+  .tq-split--app { grid-template-columns: 6fr 5fr; }
+  .tq-icon-sm { width: 88px; margin-bottom: 24px; }
+  .tq-parts { list-style: none; margin: clamp(28px, 3vw, 44px) 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 32px; }
+  .tq-parts li { border-top: 1px solid var(--line); padding-top: 14px; }
+  .tq-parts h3 { margin: 0; font-size: 1.125rem; font-weight: 600; letter-spacing: -0.015em; }
+  .tq-parts p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.45; }
+  .tq-stage { position: relative; display: grid; place-items: center; min-height: clamp(560px, 50vw, 720px); border-radius: 28px; overflow: hidden; }
+  .tq-stage--blue { background: radial-gradient(600px 500px at 50% 110%, #5468ff 0%, transparent 70%), var(--blue); }
+  .tq-stage--navy { background: radial-gradient(700px 520px at 50% 112%, #1b2bb0 0%, rgba(10,22,110,.55) 45%, transparent 75%), #020823; }
+  .tq-phone { position: relative; width: min(300px, 74%); aspect-ratio: 9 / 18.5; border-radius: 44px; border: 9px solid #0e1230; background: #f4f4fc; overflow: hidden; box-shadow: 0 40px 90px rgb(0 0 40 / 0.45); color: #0e1230; }
+  .tq-phone__notch { position: absolute; z-index: 3; top: 8px; left: 50%; width: 84px; height: 22px; margin-left: -42px; border-radius: 14px; background: #0e1230; }
+  .tq-phone__top { position: absolute; z-index: 2; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 40px 16px 10px; background: #f4f4fc; }
+  .tq-phone__top b { font-size: 1.25rem; letter-spacing: -0.03em; }
+  .tq-phone__top i { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: #2b2d8c; color: #fff; font: 600 0.6875rem/28px var(--font); text-align: center; font-style: normal; }
+  .tq-mark { width: 18px; height: 18px; background: url('/brand/sln-mark.svg') center / contain no-repeat; }
+  .tq-phone__feed { position: absolute; inset: 84px 12px 0; animation: tq-feed 18s linear infinite; }
+  .tq-event { margin-bottom: 12px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 3px 12px rgb(20 20 90 / 0.08); }
+  .tq-event :global(img) { display: block; width: 100%; height: 104px; object-fit: cover; }
+  .tq-event__body { position: relative; display: grid; gap: 1px; padding: 10px 12px 12px; }
+  .tq-event small { font-size: 0.6875rem; font-weight: 600; color: var(--blue); }
+  .tq-event strong { font-size: 0.9375rem; letter-spacing: -0.02em; }
+  .tq-event span { font-size: 0.75rem; color: #5e6380; }
+  .tq-event em { position: absolute; right: 10px; bottom: 12px; padding: 5px 12px; border-radius: 99px; background: #eeeefb; color: var(--blue); font: 600 0.75rem/1 var(--font); font-style: normal; }
+  .tq-event em.is-going { background: var(--blue); color: #fff; }
+  .tq-phone__tabs { position: absolute; z-index: 2; inset: auto 0 0; display: flex; justify-content: space-around; padding: 10px 6px 16px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.5625rem; font-weight: 600; color: #5e6380; }
+  .tq-phone__tabs span:first-child { color: var(--blue); }
+  @keyframes tq-feed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+
+  /* Oriolis: one request answered */
+  .tq-try { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tq-try li { padding: 8px 14px; border-radius: 99px; background: #1c1c22; color: var(--on-night-2); font-size: 0.9375rem; }
+  .tq-ori { width: min(440px, 86%); display: grid; gap: 14px; color: #fff; }
+  .tq-ori__name { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.03em; }
+  .tq-spark { width: 26px; height: 26px; background: #aeb9ff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  .tq-ori__ask { margin: 0; padding: 18px 22px; border-radius: 24px; background: #fff; color: #0e1230; font-size: 1.125rem; font-weight: 600; line-height: 1.3; }
+  .tq-ori__card { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 22px; background: linear-gradient(160deg, rgb(44 62 180 / 0.5), rgb(10 20 80 / 0.75)); border: 1px solid rgb(120 140 255 / 0.4); }
+  .tq-ori__card :global(img) { display: block; width: 112px; height: 76px; object-fit: cover; border-radius: 14px; }
+  .tq-ori__card :global(.tq-ori__face), .tq-ori__card--2 :global(img) { width: 76px; height: 76px; margin: 0 18px; border-radius: 50%; }
+  .tq-ori__card strong { display: block; font-size: 1.0625rem; letter-spacing: -0.02em; }
+  .tq-ori__card span { display: block; margin-top: 3px; font-size: 0.875rem; color: #c9d2f5; }
+  .tq-ori__go { justify-self: center; margin: 4px 0 0; padding: 12px 24px; border-radius: 99px; background: #3d4bff; font-weight: 600; }
+  .tq-ori__card--1, .tq-ori__card--2, .tq-ori__go { opacity: 0; animation: tq-ori 9s ease infinite; }
+  .tq-ori__card--2 { animation-delay: 0.5s; }
+  .tq-ori__go { animation-delay: 1s; }
+  @keyframes tq-ori { 0%, 12% { opacity: 0; transform: translateY(18px); } 22%, 88% { opacity: 1; transform: none; } 96%, 100% { opacity: 0; transform: none; } }
+
+  /* Oriolis on three devices. Everything is sized in container units so the scene scales as one picture. */
+  .tq-devices { position: relative; container-type: inline-size; aspect-ratio: 16 / 8.6; margin-top: clamp(8px, 1vw, 16px); border-radius: 28px; overflow: hidden;
+    background: radial-gradient(60% 70% at 50% 105%, #1b2bb0 0%, rgba(10,22,110,.5) 45%, transparent 75%), radial-gradient(40% 50% at 50% 30%, rgb(84 104 255 / 0.18), transparent 70%), #020823; }
+  .tq-devices > * { position: absolute; }
+  .dv-screen { position: relative; overflow: hidden; color: #0e1230; font-size: 1cqw;
+    background: radial-gradient(60% 45% at 50% 0%, rgb(122 140 255 / 0.35), transparent 70%), radial-gradient(50% 40% at 90% 100%, rgb(127 220 255 / 0.25), transparent 70%), linear-gradient(180deg, #fbfbff, #eef0fb); }
+  /* laptop */
+  .dv-laptop { left: 19%; top: 7%; width: 62%; filter: drop-shadow(0 3cqw 4cqw rgb(0 0 20 / 0.6)); }
+  .dv-laptop__lid { padding: 1.1cqw 1.1cqw 1.6cqw; border-radius: 1.6cqw 1.6cqw 0.4cqw 0.4cqw; background: linear-gradient(#2a2c33, #15161b); box-shadow: inset 0 0 0 0.12cqw #44464f; }
+  .dv-screen--laptop { aspect-ratio: 16 / 10; border-radius: 0.5cqw; display: grid; grid-template-columns: 22% 1fr; }
+  .dv-laptop__base { position: relative; height: 1.5cqw; margin: 0 -6%; border-radius: 0 0 1.6cqw 1.6cqw / 0 0 1.2cqw 1.2cqw; background: linear-gradient(#e7e8ec, #b9bbc3 55%, #8e9099); box-shadow: inset 0 0.15cqw 0 #fff; }
+  .dv-laptop__base::before { content: ''; position: absolute; left: 50%; top: 0; width: 14%; height: 45%; margin-left: -7%; border-radius: 0 0 0.8cqw 0.8cqw; background: linear-gradient(#a9abb3, #c9cbd2); }
+  /* tablet */
+  .dv-tablet { left: 4%; bottom: 6%; width: 23%; filter: drop-shadow(0 2.4cqw 3cqw rgb(0 0 20 / 0.65)); }
+  .dv-tablet .dv-screen--tablet { aspect-ratio: 3 / 4; border-radius: 1.4cqw; border: 1cqw solid #16171c; box-shadow: 0 0 0 0.18cqw #50525c; }
+  /* phone */
+  .dv-phone { right: 6%; bottom: 6%; width: 12.5%; filter: drop-shadow(0 2.4cqw 3cqw rgb(0 0 20 / 0.65)); }
+  .dv-phone .dv-screen--phone { aspect-ratio: 9 / 19.5; border-radius: 2.2cqw; border: 0.6cqw solid #16171c; box-shadow: 0 0 0 0.18cqw #50525c; }
+  .dv-phone__island { position: absolute; z-index: 2; top: 0.7cqw; left: 50%; width: 30%; height: 1.2cqw; margin-left: -15%; border-radius: 1cqw; background: #000; }
+  /* Ori screens */
+  .ou-side { display: grid; align-content: start; gap: 0.5cqw; padding: 1.4cqw 1cqw; background: rgb(255 255 255 / 0.04); border-right: 1px solid rgb(255 255 255 / 0.08); }
+  .ou-side .tq-mark { width: 1.4cqw; height: 1.4cqw; margin-bottom: 0.8cqw; }
+  .ou-side em { font-style: normal; font-size: 0.9cqw; font-weight: 600; color: #8e98c9; padding: 0.5cqw 0.7cqw; border-radius: 0.5cqw; }
+  .ou-side em.on { background: rgb(84 104 255 / 0.25); color: #fff; }
+  .ou-main { display: grid; align-content: start; gap: 0.8cqw; padding: 1.6cqw 2.2cqw; }
+  .ou-main--tab { padding: 1.4cqw 1.2cqw; gap: 0.6cqw; }
+  .ou-main--phone { padding: 2.6cqw 0.8cqw 1cqw; gap: 0.5cqw; }
+  .ou-name { margin: 0; display: flex; align-items: center; gap: 0.5cqw; font-size: 1.3cqw; font-weight: 600; letter-spacing: -0.03em; }
+  .ou-name .tq-spark { width: 1.2cqw; height: 1.2cqw; }
+  .ou-ask { justify-self: end; max-width: 80%; margin: 0; padding: 0.8cqw 1.1cqw; border-radius: 1.1cqw 1.1cqw 0.3cqw 1.1cqw; background: #fff; color: #0e1230; font-size: 1.05cqw; font-weight: 600; line-height: 1.3; }
+  .ou-main--tab .ou-ask, .ou-main--phone .ou-ask { max-width: 92%; font-size: 0.85cqw; }
+  .ou-card { display: flex; align-items: center; gap: 0.8cqw; padding: 0.55cqw; border-radius: 0.9cqw; background: linear-gradient(160deg, rgb(44 62 180 / 0.5), rgb(10 20 80 / 0.75)); border: 1px solid rgb(120 140 255 / 0.35); }
+  .ou-card :global(picture) { flex: none; display: block; width: 6cqw; aspect-ratio: 16 / 10; border-radius: 0.6cqw; overflow: hidden; }
+  .ou-card :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .ou-card--person :global(picture) { width: 3.6cqw; aspect-ratio: 1; border-radius: 50%; margin: 0 1.2cqw; }
+  .ou-card strong { display: block; font-size: 1.05cqw; letter-spacing: -0.02em; }
+  .ou-card span { display: block; margin-top: 0.2cqw; font-size: 0.85cqw; color: #c9d2f5; }
+  .ou-main--tab .ou-card :global(picture) { width: 4.4cqw; }
+  .ou-main--tab .ou-card strong { font-size: 0.85cqw; } .ou-main--tab .ou-card span { font-size: 0.7cqw; }
+  .ou-main--phone .ou-card { padding: 0.4cqw; gap: 0.5cqw; }
+  .ou-main--phone .ou-card--person :global(picture) { width: 2.4cqw; margin: 0; }
+  .ou-main--phone .ou-card strong { font-size: 0.8cqw; } .ou-main--phone .ou-card span { font-size: 0.65cqw; }
+  .ou-go { justify-self: center; margin: 0.4cqw 0 0; padding: 0.7cqw 1.6cqw; border-radius: 99px; background: #3d4bff; font-size: 1cqw; font-weight: 600; }
+  .ou-main--phone .ou-name, .ou-main--tab .ou-name { font-size: 1cqw; }
+
+  /* Fibre strands: one layer behind the devices, one in front, so the light weaves between them */
+  .fb { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; filter: drop-shadow(0 0 4px rgb(90 110 255 / 0.8)) drop-shadow(0 0 14px rgb(122 92 255 / 0.45)); }
+  .fb--back { z-index: 0; }
+  .fb--front { z-index: 4; }
+  .dv-laptop { z-index: 1; } .dv-tablet, .dv-phone { z-index: 3; }
+
+
+
+  /* Ori screens, light */
+  .ou-side { background: rgb(255 255 255 / 0.6) !important; border-right: 1px solid #e6e8f3 !important; }
+  .ou-side em { color: #6b7091 !important; }
+  .ou-side em.on { background: #e8ebff !important; color: var(--blue) !important; }
+  .ou-side .tq-mark--white { filter: none; }
+  .ou-orb { display: inline-block; width: 1.5cqw; height: 1.5cqw; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 8%, #9fb0ff 25%, #1f1fe8 60%, #0b0f5a 100%); box-shadow: 0 0 1cqw rgb(84 104 255 / 0.6); }
+  .ou-name { color: #0e1230; }
+  .ou-ask { background: var(--blue) !important; color: #fff !important; box-shadow: 0 0.6cqw 1.4cqw -0.6cqw rgb(31 31 232 / 0.6); }
+  .ou-card { background: #fff !important; border: 1px solid #e8eaf4 !important; box-shadow: 0 0.6cqw 1.6cqw -0.8cqw rgb(20 24 60 / 0.25); }
+  .ou-card span { color: #6b7091 !important; }
+  .ou-go { background: #0e1230 !important; color: #fff; }
+  .ou-input { margin: auto 0 0; display: flex; align-items: center; justify-content: space-between; padding: 0.8cqw 1.1cqw; border-radius: 99px; background: #fff; border: 1px solid #e3e6f2; color: #9a9fb8; font-size: 0.95cqw; box-shadow: 0 0.4cqw 1.2cqw -0.6cqw rgb(20 24 60 / 0.2); }
+  .ou-input span { width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--blue); }
+  .dv-screen--laptop .ou-main { height: 100%; box-sizing: border-box; }
+
+  /* Oriolis on black, Apple style: centred, a glowing line filled with fibre */
+  .tq-black { background: #000; color: var(--on-night); }
+  .tq-black .rf-lead { color: #a1a1aa; }
+  .tq-orihead { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(16px, 2vw, 28px); }
+  .tq-orihead .tq-orb { margin: 0 0 10px; width: clamp(56px, 5vw, 76px); }
+  .tq-orihead__name { margin: 0; font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.75rem); font-weight: 600; letter-spacing: -0.035em; color: #f5f5f7; }
+  .tq-orihead__name .tx-pill { vertical-align: 6px; }
+  .tq-glow { margin: 6px 0 0; font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5.5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.05em; text-wrap: balance;
+    background: url('/brand/fibre-fill.svg') 0 50% / 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 18px rgb(84 104 255 / 0.55)) drop-shadow(0 0 42px rgb(122 92 255 / 0.35)); animation: tq-fibre 26s linear infinite alternate; }
+  @keyframes tq-fibre { to { background-position: 100% 50%; } }
+  .tq-orihead .rf-lead { margin: 14px auto 0; max-width: 40rem; text-align: center; }
+  .tq-orihead .tq-try { justify-content: center; }
+  .tq-black .tq-try li { background: #161618; color: #c7c7cc; }
+  .tq-black .tq-devices { background: radial-gradient(55% 45% at 50% 100%, rgb(61 91 255 / 0.45), transparent 70%), radial-gradient(40% 35% at 30% 95%, rgb(95 208 255 / 0.22), transparent 70%), radial-gradient(40% 35% at 72% 95%, rgb(122 92 255 / 0.3), transparent 70%), #000; }
+  /* Apple Intelligence style glowing edge on each screen */
+  .dv-screen::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.22cqw;
+    background: conic-gradient(from var(--a, 0deg), #5fd0ff, #3d5bff, #7a5cff, #c06bff, #5fd0ff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    filter: blur(0.25cqw); opacity: 0.95; animation: tq-edge 8s linear infinite; }
+  @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+  @keyframes tq-edge { to { --a: 360deg; } }
+  .dv-laptop__base { box-shadow: inset 0 0.15cqw 0 #fff, 0 -0.2cqw 1.4cqw rgb(122 92 255 / 0.55); }
+  @media (prefers-reduced-motion: reduce) { .tq-glow, .dv-screen::after { animation: none; } }
+
+  /* Oriolis for organisations */
+  .tq-own { margin-top: clamp(32px, 3.5vw, 56px); }
+  .tq-headrow--runs { margin: clamp(48px, 5vw, 80px) 0 clamp(24px, 3vw, 40px); }
+
+  /* Three core policies: photo and paragraph, three columns */
+  .tq-pol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
+  .tq-pol__pic { aspect-ratio: 4 / 3; border-radius: 22px; overflow: hidden; }
+  .tq-pol__pic :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .tq-pol__n { margin: 22px 0 0; font-size: 0.9375rem; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+  .tq-pol h3 { margin: 6px 0 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .tq-pol li > p:last-child { margin: 12px 0 0; color: var(--ink-2); line-height: 1.55; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); }
+
+  /* Agents: three to a row */
+  .tq-agents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tq-agent { display: grid; grid-template-columns: 42% 1fr; align-items: center; gap: 4px; padding: 16px; border-radius: 24px; background: var(--paper); }
+  .tq-agent__pic { position: relative; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(160deg, #e6e9ff, #f6f6fb); }
+  .tq-agent__pic :global(picture) { position: absolute; inset: 10%; display: block; }
+  .tq-agent__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .tq-agent__words { padding: 4px 8px 4px 14px; }
+  .tq-agent__role { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--blue); }
+  .tq-agent h3 { margin: 4px 0 0; font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.875rem); font-weight: 600; letter-spacing: -0.03em; }
+  .tq-agent__words > p:last-child { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+
+  /* Three core policies */
+  .tq-policies { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .tq-policies a { display: flex; flex-direction: column; min-height: clamp(240px, 22vw, 320px); padding: clamp(24px, 2.4vw, 36px); border-radius: 24px; background: #fff; color: var(--ink); text-decoration: none; transition: background 0.6s var(--ease), color 0.6s var(--ease); }
+  .tq-policies__n { font-size: 1rem; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; transition: color 0.6s var(--ease); }
+  .tq-policies strong { margin-top: auto; font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.04em; text-wrap: balance; }
+  .tq-policies__t { margin-top: 12px; color: var(--ink-2); line-height: 1.45; transition: color 0.6s var(--ease); }
+  .tq-policies .is-lit a { background: var(--blue); color: #fff; }
+  .tq-policies .is-lit .tq-policies__n, .tq-policies .is-lit .tq-policies__t { color: rgb(255 255 255 / 0.85); }
+
+  @media (max-width: 1099px) {
+    .tq-appgrid { grid-template-columns: 1fr 1fr; }
+    .tq-part--meet { grid-column: span 1; }
+    .tq-part--ori { grid-column: span 2; }
+    .tq-agents { grid-template-columns: 1fr 1fr; }
+    .tq-bento { grid-template-columns: 1fr 1fr; }
+    .tq-tile--hero { grid-column: span 2; grid-row: auto; }
+    .tx-agents { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .tq-ai { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 859px) {
+    .tq-pol { grid-template-columns: 1fr; gap: 40px; }
+    .tq-appgrid { grid-template-columns: 1fr; }
+    .tq-part--discover, .tq-part--meet, .tq-part--ori { grid-column: auto; grid-row: auto; }
+    .tq-part--ori { flex-direction: column; align-items: stretch; }
+    .tq-mini-ori { flex-wrap: wrap; }
+    .tq-part--discover .tq-part__stage { min-height: 0; }
+    .tq-home { grid-template-columns: 1fr; }
+    .tq-policies, .tq-agents { grid-template-columns: 1fr; }
+    .tq-policies a { min-height: 0; }
+    .tq-policies strong { margin-top: 28px; }
+    .tq-stage { min-height: 520px; }
+    .tq-devices { aspect-ratio: 4 / 3.4; }
+    .dv-laptop { left: 4%; top: 5%; width: 92%; }
+    .dv-tablet { left: 3%; bottom: 3%; width: 34%; }
+    .dv-phone { right: 4%; bottom: 3%; width: 19%; }
+    .tq-band__pic { position: relative; aspect-ratio: 4 / 3; }
+    .tq-band__words { min-height: 0; padding-block: 40px 56px; }
+    .tq-split, .tq-split--57, .tq-split--75, .tq-split--chapter, .tq-headrow, .tq-pair { grid-template-columns: 1fr; }
+    .tq-headrow .rf-lead { margin: 0; }
+    .tq-film { justify-self: stretch; max-height: none; }
+    .tq-fill--tall { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 599px) {
+    .tq-grid2 { grid-template-columns: 1fr; }
+    .tx-agents { grid-template-columns: 1fr 1fr; gap: 32px 14px; }
+    .tq-tile--ori .tq-tile__orb { width: 72px; }
+    .tq-runs { aspect-ratio: 4 / 3; }
+    .tq-runs__labels { font-size: 0.8125rem; }
+  }
+
+  /* Fit each section to one screen (Alex 2026-12-13) */
+  .rf-statement { font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem) !important; }
+  .rf-lead { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem) !important; margin-top: 14px !important; }
+  .tq-chapter { font-size: clamp(2.125rem, 1.2rem + 2.8vw, 3.75rem); }
+  .tq-headrow { margin-bottom: clamp(18px, 2vw, 28px) !important; }
+  .tq-glow { font-size: clamp(2.25rem, 1.2rem + 3.4vw, 4.5rem) !important; }
+  .tq-orihead__name { font-size: clamp(1.375rem, 1rem + 1vw, 2rem) !important; }
+  .tq-home__film { aspect-ratio: auto; height: 100%; max-height: 560px; }
+  .tq-home__list { gap: 12px; }
+  .tq-home__list a { padding: clamp(16px, 1.6vw, 24px); }
+  .tq-home__pic { width: clamp(60px, 5vw, 80px); }
+  .tq-home__words strong { font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem); }
+  .tq-appgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .tq-part--discover { grid-row: auto !important; }
+  .tq-part--meet { grid-column: auto !important; }
+  .tq-part h3 { font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem) !important; }
+  .tq-part header p { font-size: 0.9375rem; }
+  .tq-part__stage--discover { padding: 14px 0 !important; }
+  .iph { width: min(220px, 80%) !important; }
+  .tq-part--meet .tq-part__stage { padding: 0 0 40px !important; }
+  .tq-part--meet .tq-part__stage :global(.smv) { max-width: 290px !important; }
+  .tq-devices { max-width: 1120px; margin-inline: auto; }
+  .tq-own { margin-top: 0 !important; }
+  .tq-ovai { background: #0b0b0f; }
+  .tq-ai__side { align-self: center; }
+  .tq-ai__side .tq-p { margin-top: 14px; }
+  .tq-ai__pic { max-height: 520px; }
+  .tq-runrow { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(24px, 3vw, 48px); align-items: center; margin-top: clamp(28px, 3vw, 44px); }
+  .tq-runrow .tq-runs { margin-top: 0; }
+  .tq-agent__pic { aspect-ratio: 4 / 3; }
+  .tq-pol :global(.rf-pic), .tq-pol .rf-pic { aspect-ratio: 16 / 10 !important; }
+  @media (max-width: 1100px) { .tq-appgrid { grid-template-columns: 1fr 1fr !important; } }
+  @media (max-width: 700px) { .tq-appgrid { grid-template-columns: 1fr !important; } .tq-runrow { grid-template-columns: 1fr; } .tq-home__film { height: auto; aspect-ratio: 4 / 5; } }
+  .tq-home__film { max-height: 440px !important; }
+  .tq-devices { max-width: 900px !important; }
+  .tq-orihead .tq-orb { width: 52px !important; margin-bottom: 6px !important; }
+  .tq-orihead .rf-lead { max-width: 52rem !important; }
+  .tq-ai__pic { min-height: clamp(300px, 28vw, 420px) !important; }
+
+  /* Devices, spaced out on a wide stage so the fibre has room to pass behind and in front (Alex 2026-12-13) */
+  .tq-devices { max-width: none !important; aspect-ratio: 16 / 7 !important; container-type: normal !important; border-radius: 0 !important; overflow: visible !important;
+    background: radial-gradient(40% 40% at 50% 92%, rgb(61 91 255 / 0.32), transparent 70%) !important; }
+  .dv-stage { position: absolute; z-index: 2; left: 50%; top: 4%; width: 74%; aspect-ratio: 16 / 7.6; transform: translateX(-50%); container-type: inline-size; }
+  .dv-stage > * { position: absolute; }
+  .dv-stage .dv-laptop { left: 20%; top: 0; width: 60%; }
+  .dv-stage .dv-tablet { left: 0; bottom: 0; width: 17%; }
+  .dv-stage .dv-phone { right: 2%; bottom: 0; width: 9.5%; }
+  .dv-stage .dv-tablet .dv-screen--tablet { font-size: 0.8cqw; }
+  .dv-stage .dv-phone .dv-screen--phone { font-size: 0.7cqw; }
+  /* the tech film is shown whole: 4:5, never cropped */
+  .tq-home { grid-template-columns: auto 1fr !important; align-items: center !important; }
+  .tq-home__film { aspect-ratio: 4 / 5 !important; height: clamp(360px, 34vw, 480px) !important; max-height: none !important; width: auto !important; }
+  @media (max-width: 700px) { .tq-home { grid-template-columns: 1fr !important; } .tq-home__film { width: 100% !important; height: auto !important; } .dv-stage { width: 96%; } .tq-devices { aspect-ratio: 4 / 2.6 !important; } }
+
+  /* "But you can call me Ori.": Apple Intelligence style, bright gradient letters with a soft coloured glow behind */
+  .tq-glow { position: relative; isolation: isolate; filter: none !important; animation: none !important;
+    background: linear-gradient(90deg, #8fe6ff 0%, #6f9bff 25%, #8a7dff 50%, #c48bff 72%, #ff9fd2 100%) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent; }
+  .tq-glow::before { content: attr(data-text); position: absolute; inset: 0; z-index: -1; background: inherit; -webkit-background-clip: text; background-clip: text; color: transparent; filter: blur(22px) saturate(1.6); opacity: 0.95; }
+  .tq-glow::after { content: ''; position: absolute; z-index: -2; left: 10%; right: 10%; top: 20%; bottom: 10%; background: linear-gradient(90deg, rgb(95 208 255 / 0.35), rgb(61 91 255 / 0.35), rgb(122 92 255 / 0.35), rgb(255 120 200 / 0.3)); filter: blur(60px); }
+  /* devices: room for the content */
+  .dv-stage { width: 80% !important; }
+  .dv-stage .dv-laptop { left: 23% !important; width: 54% !important; }
+  .dv-stage .dv-tablet { width: 20% !important; }
+  .dv-stage .dv-phone { width: 11% !important; right: 0 !important; }
+  .dv-stage .dv-screen--laptop { font-size: 0.9cqw; }
+  /* OrgVisorAI: its own section, big title */
+  .tq-ovai__head { text-align: center; margin-bottom: clamp(28px, 3vw, 48px); }
+  .tq-ovai__head .rf-eyebrow { justify-content: center; }
+  .tq-ovai__title { margin: 4px 0 0; font-size: clamp(3.5rem, 1.6rem + 7vw, 9rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.055em; color: #f5f5f7; }
+  .tq-ovai__sub { margin: 12px 0 0; font-size: clamp(1.375rem, 1rem + 1.2vw, 2.25rem); font-weight: 600; letter-spacing: -0.03em; color: #86868b; }
+
+  .tq-devices { aspect-ratio: 16 / 7.8 !important; }
+  .dv-stage { top: 0 !important; }
+  .tq-keys { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+  .tq-keys li { padding-top: 8px; border-top: 1px solid var(--line, #e3e3e8); font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
+  .tq-keys strong { display: block; color: var(--ink); font-weight: 600; }
+
+
+
+  /* Oriolis devices: back to the earlier scene (Alex 2026-12-13) */
+  .tq-devices { max-width: 1120px !important; aspect-ratio: 16 / 8.6 !important; border-radius: 28px !important; overflow: hidden !important;
+    background: radial-gradient(60% 70% at 50% 105%, #1b2bb0 0%, rgba(10,22,110,.5) 45%, transparent 75%), radial-gradient(40% 50% at 50% 30%, rgb(84 104 255 / 0.18), transparent 70%), #020823 !important; }
+  .dv-stage { inset: 0 !important; left: 0 !important; top: 0 !important; width: 100% !important; transform: none !important; aspect-ratio: auto !important; }
+  .dv-stage .dv-laptop { left: 19% !important; top: 7% !important; width: 62% !important; }
+  .dv-stage .dv-tablet { left: 4% !important; bottom: 6% !important; width: 23% !important; }
+  .dv-stage .dv-phone { right: 6% !important; bottom: 6% !important; width: 12.5% !important; }
+  .dv-stage .dv-screen--laptop, .dv-stage .dv-tablet .dv-screen--tablet, .dv-stage .dv-phone .dv-screen--phone { font-size: 1cqw !important; }
+  @media (max-width: 700px) { .tq-devices { aspect-ratio: 4 / 3.4 !important; } }
+
+  /* "But you can call me Ori." in the manner of Apple's "Hello, Apple Intelligence.": crisp letters lit from within,
+     cyan through blue, violet and pink to orange, with a tight glow and a soft coloured bloom (Alex 2026-12-13) */
+  .tq-glow { font-weight: 600 !important; letter-spacing: -0.04em !important;
+    background: linear-gradient(90deg, #c9f6ff 0%, #b9d2ff 18%, #d2c2ff 36%, #f3c2ff 52%, #ffc2df 68%, #ffc9b8 84%, #ffdcae 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important;
+    filter: drop-shadow(0 0 1.5px rgb(255 255 255 / 0.6)) !important; animation: none !important; }
+  .tq-glow::before { background: linear-gradient(90deg, #22d3ff 0%, #3a7bff 20%, #8b5cff 38%, #e14cff 54%, #ff3d8b 70%, #ff5a3c 85%, #ff9a2e 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; filter: blur(7px) saturate(1.4) !important; opacity: 1 !important; }
+  .tq-glow::after { left: 4% !important; right: 4% !important; top: 15% !important; bottom: 0 !important;
+    background: linear-gradient(90deg, rgb(34 211 255 / 0.3), rgb(58 123 255 / 0.32), rgb(139 92 255 / 0.32), rgb(225 76 255 / 0.3), rgb(255 61 139 / 0.3), rgb(255 154 46 / 0.28)) !important; filter: blur(48px) !important; }
+
+  /* Oriolis devices: the earlier arrangement, no box, with the fibre around them (Alex 2026-12-13) */
+  .tq-devices { max-width: none !important; aspect-ratio: 16 / 7.3 !important; border-radius: 0 !important; overflow: visible !important;
+    background: radial-gradient(38% 30% at 50% 96%, rgb(61 91 255 / 0.28), transparent 70%) !important; }
+  .dv-stage { inset: auto !important; left: 50% !important; top: 0 !important; width: 84% !important; aspect-ratio: 16 / 8.6 !important; transform: translateX(-50%) !important; }
+  @media (max-width: 700px) { .tq-devices { aspect-ratio: 4 / 2.6 !important; } .dv-stage { width: 100% !important; } }
+
+  /* sharper: saturated bright fill, a tight halo, little bloom */
+  .tq-glow { background: linear-gradient(90deg, #7fe9ff 0%, #6fa2ff 20%, #a88cff 38%, #f27dff 55%, #ff6fae 70%, #ff8566 85%, #ffb257 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; filter: none !important; }
+  .tq-glow::before { filter: blur(2.5px) saturate(1.5) brightness(1.1) !important; opacity: 0.85 !important; }
+  .tq-glow::after { filter: blur(40px) !important; opacity: 0.6 !important; }
+
+  /* closer to Apple's: lighter, hotter letter cores; a tight saturated halo; a wide bloom that follows the letters */
+  .tq-glow { background: linear-gradient(90deg, #b5f3ff 0%, #a9c5ff 20%, #c9b5ff 38%, #f8b0ff 55%, #ffa9cc 70%, #ffb59e 85%, #ffd29a 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; }
+  .tq-glow::before { filter: blur(3px) saturate(1.8) brightness(1.15) !important; opacity: 1 !important; }
+  .tq-glow::after { content: attr(data-text) !important; inset: 0 !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; z-index: -2 !important;
+    background: linear-gradient(90deg, #22d3ff 0%, #3a7bff 20%, #8b5cff 38%, #e14cff 54%, #ff3d8b 70%, #ff5a3c 85%, #ff9a2e 100%) !important;
+    -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; filter: blur(18px) saturate(1.6) !important; opacity: 0.9 !important; }
+
+  .tq-oriline { margin: 6px auto 0; width: min(860px, 92%); line-height: 0; }
+  .tq-oriline :global(img) { display: block; width: 100%; height: auto; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Stronger at home: each card jumps to its section (Alex 2026-12-13) */
+  #app, #ori, #agents { scroll-margin-top: 68px; }
+  .tq-home__go { margin-left: auto; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #24242b; color: #fff; font-size: 1.375rem; line-height: 1; transition: background 0.3s var(--ease), transform 0.3s var(--ease); }
+  .tq-home__list a:hover .tq-home__go, .tq-home__list a:focus-visible .tq-home__go { background: var(--blue); transform: translateX(3px); }
+</style>

@@ -1,0 +1,268 @@
+---
+// Community, 2026-12-13 (third pass). Alex: "match a reference site: orgvisor.co.uk, apple.com".
+// The pattern, taken from orgvisor.co.uk's design system (~/orgvisor-corporate, branch cloudflare, globals.css):
+// large centred statements, real photography in big rounded frames inside the margins, captioned photo cards,
+// a black section for weight, rounded tiles, generous section spacing. Grounds: photo, white, paper, black, white, paper, white, paper, black.
+// Previous version (the section-library proof): docs/rebuild/log.md.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Opener from '../components/sections/Opener.astro';
+import { img } from '../data/img';
+import '../styles/reference.css';
+
+// Earth from orbit: NASA (public domain), registers D71. Other stills: Mixkit / Pexels (~/sln-promo/CREDITS.md).
+import earthImg from '../assets/photos-graded/earth-day-2800.webp';
+import bench from '../assets/photos/community/bench.webp';
+import wall from '../assets/photos/community/wall.webp';
+import hall from '../assets/photos/community/hall.webp';
+import laptop from '../assets/photos/community/laptop.webp';
+import shared from '../assets/photos/community/snow.webp';
+import online from '../assets/photos/community/online.webp';
+import mingle from '../assets/photos/community/mingle.webp';
+import screen from '../assets/photos/community/screen.webp';
+import SimplyMeetVisual from '../components/SimplyMeetVisual.astro';
+import fire from '../assets/photos/community/coffee.webp';
+import crowd from '../assets/photos/community/crowd.webp';
+import connieImg from '../assets/photos/leaders/connie-kemmish.webp';
+import hug from '../assets/photos/community/hug-sky.webp';
+import hands from '../assets/photos/community/handshake.webp';
+import faces from '../assets/photos/community/talk-window.webp';
+import tower from '../assets/photos/community/lake.webp';
+import Globe3D from '../components/Globe3D.astro';
+import { branches, branchCountries } from '../data/site';
+
+// Brief 01: the ways to come together, each with the photograph that shows it.
+// Blue and grey photos to sit with the site's colours (Alex 2026-12-13: "get photos that match colour scheme", "blues and greys"). Unsplash, free licence: credits in ~/sln-promo/CREDITS.md.
+const ways = [
+  { title: 'People and connections', text: 'Young people who share your interests, in your city and around the world.', photo: bench, pos: '55% 50%', alt: 'Four friends sitting together on a stone balustrade, looking out over the sea.' },
+  { title: 'Local gatherings', text: 'Meetups and socials run by your branch, close to home.', photo: wall, pos: '50% 60%', alt: 'A row of friends sitting arm in arm on a wall, looking out at the hills.' },
+  { title: 'Events, online and in person', text: 'From networking evenings to the online global meeting.', photo: hall, pos: '50% 50%', alt: 'A full hall of people seated for a talk, seen from the back of the room.' },
+  { title: 'Collaboration', text: 'People to build with, from a single idea to a long-term project.', photo: laptop, pos: '50% 50%', alt: 'Four young people gathered round a laptop at a table, smiling.' },
+];
+
+// Event formats from the live Community page.
+// The first two are photo tiles (apple.com mixes photo tiles with plain ones).
+const events = [
+  { title: 'Branch events', text: 'Socials and sessions run by your local branch.', meta: 'Local', photo: fire, pos: '50% 35%', alt: 'Friends laughing and high-fiving over coffee in a bright room.' },
+  { title: 'Flagship events', text: 'SLN’s biggest events, open to members across the network.', meta: 'In person', photo: crowd, pos: '50% 40%', alt: 'A crowd of young people with their hands raised at a lit-up event.' },
+  { title: 'Networking evenings', text: 'Meet young leaders and the people who back them.', meta: 'In person', photo: mingle, pos: '50% 40%', alt: 'Young people talking in small groups at an evening event in a bright room.' },
+  { title: 'Global meeting', text: 'An online working session on how SLN is built. Open to anyone.', meta: 'Online', photo: online, pos: '40% 50%', alt: 'A laptop on a desk showing a video call with many people on screen.' },
+  { title: 'Partner events', text: 'Events from other organisers for young people, listed alongside ours.', meta: 'Listing', photo: screen, pos: '50% 50%', alt: 'An audience in a blue-lit hall facing a large screen.' },
+];
+
+// Brief 01's "Life is richer" line, one phrase per photograph.
+const moments = [
+  { text: 'New friendships.', photo: hug, pos: '50% 50%', alt: 'Two friends hugging under a pale sky.' },
+  { text: 'Unexpected opportunities.', photo: hands, pos: '50% 50%', alt: 'Two people shaking hands across a table.' },
+  { text: 'Different perspectives.', photo: faces, pos: '45% 50%', alt: 'Two young women talking at a small table by a window.' },
+  { text: 'Experiences we would never have discovered alone.', photo: tower, pos: '50% 60%', alt: 'Two friends sitting on a stone wall, looking across a lake to a snow-capped mountain.' },
+];
+
+// What membership gives you.
+const perks = [
+  { title: 'Your local branch', text: 'Join the branch where you live and take part in what it runs.' },
+  { title: 'SimplyMeet', text: 'Find and meet other members. Opens to members in January 2027.' },
+  { title: 'Events and opportunities', text: 'Invitations to meetups, flagship events and openings across the network.' },
+  { title: 'The newsletter', text: 'News from the branches, events and opportunities, straight to your inbox.' },
+];
+
+// Words supplied by Alex, 2026-12-12, verbatim.
+const connieWords = [
+  "I believe one of the greatest things we can give young people is the opportunity to find one another. There is enormous value in bringing together people whose lives, experiences and ambitions might otherwise never intersect.",
+  "We are building a community that extends beyond our projects, positions and geographical boundaries. Somewhere young people can form genuine friendships, discover new perspectives, share ideas and support one another in whatever they aspire to achieve.",
+  "SLN is as much about the relationships we build as it is about the change we create. My ambition is for every young person who becomes part of this community to feel that they belong to something meaningful, and that they have something meaningful to contribute.",
+];
+---
+<Base
+  title="Community | Student Leadership Network"
+  description="A community without borders. SLN brings young people together beyond the boundaries of institutions, interests and geography, online through SimplyMeet and in person."
+>
+  <!-- 1. Opening (the approved standard: photo, words and actions unchanged) -->
+  <Opener id="c-title" title="A community without borders." photo={earthImg} position="50% 70%"
+    alt="The Earth from orbit: cloud over the ocean and the curve of the horizon."
+    action={{ label: 'Become a member', href: '/get-involved?route=Join+the+SLN+Community#form' }} secondary={{ label: 'What it is', href: '#what' }} />
+
+  <!-- Compact version (Alex 2026-12-13: "try one with less white space"). Remove the rf-compact wrapper to go back. -->
+  <div class="rf-compact">
+
+  <!-- 2. Come together: the statement, then four captioned photo cards (orgvisor.co.uk "Personal to everyone") -->
+  <section id="what" class="rf-sec rf-sec--short-end g-white" aria-labelledby="rf-together">
+    <div class="wrap">
+      <div class="rf-head">
+        <h2 id="rf-together" class="rf-statement">Come together.</h2>
+        <p class="rf-lead">Part of SLN’s mission is to build genuine communities. We bring young people together, so they can find each other, learn from each other and do more together.</p>
+      </div>
+      <!-- The four ways, each with its own photograph. Nothing moves or scrolls (Alex 2026-12-13: "just display 4 relevant photos"). -->
+      <ul class="rf-cards rf-cards--still" role="list">
+        {ways.map((w) => (
+          <li class="rf-card">
+            <div class="rf-pic rf-pic--four">
+              <Picture src={w.photo} {...img} quality={82} widths={[400, 640, 900]} sizes="(min-width: 1100px) 25vw, 50vw" alt={w.alt} style={`object-position:${w.pos}`} />
+            </div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2b. The brief's line: each group lights in turn, on a timer -->
+  <section class="rf-sec rf-sec--tight g-paper rf-beyond rf-beyond--timed" aria-label="A community beyond your own">
+    <div class="wrap">
+      <p class="rf-beyond__lines" aria-label="Bringing young people together beyond the boundaries of institutions, interests and geography.">
+        <span>Beyond institutions.</span>
+        <span>Beyond interests.</span>
+        <span>Beyond geography.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Connie Kemmish, on black (orgvisor.co.uk founder block) -->
+  <section class="rf-sec rf-dark" aria-labelledby="rf-connie">
+    <div class="wrap rf-connie">
+      <div class="rf-pic rf-pic--port rf-connie__pic">
+        <Picture src={connieImg} {...img} quality={85} widths={[480, 640]} sizes="(min-width: 960px) 30vw, 80vw" alt="Connie Kemmish, Chief of Staff and Head of Community." />
+      </div>
+      <figure class="rf-connie__words">
+        <p class="rf-label">A message from our Head of Community</p>
+        <blockquote>
+          <p class="rf-quote">“{connieWords[0]}</p>
+          {connieWords.slice(1).map((p, i, a) => <p class="rf-quote-rest">{p}{i === a.length - 1 ? '”' : ''}</p>)}
+        </blockquote>
+        <figcaption><strong id="rf-connie">Connie Kemmish</strong><span>Chief of Staff &amp; Head of Community</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3b. The network: SLN's branches on the 3D globe, in Project 2030's style -->
+  <section class="rf-sec g-white" aria-labelledby="rf-net">
+    <div class="wrap rf-net">
+      <div class="rf-net__words">
+        <h2 id="rf-net" class="rf-net__title">One Global Community.</h2>
+        <p class="rf-lead rf-lead--left">Wherever you join, you join all of it. Every branch is part of one network, and every member can meet people in all of them.</p>
+        <p class="rf-body">Locally led and internationally connected. Each branch responds to the priorities of its own community, while sharing the people, ideas and support of a network that reaches across countries.</p>
+        <div class="rf-actions rf-actions--left"><a class="rf-more rf-more--light" href="/branches">Find your branch</a></div>
+      </div>
+      <div class="rf-net__dots"><Globe3D /></div>
+    </div>
+  </section>
+
+  <!-- 3c. The Project 2030 "Generations" film beside its words, on black (Alex 2026-12-13: "we can add this to community").
+       Plays muted while on screen, like the Technology film; nothing is driven by scrolling. -->
+  <section class="rf-sec rf-dark" aria-labelledby="rf-gen">
+    <div class="wrap rf-gen">
+      <div class="rf-gen__words">
+        <p class="rf-eyebrow rf-eyebrow--dark">Project 2030</p>
+        <h2 id="rf-gen" class="rf-gen__title">Every generation gets a&nbsp;turn.</h2>
+        <p class="rf-lead">Our commitment to establishing an enduring international foundation for youth leadership and community action.</p>
+        <a class="rf-more" href="/project-2030">Explore Project 2030</a>
+      </div>
+      <div class="film rf-gen__film">
+        <video class="film__video" src="/video/sln-generations.mp4" poster="/video/sln-generations-poster.jpg" muted loop playsinline preload="metadata" aria-label="Project 2030 film: Generations"></video>
+        <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Life is richer: statement, then one wide rounded photograph (orgvisor.co.uk hero picture) -->
+  <section id="c-share" class="rf-sec g-paper" aria-labelledby="rf-share">
+    <div class="wrap">
+      <div class="rf-head">
+        <h2 id="rf-share" class="rf-statement">Life is richer when we share&nbsp;it.</h2>
+        <p class="rf-lead">Community at SLN is about relationships, shared experiences and a genuine sense of belonging. You can take part whatever your role, or without one.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="rf-pic rf-pic--wide rf-gap">
+      <Picture src={shared} {...img} quality={82} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="Friends laughing together in falling snow." style="object-position:50% 35%" />
+    </div></div>
+    <!-- The brief's sentence, one phrase per photograph -->
+    <div class="wrap rf-rail">
+      <ul class="rf-rail__track" role="list" aria-label="New friendships, unexpected opportunities, different perspectives and experiences we would never have discovered alone.">
+        {moments.map((m) => (
+          <li class="rf-rail__card">
+            <Picture src={m.photo} {...img} quality={85} widths={[500, 800, 1080]} sizes="(min-width: 960px) 34vw, 82vw" alt={m.alt} style={`object-position:${m.pos}`} />
+            <p>{m.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. SimplyMeet: photo and words side by side (orgvisor.co.uk split) -->
+  <section class="rf-sec g-white" aria-labelledby="rf-sm">
+    <div class="wrap rf-split">
+      <div class="rf-sm-visual"><SimplyMeetVisual /></div>
+      <div>
+        <p class="rf-label rf-label--light">SimplyMeet</p>
+        <h2 id="rf-sm" class="rf-h2">All of the people.<br /><span>None of the noise.</span></h2>
+        <p class="rf-lead rf-lead--left">SLN’s community lives on SimplyMeet, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
+        <p class="rf-body">SimplyMeet makes it easier to find each other. The community itself happens in person, at branch events, flagship events and wherever members choose to meet.</p>
+        <p class="rf-status">Opens to members in January 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. What's on: rounded tiles (apple.com tile grid) -->
+  <section class="rf-sec g-paper rf-on" aria-labelledby="rf-on">
+    <div class="wrap">
+      <div class="rf-head">
+        <h2 id="rf-on" class="rf-statement">Something always on.</h2>
+        <p class="rf-lead">Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
+        <p class="rf-body rf-body--center">Every branch runs events for members nearby. Flagship events and the online global meeting bring people together from across the network.</p>
+      </div>
+      <ul class="rf-tiles" role="list">
+        {events.map((e) => (
+          <li class={`rf-tile${e.photo ? ' rf-tile--photo' : ''}`}>
+            {e.photo && <Picture src={e.photo} {...img} quality={82} widths={[600, 900, 1080]} sizes="(min-width: 960px) 50vw, 100vw" alt={e.alt} style={`object-position:${e.pos}`} />}
+            <span class="rf-tile__meta">{e.meta}</span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 7. Membership, on black (orgvisor.co.uk closing statement) -->
+  <section class="rf-sec rf-dark rf-close" aria-labelledby="rf-join">
+    <div class="wrap">
+      <div class="rf-head">
+        <h2 id="rf-join" class="rf-statement">Free, open and&nbsp;yours.</h2>
+        <p class="rf-lead">Our community is built around people, not positions. You do not need a leadership title or formal role to belong.</p>
+        <div class="rf-actions">
+          <a class="btn btn--lg btn--white" href="/get-involved?route=Join+the+SLN+Community#form">Become a member</a>
+          <a class="rf-more" href="/branches">Find your branch</a>
+        </div>
+      </div>
+      <ul class="rf-cols" role="list">
+        {perks.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+  </div>
+</Base>
+
+<script>
+  /* the Generations film plays muted while on screen; sound on request */
+  document.querySelectorAll<HTMLElement>('.film').forEach((box) => {
+    const film = box.querySelector<HTMLVideoElement>('video'), sound = box.querySelector<HTMLButtonElement>('.film__sound');
+    if (!film || !sound) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) film.controls = true;
+    else new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? film.play().catch(() => {}) : film.pause())), { threshold: 0.35 }).observe(film);
+    sound.addEventListener('click', () => {
+      film.muted = !film.muted;
+      if (!film.muted) film.play().catch(() => {});
+      sound.textContent = film.muted ? 'Sound on' : 'Sound off';
+      sound.setAttribute('aria-pressed', String(!film.muted));
+    });
+  });
+
+  /* "Beyond …": one line lit at a time, on a timer. */
+  document.querySelectorAll<HTMLElement>('.rf-beyond--timed .rf-beyond__lines').forEach((el) => {
+    const spans = el.querySelectorAll('span'); let n = 0;
+    const show = () => spans.forEach((s, i) => s.classList.toggle('is-lit', i === n));
+    show();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { n = (n + 1) % spans.length; show(); }, 2200);
+  });
+</script>

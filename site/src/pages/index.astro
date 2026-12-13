@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { img } from '../data/img';
 import techImg from '../assets/photos/developer-blue.webp';
 import heroImg from '../assets/photos/crowd-day-2800.webp';
 import WorldMap from '../components/WorldMap.astro';
@@ -22,13 +23,13 @@ const audiences = [
     alt: 'A young man leading a session, speaking to a room of young people.' },
   { title: 'I’m a professional', text: 'Mentor, advise or open a door. Share what you have learned and help young people go further.', cta: 'Support young leaders', href: '/get-involved#professionals', img: proImg,
     alt: 'A professional woman in conversation with a young man, taking notes.' },
-  { title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies. Partner with us to create real opportunities.', cta: 'Partner with SLN', href: '/partnerships', img: orgImg,
+  { title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies. Partner with us to create real opportunities.', cta: 'Partner with SLN', href: '/get-involved#organisations', img: orgImg,
     alt: 'A team meeting around a long table in an office.' },
 ];
 
 const capitalise = (t: string) => t[0].toUpperCase() + t.slice(1);
 const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('../assets/photos/team/*.webp', { eager: true })).map((m) => m.default);
-const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const };
+
 ---
 <Base
   title="Student Leadership Network | A generation of change"
@@ -37,17 +38,17 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
   <!-- 1. Opening -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero__photo">
-      <Picture src={heroImg} {...img} widths={[1000, 1600, 2200, 2800]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
+      <Picture src={heroImg} {...img} quality={78} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
     </div>
     <div class="wrap hero__text">
       <h1 id="hero-title" class="hero__title">A generation<br /> of change.</h1>
       <p class="hero__sub">An international movement of young people shaping the society they live in.</p>
-      <div class="hero__actions"><a class="btn btn--lg btn--white" href="/about">Discover SLN</a><a class="btn btn--lg btn--outline" href="/get-involved">Join SLN</a></div>
+      <div class="hero__actions"><a class="btn btn--lg btn--white" href="#mission">Discover SLN</a><a class="btn btn--lg btn--outline" href="/get-involved">Join SLN</a></div>
     </div>
   </section>
 
   <!-- 2. Conviction, with the advocacy film -->
-  <section class="belief" aria-labelledby="belief-title">
+  <section class="belief" id="mission" aria-labelledby="belief-title">
     <div class="wrap belief__grid">
       <div class="belief__in" data-reveal>
         <div>
@@ -75,12 +76,12 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
     <div class="wrap pillars__wrap">
       <div class="pillars__head" data-reveal>
         <h2 id="pillars-title">What we do.</h2>
-        <p class="pillars__sub">Impact. Community. Culture.</p>
+        <p class="pillars__sub">Branches. Community. Advocacy.</p>
       </div>
       <ul role="list" class="pillars__grid" data-reveal>
-        <li class="pillar"><a href="/impact">
+        <li class="pillar"><a href="/branches">
           <Picture src={impactImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 50% 50%" alt="Seen from above, a team of young people working around a table covered in notes, laptops and colour swatches." />
-          <div class="pillar__label"><h3 class="pillar__title">Impact</h3><p class="pillar__line">Young people leading projects that serve their communities.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
+          <div class="pillar__label"><h3 class="pillar__title">Branches</h3><p class="pillar__line">Young people leading projects that serve their communities.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
         </a></li>
         <li class="pillar"><a href="/community">
           <Picture src={communityImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 50% 30%" alt="Five young friends laughing and posing together for a photo in a park." />
@@ -88,7 +89,7 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
         </a></li>
         <li class="pillar"><a href="/advocacy">
           <Picture src={advocacyImg} {...img} widths={[600, 900, 1300]} sizes="(min-width: 900px) 33vw, 100vw" style="object-position: 30% 50%" alt="A young woman sitting on a bench in a long, sunlit corridor of an old building." />
-          <div class="pillar__label"><h3 class="pillar__title">Culture</h3><p class="pillar__line">Changing how society understands and encourages youth leadership.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
+          <div class="pillar__label"><h3 class="pillar__title">Advocacy</h3><p class="pillar__line">Changing how society understands and encourages youth leadership.</p><span class="btn btn--white pillar__btn">Learn more</span></div>
         </a></li>
       </ul>
     </div>
@@ -170,7 +171,7 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
         <div class="team__side">
           <p>From international leadership to the teams that run each branch, SLN is built by the people it serves.</p>
           <div class="team__actions">
-            <a class="btn" href="/join-our-team">Join our team</a>
+            <a class="btn" href="/get-involved?route=Join+the+SLN+team#form">Join our team</a>
           </div>
         </div>
       </div>
@@ -184,7 +185,7 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
 
   <!-- 6b. Statement over a photo -->
   <section class="today" aria-labelledby="today-title">
-    <Picture src={horizonImg} {...img} widths={[1000, 1600, 2400]} sizes="100vw" alt="Four young people at a railing, looking out over a city in the hills." />
+    <Picture src={horizonImg} {...img} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="Four young people at a railing, looking out over a city in the hills." />
     <div class="wrap today__in" data-reveal>
       <h2 id="today-title" class="today__title">Changing Lives Together</h2>
     </div>
@@ -227,11 +228,6 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
   .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); color: rgba(255,255,255,0.9); max-width: 30ch; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
   .hero__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 699px) { .hero { min-height: 600px; } .hero__photo :global(img) { object-position: 50% 55%; } }
-  :global(.btn--lg) { min-height: 54px; padding-inline: 30px; font-size: 1.0625rem; }
-  :global(.btn--white) { background: #fff; color: var(--ink); }
-  :global(.btn--white:hover) { background: #e8e8ed; color: var(--ink); }
-  :global(.btn--outline) { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,0.9); }
-  :global(.btn--outline:hover) { background: rgba(255,255,255,0.14); color: #fff; }
   @media (max-width: 699px) {
   }
 
@@ -325,8 +321,6 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
   .team { background: #fff; padding-block: var(--sec); }
   .team__head { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 48px); }
   .team__head h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
-  .btn--black { background: #1d1d1f; color: #fff; }
-  .btn--black:hover { background: #000; }
   .team__title { display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; }
   .team__lead { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; margin-top: 14px; line-height: 1.15; }
   .team__side { max-width: 34ch; }
@@ -339,7 +333,7 @@ const img = { formats: ['avif', 'webp'] as const, fallbackFormat: 'jpg' as const
     .team { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 36px; }
     .faces { width: min(100%, calc((100svh - var(--nav-h) - 300px) * 2.5)); margin-inline: auto; }
   }
-  @media (max-width: 699px) { .faces { grid-template-columns: repeat(3, 1fr); } .face { border-radius: 14px; } }
+  @media (max-width: 699px) { .faces { grid-template-columns: repeat(5, 1fr); gap: 6px; } .face { border-radius: 10px; } }
   .today { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1100px; overflow: hidden; color: #fff; }
   .today > :global(picture), .today > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
   .today::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 70%); }

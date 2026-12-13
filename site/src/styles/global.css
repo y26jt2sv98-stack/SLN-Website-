@@ -5,29 +5,39 @@
 @import '@fontsource-variable/inter/opsz.css';
 
 :root {
-  /* Colour */
-  --white: #ffffff;
-  --paper: #f5f5f7;          /* subtle off-white for quiet sections */
-  --ink: #0b0b10;            /* near-black text */
-  --ink-2: #424248;          /* secondary text on light */
-  --muted: #6e6e75;          /* metadata on light (4.9:1 on white) */
-  --line: #dcdce1;           /* hairlines on light */
-  --blue: #1f1fe8;           /* SLN blue */
-  --blue-hover: #1414c4;
-  --night: #0b0b10;          /* dark editorial sections */
-  --night-2: #16161d;
-  --on-night: #f5f5f7;
-  --on-night-2: #a1a1aa;     /* secondary text on dark (7.4:1) */
-  --night-line: #2a2a33;
-  --focus: #1f1fe8;
+  /* Colour: ONE palette (system doc, "Colour direction"). These 13 tokens are the only colours on the site. */
+  --white: #ffffff;          /* main ground */
+  --paper: #f5f5f7;          /* quiet ground (Project 2030's ground) */
+  --line: #dcdce1;           /* hairlines */
+  --dot-2: #c9c9d4;          /* faint dots, far depth */
+  --dot: #a4a4b4;            /* grey dots: the world */
+  --muted: #6e6e75;          /* metadata */
+  --ink-2: #424248;          /* secondary text */
+  --ink: #0b0b10;            /* text, and the only black */
+  --blue: #1f1fe8;           /* SLN blue: the single accent */
+  --blue-hover: #1414c4;     /* hover / pressed only */
+  --blue-tint: #e8e8fd;      /* the only light blue: selected / hover surfaces, rare */
+  --on-night: #f5f5f7;       /* text on ink */
+  --on-night-2: #a1a1aa;     /* secondary text on ink */
+  /* Translucency: only ink or white at an opacity */
+  --scrim: rgb(11 11 16 / 0.42);     /* ink at 42%: text protection on photos */
+  --scrim-soft: rgb(11 11 16 / 0.16);
+  --glass: rgb(255 255 255 / 0.82);  /* white at 82%: the header */
+  /* Aliases (not new colours) */
+  --night: var(--ink);
+  --focus: var(--blue);
 
-  /* Type */
+  /* Type. Sizes measured from the approved pages as rendered at 1440×900 and 390×844 (2026-12-13):
+     display = Home's opener (117 / 52); h1 = Home's "What we do." and P2030's chapter titles (≈85 / 42);
+     h2 = Home's "Don't wait…" and "Technology for the public good." (≈65 / 36); h3 = Home's pillar titles (≈35 / 24);
+     num = P2030 numerals (120 in a row; --t-num-xl for a single numeral, as P2030's goals, 201); lead = 24 / 19. */
   --font: 'Inter Variable', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
-  --t-hero: clamp(3rem, 1.6rem + 6.2vw, 6.5rem);     /* 48 → 104 */
-  --t-h1: clamp(2.6rem, 1.5rem + 4.6vw, 5.25rem);    /* 42 → 84 */
-  --t-h2: clamp(2.25rem, 1.45rem + 3.1vw, 4rem);     /* 36 → 64 */
-  --t-h3: clamp(1.5rem, 1.2rem + 1vw, 2.125rem);     /* 24 → 34 */
-  --t-num: clamp(3.5rem, 2rem + 6vw, 7.5rem);        /* 56 → 120 */
+  --t-hero: clamp(3.25rem, min(8.1vw, 13vh), 8.5rem);                 /* 52 → 117 at 1440×900 */
+  --t-h1: clamp(2.625rem, min(1.2rem + 4.6vw, 9.6vh), 6rem);          /* 42 → 85 */
+  --t-h2: clamp(2.25rem, min(1rem + 3.4vw, 7.4vh), 4.25rem);          /* 36 → 65 */
+  --t-h3: clamp(1.5rem, 0.6rem + 1.8vw, 2.25rem);                     /* 24 → 35 */
+  --t-num: clamp(3.5rem, min(1.5rem + 6.8vw, 14vh), 7.5rem);          /* 56 → 120 */
+  --t-num-xl: clamp(5rem, min(14vw, 27vh), 14rem);                    /* 80 → 201 */
   --t-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.5rem); /* 19 → 24 */
   --t-body: 1.0625rem;                               /* 17 */
   --t-meta: 0.875rem;                                /* 14 */
@@ -69,11 +79,11 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.028em; line-height: 1.04; text
 p { text-wrap: pretty; }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-.night :focus-visible { outline-color: #fff; }
+.night :focus-visible { outline-color: var(--white); }
 
 .skip {
   position: absolute; left: 16px; top: -100px; z-index: 100;
-  background: var(--blue); color: #fff; padding: 12px 18px; border-radius: 8px;
+  background: var(--blue); color: var(--white); padding: 12px 18px; border-radius: 8px;
   font-weight: 600; text-decoration: none;
 }
 .skip:focus { top: 12px; }
@@ -89,20 +99,61 @@ p { text-wrap: pretty; }
 .night .lead { color: var(--on-night-2); }
 .meta { font-size: var(--t-meta); color: var(--muted); letter-spacing: 0; }
 
+/* Type classes (system §E). Pages use these, never their own sizes, weights, tracking or leading. */
+.t-display, .t-h1, .t-h2, .t-h3, .t-num { font-weight: 600; text-wrap: balance; margin: 0; }
+.t-display { font-size: var(--t-hero); letter-spacing: -0.045em; line-height: 0.94; }
+.t-h1 { font-size: var(--t-h1); letter-spacing: -0.045em; line-height: 0.96; }
+.t-h2 { font-size: var(--t-h2); letter-spacing: -0.04em; line-height: 1; }
+.t-h3 { font-size: var(--t-h3); letter-spacing: -0.035em; line-height: 1.1; }
+.t-num { font-size: var(--t-num); font-weight: 800; letter-spacing: -0.06em; line-height: 0.86; white-space: nowrap; font-variant-numeric: lining-nums; }
+.t-num--xl { font-size: var(--t-num-xl); }
+.t-lead { font-size: var(--t-lead); font-weight: 400; line-height: 1.42; letter-spacing: -0.011em; color: var(--ink-2); text-wrap: pretty; }
+.t-body { font-size: var(--t-body); font-weight: 400; line-height: 1.55; letter-spacing: 0; color: var(--ink-2); }
+.t-meta { font-size: var(--t-meta); font-weight: 400; line-height: 1.45; letter-spacing: 0; color: var(--muted); }
+.t-500 { font-weight: 500; }
+/* Two-tone headline: the statement in ink, the continuation (a child span) in grey. At most twice per page. */
+.t-two > span { color: var(--muted); }
+.night .t-lead, .night .t-body { color: var(--on-night-2); }
+.night .t-meta, .night .t-two > span { color: var(--on-night-2); }
+
+/* Two neighbouring sections on the same ground read as one space: no double padding between them. */
+section[data-ground='white'] + section[data-ground='white'], section[data-ground='paper'] + section[data-ground='paper'],
+section[data-ground='night'] + section[data-ground='night'] { padding-top: 0; }
+
+/* Grounds (system §C). Sections carry data-ground so the checker can count tonal changes. */
+.g-white { background: var(--white); color: var(--ink); }
+.g-paper { background: var(--paper); color: var(--ink); }
+.g-night { background: var(--night); color: var(--on-night); }
+
 /* Actions: one primary per composition */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 24px; border-radius: 999px;
   font: 600 1rem/1 var(--font); letter-spacing: -0.005em;
   text-decoration: none; cursor: pointer; border: 0;
-  background: var(--blue); color: #fff;
+  background: var(--blue); color: var(--white);
   transition: background-color 0.18s var(--ease), transform 0.18s var(--ease);
 }
 .btn:hover { background: var(--blue-hover); }
 .btn:active { transform: scale(0.98); }
 .btn--sm { min-height: 36px; padding: 0 16px; font-size: 0.875rem; }
-.night .btn { background: #fff; color: var(--ink); }
-.night .btn:hover { background: #e6e6ea; }
+.btn--lg { min-height: 54px; padding-inline: 30px; font-size: 1.0625rem; }
+.btn--white { background: var(--white); color: var(--ink); }
+.btn--white:hover { background: var(--paper); color: var(--ink); }
+.btn--outline { background: transparent; color: var(--white); box-shadow: inset 0 0 0 1.5px var(--white); }
+.btn--outline:hover { background: var(--white); color: var(--ink); }
+.btn--black { background: var(--ink); color: var(--white); }
+.btn--black:hover { background: var(--ink-2); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn--ghost:hover { background: var(--paper); color: var(--ink); }
+/* Secondary action as a text link (system §H) */
+.btn--text { background: transparent; color: var(--blue); padding-inline: 4px; }
+.btn--text:hover { background: transparent; color: var(--blue-hover); text-decoration: underline; text-underline-offset: 4px; }
+.night .btn--text, .on-photo .btn--text { color: var(--white); }
+
+/* Subpages: photos keep their own colours (Alex 2026-12-13: "dont change colours of people photos"). */
+.night .btn { background: var(--white); color: var(--ink); }
+.night .btn:hover { background: var(--paper); }
 
 .link {
   color: var(--blue); text-decoration: none; font-weight: 500;
@@ -110,7 +161,7 @@ p { text-wrap: pretty; }
   transition: background-size 0.25s var(--ease);
 }
 .link:hover { background-size: 100% 1px; }
-.night .link { color: #8f8fff; }
+.night .link { color: var(--on-night); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Reveal: content is visible without JS; JS adds .js-reveal to opt in. */
 .js-reveal [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out); }

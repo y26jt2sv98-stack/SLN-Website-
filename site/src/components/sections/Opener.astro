@@ -1,0 +1,49 @@
+---
+// Page opener (system §G). A photograph edge to edge with a local gradient only behind the words, one display line,
+// an optional supporting line, one primary action and an optional secondary (outline, allowed only here).
+// data-ground="photo": photographic space, not counted as a tonal change by check:design.
+import { Picture } from 'astro:assets';
+import { img } from '../../data/img';
+interface Action { label: string; href: string }
+interface Props {
+  id: string;
+  title: string;                 // may hold <br />
+  line?: string;
+  action: Action;
+  secondary?: Action;
+  photo: ImageMetadata;
+  alt: string;
+  position?: string;             // object-position
+  place?: 'center' | 'bottom';   // where the words sit
+}
+const { id, title, line, action, secondary, photo, alt, position = '50% 50%', place = 'center' } = Astro.props;
+---
+<section class={`op op--${place} on-photo`} data-ground="photo" data-section="opener" aria-labelledby={id}>
+  <Picture src={photo} {...img} quality={80} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+  <div class="wrap op__in" data-reveal>
+    <h1 id={id} class="t-display op__title" set:html={title} />
+    {line && <p class="t-lead op__line">{line}</p>}
+    <div class="op__actions">
+      <a class="btn btn--lg btn--white" href={action.href}>{action.label}</a>
+      {secondary && <a class="btn btn--lg btn--outline" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .op { position: relative; height: calc(100svh - var(--nav-h)); min-height: 560px; max-height: 1100px; overflow: hidden; color: var(--white); background: var(--ink); }
+  .op > :global(picture), .op > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* a local gradient, only where the words are */
+  .op::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+  .op--center::before { background: radial-gradient(ellipse 52% 42% at 50% 50%, var(--scrim), transparent 100%); }
+  .op--bottom::before { background: linear-gradient(0deg, var(--scrim), transparent 48%); }
+  .op__in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; pointer-events: none; }
+  .op__in > * { pointer-events: auto; }
+  .op--center .op__in { align-items: center; justify-content: center; text-align: center; }
+  .op--bottom .op__in { justify-content: flex-end; padding-bottom: clamp(40px, 8vh, 96px); }
+  .op__title { color: var(--white); max-width: 13ch; }
+  .op__line { color: var(--on-night); max-width: 34ch; margin-top: clamp(16px, 2.6vh, 28px); }
+  .op__actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: clamp(28px, 4.5vh, 48px); }
+  .op--center .op__actions { justify-content: center; }
+  @media (max-width: 699px) { .op { height: 82svh; } }
+</style>

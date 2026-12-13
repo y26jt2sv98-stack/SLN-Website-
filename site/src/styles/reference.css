@@ -1,0 +1,344 @@
+/* The reference system (Alex 2026-12-13: "match orgvisor.co.uk and apple.com").
+   Taken from orgvisor.co.uk's design system (~/orgvisor-corporate, branch cloudflare, src/app/globals.css):
+   large centred statements, real photography in big rounded frames inside the margins, captioned cards,
+   black sections for weight, rounded tiles, generous spacing; plus apple.com's scroll moments
+   (lines that light as they scroll, a photo that grows to the full width). Used by Community, Advocacy, Technology. */
+/* Sections: orgvisor.co.uk spacing (88–168px) */
+  .rf-sec { padding-block: clamp(88px, 11vw, 168px); }
+  .rf-dark { background: var(--ink); color: var(--on-night); }
+
+  /* Type */
+  .rf-head { max-width: 52rem; margin-inline: auto; text-align: center; }
+  .rf-head--left { margin-inline: 0; text-align: left; }
+  .rf-statement { margin: 0; font-size: clamp(2.75rem, 1.2rem + 5.6vw, 6.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.045em; text-wrap: balance; }
+  .rf-h2 { margin: 0; font-size: clamp(2.25rem, 1.3rem + 3vw, 4rem); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance; }
+  .rf-h2 span { color: var(--muted); }
+  .rf-lead { margin: 24px auto 0; max-width: 38rem; font-size: clamp(1.1875rem, 1rem + 0.55vw, 1.5rem); line-height: 1.45; letter-spacing: -0.012em; color: var(--ink-2); text-wrap: pretty; }
+  .rf-lead--left { margin-inline: 0; }
+  .rf-dark .rf-lead { color: var(--on-night-2); }
+  .rf-label { margin: 0 0 18px; font-size: 0.9375rem; font-weight: 500; color: var(--on-night-2); }
+  .rf-label--light { color: var(--blue); }
+
+  /* Photography: big rounded frames inside the margins */
+  .rf-pic { position: relative; overflow: hidden; border-radius: 24px; background: var(--paper); }
+  .rf-dark .rf-pic { background: #16161b; }
+  .rf-pic picture, .rf-pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: none !important; }
+  .rf-pic img { transition: transform 0.9s var(--ease); }
+  .rf-pic--port { aspect-ratio: 4 / 5; }
+  .rf-pic--four { aspect-ratio: 4 / 3; }
+  .rf-pic--wide { aspect-ratio: 2 / 1; }
+  .rf-gap { margin-top: clamp(48px, 6vw, 88px); }
+
+  /* Captioned photo cards */
+  .rf-cards { list-style: none; margin: clamp(56px, 6vw, 88px) 0 0; padding: 0; display: grid; gap: 48px 24px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rf-card h3 { margin: 24px 0 0; font-size: clamp(1.25rem, 1.05rem + 0.5vw, 1.5rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.2; }
+  .rf-card p { margin: 8px 0 0; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+  .rf-card:nth-child(2) { transition-delay: 0.08s; } .rf-card:nth-child(3) { transition-delay: 0.16s; } .rf-card:nth-child(4) { transition-delay: 0.24s; }
+  @media (hover: hover) { .rf-card:hover .rf-pic img { transform: scale(1.03); } }
+
+  /* Connie */
+  .rf-connie { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(48px, 7vw, 112px); align-items: center; }
+  .rf-connie__pic { max-width: 26rem; }
+  .rf-connie__words { margin: 0; }
+  .rf-connie__words blockquote { margin: 0; }
+  .rf-quote { margin: 0; font-size: clamp(1.625rem, 1.1rem + 1.5vw, 2.5rem); font-weight: 500; line-height: 1.2; letter-spacing: -0.03em; color: var(--on-night); text-wrap: pretty; }
+  .rf-quote-rest { margin: 24px 0 0; max-width: 38rem; font-size: 1.125rem; line-height: 1.6; color: var(--on-night-2); }
+  .rf-connie__words figcaption { margin-top: 36px; display: grid; gap: 4px; }
+  .rf-connie__words figcaption strong { font-size: 1.125rem; font-weight: 600; color: var(--on-night); }
+  .rf-connie__words figcaption span { color: var(--on-night-2); }
+
+  /* SimplyMeet split */
+  .rf-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); align-items: center; }
+  .rf-status { margin: 32px 0 0; display: inline-flex; align-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
+  .rf-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+
+  /* Event tiles: two large, three smaller */
+  .rf-tiles { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+  .rf-tile { grid-column: span 2; display: flex; flex-direction: column; min-height: 260px; padding: clamp(28px, 2.6vw, 40px); border-radius: 24px; background: var(--paper); }
+  .rf-tile:nth-child(-n+2) { grid-column: span 3; min-height: 300px; }
+  .rf-tile__meta { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--white); font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
+  .rf-tile h3 { margin: auto 0 0; padding-top: 48px; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  .rf-tile:nth-child(-n+2) h3 { font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem); }
+  .rf-tile p { margin: 12px 0 0; max-width: 28rem; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
+
+  /* Beyond: each line lights as it reaches the middle of the screen */
+  .rf-beyond__label { margin: 0 0 clamp(28px, 4vw, 48px); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); font-weight: 600; letter-spacing: -0.015em; color: var(--blue); }
+  .rf-beyond__lines { margin: 0; display: grid; gap: 0.06em; font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
+  .rf-beyond__lines span { display: block; color: var(--ink); }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rf-beyond__lines span { animation: rf-lit linear both; animation-timeline: view(); animation-range: entry 40% cover 48%; }
+    }
+  }
+  @keyframes rf-lit { from { color: #c9c9d1; } to { color: var(--ink); } }
+
+  /* The photo that grows from the margins to the full width as it scrolls in */
+  .rf-grow { position: relative; aspect-ratio: 2 / 1; max-height: 88svh; width: 100%; overflow: hidden; clip-path: inset(0 max(var(--gutter), calc((100% - var(--max)) / 2)) round 24px); }
+  .rf-grow picture, .rf-grow img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rf-grow { animation: rf-grow linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
+    }
+  }
+  @keyframes rf-grow {
+    from { clip-path: inset(0 max(var(--gutter), calc((100% - var(--max)) / 2)) round 24px); }
+    to { clip-path: inset(0 0 round 0); }
+  }
+  .rf-sec:has(.rf-grow) { padding-bottom: 0; }
+
+  /* Photo tiles */
+  .rf-tile { position: relative; overflow: hidden; }
+  .rf-tile--photo { color: #fff; min-height: clamp(360px, 34vw, 480px) !important; background: var(--ink); }
+  .rf-tile--photo picture, .rf-tile--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
+  .rf-tile--photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.62), rgb(0 0 0 / 0) 58%); pointer-events: none; }
+  .rf-tile--photo > :not(picture) { position: relative; z-index: 1; }
+  .rf-tile--photo .rf-tile__meta { background: rgb(255 255 255 / 0.9); }
+  .rf-tile--photo p { color: rgb(255 255 255 / 0.86); }
+  @media (hover: hover) { .rf-tile--photo:hover img { transform: scale(1.03); } }
+
+  /* Close */
+  .rf-actions { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 28px; }
+  .rf-more { color: #2997ff; font-size: 1.125rem; text-decoration: none; }
+  .rf-more::after { content: ' ›'; }
+  .rf-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .rf-cols { list-style: none; margin: clamp(64px, 8vw, 112px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 48px; }
+  .rf-cols li { border-top: 1px solid rgb(255 255 255 / 0.14); padding-top: 24px; }
+  .rf-cols h3 { margin: 0; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; color: var(--on-night); }
+  .rf-cols p { margin: 10px 0 0; color: var(--on-night-2); line-height: 1.55; }
+
+  /* Tablet */
+  @media (max-width: 1099px) {
+    .rf-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .rf-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 959px) {
+    .rf-connie, .rf-split { grid-template-columns: 1fr; }
+    .rf-connie__pic { max-width: 22rem; }
+    .rf-tiles { grid-template-columns: 1fr 1fr; }
+    .rf-tile, .rf-tile:nth-child(-n+2) { grid-column: span 1; min-height: 220px; }
+    .rf-tile:first-child { grid-column: 1 / -1; }
+  }
+  /* Phone */
+  @media (max-width: 599px) {
+    .rf-cards { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scrollbar-width: none; }
+    .rf-cards::-webkit-scrollbar { display: none; }
+    .rf-card { flex: 0 0 78%; scroll-snap-align: start; }
+    .rf-pic--wide { aspect-ratio: 4 / 5; }
+    .rf-tiles { grid-template-columns: 1fr; }
+    .rf-tile:first-child { grid-column: auto; }
+    .rf-cols { grid-template-columns: 1fr; gap: 28px; }
+  }
+
+/* ---------- Additions for Advocacy and Technology ---------- */
+.rf-grey { color: var(--muted); }
+.rf-grey-dark { color: #6e6e76; }
+.rf-eyebrow { margin: 0 0 18px; font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1875rem); font-weight: 600; letter-spacing: -0.01em; color: var(--blue); }
+.rf-eyebrow--dark { color: #7b7bff; }
+.rf-dark .rf-h2, .rf-dark .rf-statement { color: var(--on-night); }
+.rf-gap-sm { margin-top: clamp(40px, 5vw, 64px); }
+.rf-small { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; color: var(--muted); max-width: 34rem; }
+.rf-dark .rf-status { color: var(--on-night); }
+.rf-sec--grow { padding-bottom: 0; }
+
+/* Local navigation (apple.com product pages) */
+.rf-local { position: sticky; top: var(--nav-h); z-index: 40; background: rgb(255 255 255 / 0.84); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); border-bottom: 1px solid var(--line); }
+.rf-local__in { display: flex; align-items: center; gap: 24px; min-height: 52px; }
+.rf-local__title { margin: 0 auto 0 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; }
+.rf-local ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; }
+.rf-local a { font-size: 0.8125rem; color: var(--ink-2); text-decoration: none; }
+.rf-local a:hover { color: var(--blue); }
+@media (max-width: 799px) {
+  .rf-local__in { overflow-x: auto; scrollbar-width: none; }
+  .rf-local__in::-webkit-scrollbar { display: none; }
+  .rf-local ul { flex-wrap: nowrap; }
+  .rf-local li { white-space: nowrap; }
+}
+
+/* A rounded panel holding a dot visual */
+.rf-panel { position: relative; height: clamp(280px, 30vw, 420px); }
+
+/* Numbered columns on light grounds */
+.rf-cols--light li { border-top-color: var(--line); }
+.rf-cols--light h3 { color: var(--ink); }
+.rf-cols--light p { color: var(--ink-2); }
+.rf-num { display: block; margin-bottom: 14px; font-size: 0.875rem; font-weight: 600; color: var(--blue); font-variant-numeric: tabular-nums; }
+.rf-dark .rf-num { color: #7b7bff; }
+
+/* What young people are told, and the answer */
+.rf-reframes { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; }
+.rf-reframes li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; align-items: baseline; padding: clamp(22px, 2.6vw, 34px) 0; border-top: 1px solid rgb(255 255 255 / 0.14); }
+.rf-reframes s { font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem); color: #6e6e76; text-decoration-thickness: 1.5px; text-decoration-color: rgb(255 255 255 / 0.4); }
+.rf-reframes b { font-size: clamp(2rem, 1rem + 3.2vw, 4.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--on-night); }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rf-reframes b { animation: rf-lit-dark linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
+  }
+}
+@keyframes rf-lit-dark { from { color: #3a3a42; } to { color: var(--on-night); } }
+@media (max-width: 699px) { .rf-reframes li { grid-template-columns: 1fr; gap: 8px; } }
+
+/* Split variations */
+.rf-split--flip > :first-child { order: 2; }
+.rf-pic--narrow { max-width: 30rem; justify-self: center; width: 100%; }
+@media (max-width: 959px) { .rf-split--flip > :first-child { order: 0; } }
+.rf-pull { margin: 36px 0 0; padding-left: 22px; border-left: 3px solid var(--blue); font-size: clamp(1.375rem, 1rem + 1vw, 2rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; color: var(--ink); max-width: 30rem; }
+
+/* For / Against across a photograph */
+.rf-versus::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0) 30%, rgb(0 0 0 / 0) 70%, rgb(0 0 0 / 0.5)); pointer-events: none; }
+.rf-versus__for, .rf-versus__against { position: absolute; z-index: 1; bottom: clamp(20px, 3vw, 44px); font-size: clamp(2.25rem, 1rem + 4vw, 5.5rem); font-weight: 600; letter-spacing: -0.05em; line-height: 1; color: #fff; }
+.rf-versus__for { left: clamp(20px, 3vw, 48px); }
+.rf-versus__against { right: clamp(20px, 3vw, 48px); }
+
+/* Tiles: four plain white tiles on paper */
+.rf-tiles--four .rf-tile { grid-column: span 3; min-height: 200px; }
+.rf-tiles--four { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.rf-tile--white { background: var(--white); }
+.rf-tiles--four .rf-tile h3 { padding-top: 32px; font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem); }
+@media (max-width: 959px) { .rf-tiles--four .rf-tile { grid-column: span 6; } }
+@media (max-width: 599px) { .rf-tiles--four .rf-tile { grid-column: 1 / -1; } }
+.rf-more--light { color: var(--blue); }
+.rf-note { margin: clamp(40px, 5vw, 64px) auto 0; max-width: 44rem; text-align: center; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+.rf-tiles--four .rf-tile.rf-tile { grid-column: span 3; min-height: 200px; }
+.rf-tiles--four .rf-tile.rf-tile h3 { font-size: clamp(1.375rem, 1.1rem + 0.7vw, 1.75rem); }
+@media (max-width: 959px) { .rf-tiles--four .rf-tile.rf-tile { grid-column: span 6; } }
+@media (max-width: 599px) { .rf-tiles--four .rf-tile.rf-tile { grid-column: 1 / -1; min-height: 0; } }
+
+/* ---------- Community, second refinement ---------- */
+/* Sticky story: the photograph holds while the steps scroll */
+.rf-story { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); }
+.rf-story__media { position: sticky; top: calc(var(--nav-h) + 6svh); height: calc(88svh - var(--nav-h)); max-height: 760px; border-radius: 24px; overflow: hidden; background: var(--paper); }
+.rf-story__frame { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.8s var(--ease), transform 1.4s var(--ease); }
+.rf-story__frame.is-on { opacity: 1; transform: none; }
+.rf-story__frame picture, .rf-story__frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.rf-story__dots { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1; list-style: none; margin: 0; padding: 8px 12px; display: flex; gap: 8px; border-radius: 999px; background: rgb(0 0 0 / 0.32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.rf-story__dots li { width: 7px; height: 7px; border-radius: 999px; background: rgb(255 255 255 / 0.5); transition: width 0.4s var(--ease), background 0.4s; }
+.rf-story__dots li.is-on { width: 22px; background: #fff; }
+.rf-story__steps { list-style: none; margin: 0; padding: 0; }
+.rf-story__step { min-height: calc(70svh - var(--nav-h)); display: flex; flex-direction: column; justify-content: center; padding-block: 24px; opacity: 0.28; transition: opacity 0.5s var(--ease); }
+.rf-story__step:first-child { min-height: calc(55svh - var(--nav-h)); justify-content: flex-start; padding-top: 8svh; }
+.rf-story__step.is-on { opacity: 1; }
+.rf-story__step h3 { margin: 0; font-size: clamp(2rem, 1rem + 2.6vw, 3.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; text-wrap: balance; }
+.rf-story__step p { margin: 18px 0 0; max-width: 26rem; font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); line-height: 1.45; color: var(--ink-2); }
+.rf-story__inline { display: none; }
+@media (max-width: 959px) {
+  .rf-story { grid-template-columns: 1fr; gap: 0; }
+  .rf-story__media { display: none; }
+  .rf-story__step, .rf-story__step:first-child { min-height: 0; opacity: 1; padding: 0 0 56px; justify-content: flex-start; }
+  .rf-story__inline { display: block; margin-bottom: 24px; }
+}
+
+/* The network */
+.rf-net { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
+.rf-net .rf-h2 { font-size: clamp(2.5rem, 1.2rem + 3.8vw, 5rem); }
+.rf-net .rf-h2 span { color: var(--blue); }
+.rf-net__dots { height: clamp(360px, 40vw, 600px); }
+.rf-actions--left { justify-content: flex-start; margin-top: 28px; }
+@media (max-width: 959px) { .rf-net { grid-template-columns: 1fr; } .rf-net__dots { height: 380px; } }
+
+/* The rail */
+.rf-rail { margin-top: clamp(40px, 5vw, 72px); }
+.rf-rail__track { list-style: none; margin: 0; padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2)); display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); scrollbar-width: none; }
+.rf-rail__track::-webkit-scrollbar { display: none; }
+.rf-rail__card { position: relative; flex: 0 0 clamp(280px, 34vw, 500px); aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; scroll-snap-align: start; background: var(--ink); }
+.rf-rail__card picture, .rf-rail__card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.rf-rail__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 45%); }
+.rf-rail__card p { position: absolute; z-index: 1; left: clamp(22px, 2.4vw, 32px); right: clamp(22px, 2.4vw, 32px); bottom: clamp(22px, 2.4vw, 32px); margin: 0; color: #fff; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.375rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
+.rf-rail__nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.rf-rail__btn { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e3e3e8; color: var(--ink); font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background 0.2s; }
+.rf-rail__btn:hover { background: #d2d2d8; }
+.rf-sec:has(.rf-rail) { padding-bottom: clamp(88px, 11vw, 168px); }
+
+/* Events on paper: the plain tiles turn white */
+.rf-on .rf-tile:not(.rf-tile--photo) { background: var(--white); }
+.rf-on .rf-tile__meta { background: var(--paper); }
+
+/* ---------- Community without scroll effects (Alex 2026-12-13: "never any scrolls in community") ---------- */
+.rf-story--timed { align-items: center; }
+.rf-story--timed .rf-story__media { position: relative; top: auto; height: auto; aspect-ratio: 4 / 5; max-height: 720px; }
+.rf-story--timed .rf-story__step, .rf-story--timed .rf-story__step:first-child { position: relative; min-height: 0; padding: 26px 0 26px 28px; justify-content: flex-start; opacity: 0.32; border-left: 2px solid rgb(11 11 16 / 0.1); }
+.rf-story--timed .rf-story__step.is-on { opacity: 1; }
+.rf-story--timed .rf-story__step h3 { font-size: clamp(1.75rem, 1rem + 1.6vw, 2.75rem); }
+.rf-story--timed .rf-story__step p { margin-top: 10px; font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); }
+.rf-story__pick { position: absolute; inset: 0; z-index: 1; width: 100%; border: 0; background: none; cursor: pointer; }
+.rf-story__pick:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; border-radius: 6px; }
+.rf-story__bar { position: absolute; left: -2px; top: 0; width: 2px; height: 0; background: var(--blue); }
+.rf-story__step.is-on .rf-story__bar { animation: rf-bar 5s linear forwards; }
+@keyframes rf-bar { to { height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .rf-story__step.is-on .rf-story__bar { animation: none; height: 100%; } }
+@media (max-width: 959px) {
+  .rf-story--timed .rf-story__step, .rf-story--timed .rf-story__step:first-child { opacity: 1; padding: 0 0 56px; border: 0; }
+  .rf-story__pick, .rf-story__bar { display: none; }
+}
+/* the lines: no scroll timeline, lit one at a time by the page's timer */
+.rf-beyond--timed .rf-beyond__lines span { animation: none !important; color: #c7c7cf; transition: color 0.9s var(--ease); }
+.rf-beyond--timed .rf-beyond__lines span.is-lit { color: var(--ink); }
+/* the photographs: a plain grid, nothing slides */
+.rf-rail .rf-rail__track { padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
+.rf-rail .rf-rail__card { flex: none; }
+@media (max-width: 959px) { .rf-rail .rf-rail__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .rf-rail__card p { font-size: 1.125rem; } }
+.rf-story--timed .rf-story__media { aspect-ratio: 1 / 1; max-height: min(600px, calc(100svh - var(--nav-h) - 80px)); width: 100%; justify-self: center; }
+.rf-rail .rf-rail__card p { font-size: clamp(1.125rem, 0.8rem + 0.85vw, 1.75rem); }
+@media (max-width: 959px) { .rf-rail .rf-rail__card p { font-size: 1rem; left: 14px; right: 14px; bottom: 14px; letter-spacing: -0.02em; } }
+/* nothing to click (Alex: "people wont realise its a click"): every way reads at full strength; the blue line just marks the photo on show */
+.rf-story--timed .rf-story__step, .rf-story--timed .rf-story__step:first-child { opacity: 1; }
+.rf-story--timed .rf-story__step .rf-num { color: var(--muted); transition: color 0.4s; }
+.rf-story--timed .rf-story__step.is-on .rf-num { color: var(--blue); }
+/* Community's four ways: a plain grid on every screen, no sideways rail */
+@media (max-width: 1099px) { .rf-cards--still { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 14px; overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none; } .rf-cards--still .rf-card { width: auto; flex: none; } }
+/* a shorter section: just the three lines (Alex 2026-12-13) */
+.rf-sec--tight { padding-block: clamp(64px, 7vw, 104px); }
+/* the network title in the "Beyond" lines' type (Alex 2026-12-13) */
+.rf-net__title { margin: 0 0 28px; font-size: clamp(3rem, 1rem + 5.2vw, 6.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; color: var(--ink); text-wrap: balance; }
+/* every events tile is a photo tile, all the same height so the rows line up (Alex 2026-12-13) */
+.rf-on .rf-tile--photo { min-height: clamp(340px, 30vw, 440px) !important; }
+.rf-on .rf-tile--photo h3 { font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem) !important; }
+.rf-sm-visual { display: flex; align-items: center; justify-content: center; }
+/* Community: less white under the four ways, so it does not read as a double gap before the grey "Beyond" band */
+.rf-sec--short-end { padding-bottom: clamp(48px, 5vw, 72px); }
+
+/* ---------- Community coherence pass (Alex 2026-12-13: "audit it all and bring it into even more coherent") ----------
+   One rule for headings: centred statement over a centred section (Come together, Life is richer, Something always on,
+   Free, open and yours); a smaller h2 beside a picture (SimplyMeet). One gap between a heading and what it introduces.
+   One gutter between pictures that sit together. */
+.rf-net__title { font-size: clamp(2.75rem, 1.2rem + 5.6vw, 6.25rem); letter-spacing: -0.045em; }
+.rf-cards--still, .rf-on .rf-tiles { margin-top: clamp(48px, 6vw, 88px); }
+.rf-cards--still { gap: 40px 24px; }
+.rf-on .rf-tiles { gap: 24px; }
+.rf-rail { margin-top: 24px; }
+.rf-rail .rf-rail__track { gap: 24px; }
+@media (max-width: 959px) { .rf-rail { margin-top: 12px; } .rf-rail .rf-rail__track { gap: 12px; } .rf-cards--still { gap: 32px 12px; } .rf-on .rf-tiles { gap: 12px; } }
+
+/* ---------- Compact Community (Alex 2026-12-13: "try one with less white space. a more compact version") ---------- */
+.rf-compact .rf-sec { padding-block: clamp(56px, 6.5vw, 104px); }
+.rf-compact .rf-sec--short-end { padding-bottom: clamp(36px, 3.5vw, 52px); }
+.rf-compact .rf-statement, .rf-compact .rf-net__title { font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem); }
+.rf-compact .rf-lead { margin-top: 18px; }
+.rf-compact .rf-cards--still, .rf-compact .rf-on .rf-tiles, .rf-compact .rf-gap { margin-top: clamp(32px, 3.5vw, 52px); }
+.rf-compact .rf-cards--still { row-gap: 28px; }
+.rf-compact .rf-card h3 { margin-top: 16px; }
+.rf-compact .rf-pic--wide { aspect-ratio: 21 / 9; }
+.rf-compact .rf-rail__card { aspect-ratio: 1 / 1; }
+.rf-compact .rf-on .rf-tile--photo { min-height: clamp(280px, 24vw, 360px) !important; }
+.rf-compact .rf-net__dots { height: clamp(320px, 32vw, 480px); }
+.rf-compact .rf-connie__pic { max-width: 22rem; }
+.rf-compact .rf-connie, .rf-compact .rf-split { gap: clamp(40px, 5vw, 80px); }
+.rf-compact .smv { max-width: 440px; }
+.rf-compact .rf-cols { margin-top: clamp(44px, 5vw, 72px); }
+.rf-compact .rf-actions { margin-top: 28px; }
+/* the mix (Alex: "beyond institutions keep as wide and simple but other areas make compact"): the Beyond band keeps its own
+   space and full-size lines; every other section is compact */
+.rf-compact .rf-sec.rf-beyond { padding-block: clamp(80px, 8vw, 128px); }
+/* a second, quieter paragraph under a lead (Alex 2026-12-13: "just needs more text paragraphs in places") */
+.rf-body { margin: 16px 0 0; max-width: 34rem; font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.1875rem); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.rf-body--center { margin-inline: auto; }
+.rf-dark .rf-body { color: var(--on-night-2); }
+.rf-split .rf-body + .rf-status, .rf-net__words .rf-body + .rf-actions { margin-top: 24px; }
+/* Community: the Project 2030 "Generations" film beside its words (2026-12-13) */
+.rf-gen { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(40px, 5vw, 88px); align-items: center; }
+.rf-gen__title { margin: 0; font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; color: var(--on-night); text-wrap: balance; }
+.rf-gen .rf-lead { text-align: left; margin: 20px 0 0; max-width: 34rem; }
+.rf-gen .rf-more { display: inline-block; margin-top: 24px; }
+.rf-gen__film { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; border-radius: 24px; overflow: hidden; background: #111; }
+.rf-gen__film .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rf-gen__film .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+@media (max-width: 859px) { .rf-gen { grid-template-columns: 1fr; } .rf-gen__film { justify-self: stretch; max-height: none; } }

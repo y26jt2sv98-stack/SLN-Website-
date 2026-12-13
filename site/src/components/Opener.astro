@@ -1,0 +1,57 @@
+---
+// The standard page opening (Alex 2026-12-13: "that community opener is the standard for the other openers,
+// alongside the opener for the home page"): one photograph or film edge to edge, one line centred, an optional
+// supporting sentence, two buttons.
+import { Picture } from 'astro:assets';
+import { img } from '../data/img';
+interface Action { label: string; href: string }
+interface Props {
+  id: string;
+  title: string;            // may hold <br />
+  line?: string;
+  actions: Action[];
+  photo?: ImageMetadata;
+  alt?: string;
+  position?: string;        // object-position for the photo
+  film?: { src: string; poster: string; label: string };
+  typed?: boolean;          // type the heading out, as on Technology
+  high?: boolean;           // set the words in the upper part of the frame, clear of a face below
+}
+const { id, title, line, actions, photo, alt = '', position = '50% 50%', film, typed = false, high = false } = Astro.props;
+---
+<section class="op" aria-labelledby={id}>
+  {photo && <Picture src={photo} {...img} quality={80} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />}
+  {film && (
+    <div class="film op__film">
+      <video class="film__video" src={film.src} poster={film.poster} muted loop playsinline preload="metadata" aria-label={film.label}></video>
+      <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
+    </div>
+  )}
+  <div class={`wrap op__in${high ? ' op__in--high' : ''}`} data-reveal>
+    <h1 id={id} class="op__title" data-type={typed ? '' : undefined} set:html={title} />
+    {line && <p class="op__line">{line}</p>}
+    <div class="op__actions">
+      {actions.map((a, i) => <a class={`btn btn--lg ${i === 0 ? 'btn--white' : 'btn--outline'}`} href={a.href}>{a.label}</a>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .op { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1100px; overflow: hidden; color: #fff; background: #000; }
+  .op > :global(picture), .op > :global(picture) :global(img), .op__film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: none !important; }
+  .op__film { border-radius: 0; z-index: 0; }
+  .op__film :global(video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .op__film :global(.film__sound) { position: absolute; right: 18px; bottom: 18px; z-index: 3; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .op::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.34); pointer-events: none; }
+  .op__in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
+  .op__in > * { pointer-events: auto; }
+  .op__in--high { justify-content: flex-start; padding-top: clamp(40px, 9vh, 120px); }
+  .op__title { font-size: clamp(3rem, min(8vw, 13vh), 8.5rem); letter-spacing: -0.04em; line-height: 1.04; max-width: 14ch; color: #fff; }
+  .op__line { margin-top: clamp(16px, 2.8vh, 28px); max-width: 42ch; font-size: clamp(1.0625rem, min(1.5vw, 2.6vh), 1.375rem); line-height: 1.45; color: rgba(255,255,255,0.9); }
+  .op__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: clamp(28px, 4.5vh, 48px); }
+  @media (max-width: 699px) {
+    .op { height: 80svh; }
+    .op__title { font-size: min(13vw, 3.5rem); }
+    .op__actions { flex-direction: column; align-items: center; }
+  }
+</style>

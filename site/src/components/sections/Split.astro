@@ -1,0 +1,50 @@
+---
+// Photo and words side by side (system §G): editorial, no card. Extra content can go in the default slot.
+import { Picture } from 'astro:assets';
+import { img } from '../../data/img';
+interface Props {
+  id: string;
+  photo: ImageMetadata;
+  alt: string;
+  title: string;
+  cont?: string;                 // grey continuation (.t-two)
+  text?: string;
+  note?: string;                 // one short line under the text
+  action?: { label: string; href: string };
+  side?: 'left' | 'right';       // which side the photo takes
+  ratio?: string;                // CSS aspect-ratio of the photo, e.g. '4 / 5'
+  position?: string;
+  ground?: 'white' | 'paper' | 'night';
+}
+const { id, photo, alt, title, cont, text, note, action, side = 'left', ratio = '4 / 5', position = '50% 50%', ground = 'white' } = Astro.props;
+---
+<section class:list={['sp', `sp--${side}`, `g-${ground}`, { night: ground === 'night' }]} data-ground={ground} data-section="split" aria-labelledby={id}>
+  <div class="wrap sp__grid">
+    <div class="sp__media" style={`aspect-ratio:${ratio}`} data-reveal>
+      <Picture src={photo} {...img} quality={80} widths={[600, 1000, 1500]} sizes="(min-width: 900px) 50vw, 100vw" alt={alt} style={`object-position:${position}`} />
+    </div>
+    <div class="sp__text" data-reveal>
+      <h2 id={id} class:list={['t-h2', { 't-two': cont }]}>{title}{cont && <> <span>{cont}</span></>}</h2>
+      {text && <p class="t-lead sp__lead">{text}</p>}
+      <slot />
+      {note && <p class="t-meta sp__note">{note}</p>}
+      {action && <a class="btn btn--lg sp__btn" href={action.href}>{action.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sp { padding-block: var(--sec); }
+  .sp__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 112px); align-items: center; }
+  .sp--right .sp__media { order: 2; }
+  .sp__media { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper); max-height: calc(100svh - var(--nav-h) - 64px); width: 100%; }
+  .sp__media :global(picture), .sp__media :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .sp__lead { margin-top: clamp(20px, 3vh, 32px); max-width: 36ch; }
+  .sp__note { margin-top: clamp(16px, 2.4vh, 24px); }
+  .sp__btn { margin-top: clamp(28px, 4vh, 40px); }
+  @media (max-width: 899px) {
+    .sp__grid { grid-template-columns: 1fr; }
+    .sp--right .sp__media { order: 0; }
+    .sp__media { max-height: none; }
+  }
+</style>

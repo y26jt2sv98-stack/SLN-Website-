@@ -1,0 +1,28 @@
+---
+// 404: the line is the live site's own (pages/404.html). The Worker serves this for any missing address.
+import Base from '../layouts/Base.astro';
+import { primaryNav } from '../data/site';
+---
+<Base title="Page not found | Student Leadership Network" description="This page doesn’t exist." noindex>
+  <section class="nf g-paper">
+    <div class="wrap nf__in">
+      <p class="nf__code">404</p>
+      <h1 class="nf__title">This page doesn’t exist.</h1>
+      <p class="nf__line">It may have moved when we rebuilt the site. Try one of these instead.</p>
+      <div class="nf__actions"><a class="btn btn--lg" href="/">Go to the home page</a><a class="btn btn--lg btn--black" href="/get-involved">Get involved</a></div>
+      <ul role="list" class="nf__links">{primaryNav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}</ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 100svh; display: grid; align-items: center; padding-block: calc(var(--nav-h, 68px) + 48px) 72px; text-align: center; }
+  .nf__in { display: grid; justify-items: center; }
+  .nf__code { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--blue); }
+  .nf__title { margin: 8px 0 0; font-size: clamp(2.5rem, 1.5rem + 3.4vw, 4.5rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1.02; }
+  .nf__line { margin: 16px 0 0; font-size: 1.1875rem; color: var(--ink-2); }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 28px; }
+  .nf__links { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; }
+  .nf__links a { color: var(--ink-2); text-decoration: none; }
+  .nf__links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+</style>

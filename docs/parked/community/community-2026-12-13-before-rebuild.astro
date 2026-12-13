@@ -1,0 +1,445 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { img } from '../data/img';
+import { getImage } from 'astro:assets';
+
+// Stills from Mixkit Stock Video Free clips (licence and sources: ~/sln-promo/CREDITS.md).
+// Earth from orbit: NASA (public domain), from the Project 2030 work (registers D71).
+import earthImg from '../assets/photos/earth-day-2800.webp';
+// Opening still: Pexels video 7884798 (Pexels licence; ~/sln-promo/CREDITS.md).
+import pier from '../assets/photos/community/pier.webp';
+// Mixkit Stock Video Free: two-friends-looking-at-the-cell-phone-in-a-coffee-43266 (~/sln-promo/CREDITS.md).
+import friends from '../assets/photos/community/friends.webp';
+import crowd from '../assets/photos/community/crowd.webp';
+// SimplyMeet sample people (Unsplash portraits, as on simplymeet.uk).
+import amelia from '../assets/photos/simplymeet/amelia-carter.webp';
+import tunde from '../assets/photos/simplymeet/tunde-adeyemi.webp';
+import margaret from '../assets/photos/simplymeet/margaret-oconnell.webp';
+import imani from '../assets/photos/simplymeet/imani-clarke.webp';
+import hannah from '../assets/photos/simplymeet/hannah-lindqvist.webp';
+import nadia from '../assets/photos/simplymeet/nadia-rahman.webp';
+
+
+// Brief 01: the four ways to come together.
+const ways = [
+  { title: 'People and connections', text: 'Young people who share your interests, in your city and around the world.' },
+  { title: 'Local gatherings', text: 'Meetups and socials run by your branch, close to home.' },
+  { title: 'International connections', text: 'Friends and collaborators in other branches and other countries.' },
+  { title: 'Events, online and in person', text: 'From networking evenings to the online global meeting.' },
+  { title: 'Opportunities and learning', text: 'Openings, skills and practical experience shared across the network.' },
+  { title: 'Collaboration', text: 'People to build with, from a single idea to a long-term project.' },
+];
+
+// Event formats from the live Community page (formats run by branches are on the Branches page).
+const events = [
+  { title: 'Branch meetups', text: 'Socials and sessions run by your local branch.', where: 'Local' },
+  { title: 'Networking evenings', text: 'Meet young leaders and the people who back them.', where: 'In person' },
+  { title: 'Global meeting', text: 'An online working session on how SLN is built. Open to anyone.', where: 'Online' },
+  { title: 'Flagship events', text: 'SLN’s biggest events, each run with a partner organisation.', where: 'In person' },
+  { title: 'Partner events', text: 'Events from other organisers for young people, listed alongside ours.', where: 'Listing' },
+];
+
+// SimplyMeet visual, rebuilt from simplymeet.uk's opening graphic: people and the common ground between them.
+const nodes = [
+  { src: amelia, x: 25, y: 25, d: 25 },
+  { src: tunde, x: 75, y: 63, d: 25 },
+  { src: margaret, x: 76, y: 15, d: 19 },
+  { src: imani, x: 22, y: 77, d: 21 },
+  { src: hannah, x: 48, y: 90, d: 14 },
+];
+const links = ['M25 25 C 42 48, 54 44, 75 63', 'M25 25 C 44 12, 58 12, 76 15', 'M22 77 C 30 88, 38 92, 48 90'];
+const pills = [
+  { x: 50, y: 44, t: 'Looking for each other', delay: 0 },
+  { x: 51, y: 12, t: 'Education', delay: 1.5 },
+  { x: 32, y: 93, t: 'Craft and art', delay: 3 },
+];
+const tundeSmall = await getImage({ src: tunde, width: 80, format: 'webp' });
+const nadiaSmall = await getImage({ src: nadia, width: 80, format: 'webp' });
+// Brief 02: Community is one of SLN's three pillars; it brings people together and strengthens their collective capabilities.
+const pillarsTrio = [
+  { name: 'Branches', aim: 'Impact', text: 'Young people leading projects that serve their communities.', href: '/branches' },
+  { name: 'Community', aim: 'Belonging', text: 'Meaningful relationships, shared experiences and a real sense of belonging.', here: true },
+  { name: 'Advocacy', aim: 'Culture', text: 'Changing how society understands and encourages youth leadership.', href: '/advocacy' },
+];
+const perks = [
+  { title: 'Your local branch', text: 'Join the branch where you live and take part in what it runs.' },
+  { title: 'SimplyMeet', text: 'Find and meet other members. Opens to members in January 2027.' },
+  { title: 'Events and opportunities', text: 'Invitations to meetups, flagship events and openings across the network.' },
+];
+import connieImg from '../assets/photos/leaders/connie-kemmish.webp';
+import Message from '../components/Message.astro';
+// Words for Connie Kemmish (Alex, 2026-12-12: "in Community add a message from Connie Kemmish").
+// Words supplied by Alex, 2026-12-12, verbatim.
+const connieWords = [
+  "I believe one of the greatest things we can give young people is the opportunity to find one another. There is enormous value in bringing together people whose lives, experiences and ambitions might otherwise never intersect.",
+  "We are building a community that extends beyond our projects, positions and geographical boundaries. Somewhere young people can form genuine friendships, discover new perspectives, share ideas and support one another in whatever they aspire to achieve.",
+  "SLN is as much about the relationships we build as it is about the change we create. My ambition is for every young person who becomes part of this community to feel that they belong to something meaningful, and that they have something meaningful to contribute.",
+];
+---
+<Base
+  title="Community | Student Leadership Network"
+  description="A community beyond your own. SLN brings young people together beyond the boundaries of institutions, interests and geography, online through SimplyMeet and in person."
+>
+  <div class="sub">
+
+  <!-- 1. Opening: one line on the Earth from orbit, where no borders show (Alex 2026-12-12: "make a community without borders the opener") -->
+  <section class="c-earth" aria-labelledby="c-title">
+    <Picture src={earthImg} {...img} quality={85} widths={[1200, 1800, 2600]} sizes="100vw" alt="The Earth from orbit: cloud over the ocean and the curve of the horizon." loading="eager" fetchpriority="high" />
+    <div class="wrap c-earth__in" data-reveal>
+      <h1 id="c-title" class="c-earth__title">A community without borders.</h1>
+      <div class="c-actions c-actions--center c-earth__actions"><a class="btn btn--lg btn--white" href="/get-involved">Become a member</a><a class="btn btn--lg btn--outline" href="#what">What it is</a></div>
+    </div>
+  </section>
+
+  <!-- 2. Panel: what SLN Community is (three pillars, Community at the centre) -->
+  <section class="c-split" id="what" aria-labelledby="c-why-title">
+    <div class="wrap c-split__grid">
+      <div class="c-panel" data-reveal role="img" aria-label="SLN's mission on a printed page, with its three aims. The second, to build genuine communities, is highlighted.">
+        <div class="c-doc" aria-hidden="true">
+          <div class="c-doc__head"><img src="/brand/sln-logo.svg" alt="" width="102" height="45" /><span>Our mission</span></div>
+          <ol class="c-doc__aims">
+            <li><span>01</span>Engage young people in meaningful community action.</li>
+            <li class="is-here"><span>02</span><mark>Build genuine communities.</mark></li>
+            <li><span>03</span>Change the culture surrounding youth leadership.</li>
+          </ol>
+          <p class="c-doc__foot">Student Leadership Network</p>
+        </div>
+      </div>
+      <div class="c-copy" data-reveal>
+        <p class="c-label">What SLN Community is</p>
+        <h2 id="c-why-title" class="c-h2">A mission <span class="c-grey">of its own.</span></h2>
+        <p class="c-copy__line">Part of SLN’s mission is to build genuine communities. SLN Community brings young people together, so they can find each other, learn from each other and do more together. It sits alongside Branches and Advocacy, and makes both stronger.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2b. A message from Connie Kemmish -->
+  <Message id="c-msg" theme="light" photo={connieImg} name="Connie Kemmish" role="Chief of Staff & Head of Community" label="A message from our Head of Community" words={connieWords} />
+
+  <!-- 3. Full photo: life is richer -->
+  <section class="c-full c-full--left" aria-labelledby="c-share-title">
+    <Picture src={friends} {...img} widths={[1200, 1920]} sizes="100vw" alt="Two young friends laughing together over a phone in a café." />
+    <div class="wrap c-full__in" data-reveal>
+      <h2 id="c-share-title" class="c-full__title">Life is richer when we share it.</h2>
+      <p class="c-full__line">New friendships, unexpected opportunities, different perspectives and experiences we would never have discovered alone.</p>
+    </div>
+  </section>
+
+  <!-- 4. Panel: more ways to come together (events card) -->
+  <section class="c-split c-split--flip" aria-labelledby="c-ways-title">
+    <div class="wrap c-split__grid">
+      <div class="c-panel c-panel--grow" data-reveal aria-hidden="true">
+        <div class="c-ev">
+          <p class="c-ev__head"><span class="c-ev__dot"></span>Ways to come together</p>
+          <ul role="list">
+            {events.map((e) => <li><div><b>{e.title}</b><span>{e.text}</span></div><em>{e.where}</em></li>)}
+          </ul>
+        </div>
+      </div>
+      <div class="c-copy" data-reveal>
+        <p class="c-label">Events and more</p>
+        <h2 id="c-ways-title" class="c-h2">More ways to <span class="c-grey">come together.</span></h2>
+        <p class="c-copy__line">Meet people who share your interests, close to home and in other countries. Come to events online and in person, find opportunities to learn, and people to build something with. Take part as much or as little as you like.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Full photo: the brief's community line over the pier (moved from the opening) -->
+  <section class="c-full c-full--top" aria-labelledby="c-beyond-title">
+    <Picture src={pier} {...img} widths={[1200, 1920, 2560]} sizes="100vw" alt="A group of young friends walking together along a wooden pier by a harbour." />
+    <div class="wrap c-full__in" data-reveal>
+      <h2 id="c-beyond-title" class="c-full__title">A community beyond your own.</h2>
+      <p class="c-full__line">Bringing young people together beyond the boundaries of institutions, interests and geography.</p>
+      <div class="c-actions c-actions--center"><a class="btn btn--lg btn--white" href="/get-involved">Become a member</a></div>
+    </div>
+  </section>
+
+  <!-- 6. Panel: SimplyMeet (visual language from simplymeet.uk) -->
+  <section class="c-split" aria-labelledby="c-sm-title">
+    <div class="wrap c-split__grid">
+      <div class="c-panel c-panel--sm" data-reveal role="img" aria-label="People on SimplyMeet, with lines showing the interests they have in common, and an introduction from one member to another.">
+        <div class="c-con">
+          <svg class="c-con__links" viewBox="0 0 100 100" aria-hidden="true">
+            <defs><linearGradient id="c-link" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#95B2FA" /><stop offset="1" stop-color="#4361E6" /></linearGradient></defs>
+            {links.map((d) => <path d={d} fill="none" stroke="url(#c-link)" stroke-width="0.55" stroke-linecap="round" />)}
+          </svg>
+          {nodes.map((n) => (
+            <div class="c-con__node" style={`left:${n.x}%;top:${n.y}%;width:${n.d}%`} aria-hidden="true">
+              <Picture src={n.src} {...img} widths={[160, 320]} sizes="140px" alt="" />
+            </div>
+          ))}
+          {pills.map((p) => <span class="c-con__pill" style={`left:${p.x}%;top:${p.y}%;animation-delay:${p.delay}s`} aria-hidden="true">{p.t}</span>)}
+          <div class="c-con__card" aria-hidden="true">
+            <p class="c-con__who"><img src={tundeSmall.src} alt="" width="26" height="26" />Tunde is looking for</p>
+            <p class="c-con__want">Someone building an education startup</p>
+          </div>
+        </div>
+      </div>
+      <div class="c-copy" data-reveal>
+        <p class="c-sm__brand">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="sm-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#95B2FA" /><stop offset=".55" stop-color="#718EF2" /><stop offset="1" stop-color="#4361E6" /></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#sm-g)" /><g fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"><circle cx="23" cy="23" r="6.5" /><circle cx="41" cy="23" r="6.5" /><path d="M11 48c0-8.5 5-14 12-14s12 5.5 12 14" /><path d="M29 48c0-8.5 5-14 12-14s12 5.5 12 14" /></g></svg>
+          <span>Simply<span class="c-sm__violet">Meet</span></span>
+        </p>
+        <h2 id="c-sm-title" class="c-h2">All of the people. <span class="c-grey">None of the noise.</span></h2>
+        <p class="c-copy__line">SLN’s community lives on SimplyMeet, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
+        <p class="c-copy__note">Opens to members in January 2027.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Full photo: built around people -->
+  <section class="c-full" aria-labelledby="c-people-title">
+    <Picture src={crowd} {...img} widths={[1080]} sizes="100vw" alt="A crowd of young people at an event under blue light, cheering." />
+    <div class="wrap c-full__in" data-reveal>
+      <h2 id="c-people-title" class="c-full__title">Built around people.</h2>
+    </div>
+  </section>
+
+  <!-- 8. Panel: newsletter -->
+  <section class="c-split c-split--flip" aria-labelledby="c-news-title">
+    <div class="wrap c-split__grid">
+      <div class="c-panel" data-reveal aria-hidden="true">
+        <div class="c-mail">
+          <div class="c-mail__bar"><span></span><span></span><span></span></div>
+          <div class="c-mail__head"><p class="c-mail__from"><b>Student Leadership Network</b><span>The SLN newsletter</span></p></div>
+          <div class="c-mail__body">
+            <p class="c-mail__kicker">This issue</p>
+            <p class="c-mail__h">What’s happening across the network.</p>
+            <ol class="c-mail__toc">
+              <li><span>01</span>From the branches</li>
+              <li><span>02</span>Events near you</li>
+              <li><span>03</span>Opportunities</li>
+              <li><span>04</span>Project 2030</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+      <div class="c-copy" data-reveal>
+        <p class="c-label">The newsletter</p>
+        <h2 id="c-news-title" class="c-h2">Never miss <span class="c-grey">what’s on.</span></h2>
+        <p class="c-copy__line">News from the branches, events and opportunities from across the network, sent straight to your inbox. Free, and you can unsubscribe at any time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Membership: closing call to action -->
+  <section class="c-member" aria-labelledby="c-member-title">
+    <div class="wrap c-member__grid">
+      <div class="c-member__card" data-reveal aria-hidden="true">
+        <div class="c-card3d">
+          <div class="c-card">
+            <div class="c-card__top">
+              <img class="c-card__logo" src="/brand/sln-logo.svg" alt="" width="102" height="45" />
+              <span class="c-card__type">Member</span>
+            </div>
+            <div class="c-card__holder">
+              <p class="c-card__name">Your name</p>
+              <p class="c-card__meta"><span>Your local branch</span><span>Membership · Free</span></p>
+            </div>
+            <div class="c-card__stripe"></div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal>
+        <p class="c-label c-label--light">Membership</p>
+        <h2 id="c-member-title" class="c-h2 c-member__title">Free, open <span class="c-grey-dark">and yours.</span></h2>
+        <p class="c-member__line">Join your local branch, SimplyMeet and events across the network. No role, title or team needed.</p>
+        <div class="c-actions"><a class="btn btn--lg btn--white" href="/get-involved">Become a member</a><a class="btn btn--lg btn--outline" href="/branches">Find your branch</a></div>
+      </div>
+    </div>
+  </section>
+  </div>
+</Base>
+
+<style>
+  .c-grey { color: var(--muted); }
+  .c-label { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .c-h2 { font-size: clamp(2.5rem, min(4.6vw, 8.4vh), 5rem); letter-spacing: -0.05em; line-height: 1; }
+
+  /* Style A: object on a soft grey panel, beside a two-tone headline */
+  .c-split { background: #fff; padding-block: clamp(32px, 5.5vh, 80px); }
+  .c-split__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
+  .c-split--flip .c-split__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); }
+  .c-split--flip .c-panel { order: 2; }
+  .c-panel { position: relative; background: #f5f5f7; border-radius: 32px; overflow: hidden; height: min(calc(100svh - var(--nav-h) - 2 * clamp(32px, 5.5vh, 80px)), 760px); min-height: 400px; container-type: size; display: grid; place-items: center; }
+  .c-copy__line { margin-top: clamp(18px, 3vh, 30px); color: var(--ink-2); font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); line-height: 1.55; max-width: 40ch; }
+  .c-copy__note { margin-top: clamp(16px, 2.6vh, 24px); font-weight: 600; color: var(--blue); }
+  .c-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: clamp(24px, 4vh, 40px); }
+
+  /* Style B: full photo with one statement */
+  .c-full { position: relative; overflow: hidden; color: #fff; background: #000; min-height: clamp(520px, 80svh, 1000px); display: grid; }
+  .c-full > :global(picture), .c-full > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .c-full::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.42); }
+  .c-full__in { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-block: clamp(56px, 9vh, 120px); }
+  .c-full__title { font-size: clamp(2.75rem, min(6.6vw, 11vh), 7rem); letter-spacing: -0.055em; line-height: 0.98; max-width: 14ch; color: #fff; }
+  .c-full__line { margin-top: clamp(18px, 3vh, 30px); font-size: clamp(1.125rem, min(1.6vw, 2.8vh), 1.5rem); line-height: 1.42; max-width: 38ch; color: rgba(255,255,255,0.92); }
+
+  /* Opening */
+  .c-open { background: #fff; padding-block: clamp(28px, 5vh, 64px) clamp(20px, 3vh, 40px); display: flex; flex-direction: column; }
+  .c-open__text { text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .c-open__title { font-size: clamp(2.75rem, min(6vw, 9.4vh), 6.5rem); letter-spacing: -0.058em; line-height: 0.96; }
+  .c-open__line { margin-top: clamp(14px, 2.4vh, 24px); font-size: clamp(1.0625rem, min(1.4vw, 2.5vh), 1.375rem); line-height: 1.45; color: var(--ink-2); max-width: 46ch; }
+  .c-open__media { flex: 1; display: flex; margin-top: clamp(24px, 4.5vh, 56px); }
+  .c-open__img { flex: 1; border-radius: 28px; overflow: hidden; min-height: 260px; position: relative; }
+  .c-open__img :global(picture), .c-open__img :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+
+  /* What SLN Community is */
+  .c-label--light { color: #86868b; }
+  .c-why { background: #000; color: #fff; padding-block: clamp(44px, 8vh, 120px); scroll-margin-top: var(--nav-h); }
+  .c-why__title { font-size: clamp(1.875rem, min(3.4vw, 6vh), 3.75rem); letter-spacing: -0.045em; line-height: 1.08; color: #fff; max-width: 26ch; }
+  .c-why__soft { color: #86868b; }
+  .c-why__trio { list-style: none; margin: clamp(32px, 6vh, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(12px, 1.4vw, 20px); }
+  .c-why__p { border-radius: 22px; padding: clamp(20px, 3.4vh, 32px) clamp(20px, 2vw, 30px); background: #1d1d1f; }
+  .c-why__p.is-here { background: #fff; color: var(--ink); }
+  .c-why__aim { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #86868b; }
+  .c-why__p.is-here .c-why__aim { color: var(--blue); }
+  .c-why__p h3 { margin-top: 8px; font-size: clamp(1.5rem, min(2.2vw, 4vh), 2.25rem); letter-spacing: -0.045em; line-height: 1.05; color: #fff; }
+  .c-why__p.is-here h3 { color: var(--ink); }
+  .c-why__p h3 a { color: inherit; text-decoration: none; }
+  .c-why__p h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .c-why__text { margin-top: 10px; font-size: clamp(0.9375rem, 1.05vw, 1.0625rem); line-height: 1.5; color: #a1a1a6; }
+  .c-why__p.is-here .c-why__text { color: var(--ink-2); }
+  .c-why__foot { margin-top: clamp(20px, 3.4vh, 36px); font-size: clamp(1rem, 1.2vw, 1.1875rem); color: #a1a1a6; }
+
+  /* Editorial list */
+  .c-sec { padding-block: clamp(40px, 7vh, 104px); }
+  .c-list { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .c-list__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 4vw, 64px); }
+  .c-list__grid li { display: grid; grid-template-columns: clamp(56px, 5vw, 84px) 1fr; gap: 0 12px; padding: clamp(14px, 2.4vh, 26px) 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .c-list__n { grid-row: span 2; font-size: clamp(2rem, min(3.4vw, 6vh), 3.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+  .c-list__grid h3 { font-size: clamp(1.125rem, min(1.5vw, 2.8vh), 1.4375rem); letter-spacing: -0.03em; line-height: 1.15; }
+  .c-list__text { margin-top: 6px; color: var(--ink-2); font-size: clamp(0.9375rem, 1vw, 1.0625rem); line-height: 1.5; }
+
+  /* Membership close */
+  .c-member { background: #000; color: #fff; padding-block: clamp(48px, 9vh, 128px); }
+  .c-member__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 112px); align-items: center; }
+  .c-member__card { display: grid; place-items: center; container-type: inline-size; }
+  .c-member__title { color: #fff; }
+  .c-member__line { margin-top: clamp(18px, 3vh, 28px); color: #a1a1a6; font-size: clamp(1.0625rem, 1.3vw, 1.3125rem); line-height: 1.55; max-width: 38ch; }
+  .c-actions--center { justify-content: center; }
+
+  .c-label--onphoto { color: rgba(255,255,255,0.85); }
+  /* "without borders": one line on the Earth, as "Changing Lives Together" on the homepage */
+  .c-earth { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1100px; overflow: hidden; color: #fff; background: #000; }
+  .c-earth > :global(picture), .c-earth > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; filter: none !important; }
+  .c-earth::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.22); }
+  .c-earth__in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .c-earth__actions { margin-top: clamp(28px, 4.5vh, 48px); }
+  .c-earth__title { font-size: clamp(3rem, min(8vw, 13vh), 8.5rem); letter-spacing: -0.04em; line-height: 1.04; max-width: 13ch; color: #fff; }
+  @media (max-width: 699px) { .c-earth { height: 80svh; } }
+  .c-full--top::before { background: linear-gradient(180deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0) 75%); }
+  .c-full--top .c-full__in { justify-content: flex-start; padding-top: clamp(48px, 9vh, 120px); }
+  .c-full--top .c-full__title { max-width: 16ch; }
+  .c-full--left::before { background: linear-gradient(90deg, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.4) 42%, rgba(0,0,0,0) 70%); }
+  .c-full--left .c-full__in { align-items: flex-start; text-align: left; justify-content: flex-end; }
+  .c-full--left .c-full__title { max-width: 10ch; }
+  .c-full--left .c-full__line { max-width: 32ch; }
+
+  /* Mission page */
+  .c-doc { width: min(70cqw, 440px); aspect-ratio: 0.76; max-height: 88cqh; background: #fff; border-radius: 6px; box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 40px 70px -34px rgba(0,0,0,0.45); padding: clamp(22px, 7%, 40px); display: flex; flex-direction: column; rotate: -2deg; }
+  .c-doc__head { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: clamp(12px, 3cqh, 22px); border-bottom: 1px solid #ececf0; }
+  .c-doc__head img { width: 32%; height: auto; }
+  .c-doc__head span { font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #86868b; padding-top: 4px; }
+  .c-doc__aims { list-style: none; margin: auto 0; padding: 0; display: grid; gap: clamp(14px, 3.6cqh, 26px); }
+  .c-doc__aims li { display: grid; grid-template-columns: 2.4em 1fr; font-size: clamp(1rem, min(3.4cqw, 4.2cqh), 1.375rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.25; color: #b4b4ba; }
+  .c-doc__aims span { font-size: 0.75em; color: #c7c7cc; padding-top: 0.2em; }
+  .c-doc__aims li.is-here { color: #1d1d1f; }
+  .c-doc__aims li.is-here span { color: var(--blue); }
+  .c-doc__aims mark { background: linear-gradient(180deg, transparent 55%, rgba(31,31,232,0.22) 55%); color: inherit; padding: 0 2px; }
+  .c-doc__foot { font-size: 0.6875rem; color: #a1a1a6; border-top: 1px solid #ececf0; padding-top: 10px; }
+
+  /* Events card */
+  .c-ev { width: min(84cqw, 540px); background: #fff; border-radius: 20px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35); padding: clamp(18px, 4cqh, 30px) clamp(20px, 4cqw, 30px); rotate: 1.5deg; }
+  .c-ev__head { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .c-ev__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
+  .c-ev ul { list-style: none; margin: clamp(8px, 1.6cqh, 14px) 0 0; padding: 0; }
+  .c-ev li { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; padding: clamp(9px, 2.2cqh, 16px) 0; border-top: 1px solid #ececf0; }
+  .c-ev b { display: block; font-size: clamp(0.9375rem, min(2.8cqw, 3.4cqh), 1.1875rem); letter-spacing: -0.025em; }
+  .c-ev span { display: block; margin-top: 3px; font-size: clamp(0.8125rem, min(2.1cqw, 2.6cqh), 0.9375rem); line-height: 1.4; color: var(--ink-2); }
+  .c-ev em { flex: none; font-style: normal; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #eef0fd; color: var(--blue); }
+
+  /* Prints */
+  .c-print { position: absolute; width: 44cqw; aspect-ratio: 4 / 5; background: #fff; padding: 1.8cqw 1.8cqw 7cqw; border-radius: 6px; box-shadow: 0 30px 60px -28px rgba(0,0,0,0.45); }
+  .c-print :global(picture), .c-print :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+  .c-print--1 { left: 7cqw; top: 9cqh; rotate: -7deg; }
+  .c-print--2 { right: 6cqw; top: 6cqh; rotate: 5deg; }
+  .c-print--3 { left: 28cqw; bottom: 5cqh; rotate: -1.5deg; z-index: 1; width: 42cqw; }
+
+  .c-grey-dark { color: #86868b; }
+
+  /* Edge-to-edge split */
+  .c-half { display: grid; grid-template-columns: 1fr 1fr; background: #f5f5f7; }
+  .c-half__img { position: relative; min-height: 360px; }
+  .c-half__img :global(picture), .c-half__img :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+  .c-half__text { padding: clamp(40px, 7vh, 104px) clamp(28px, 5vw, 96px); align-self: center; max-width: 720px; }
+  .c-half__list { list-style: none; margin: clamp(24px, 4.5vh, 48px) 0 0; padding: 0; }
+  .c-half__list li { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; padding: clamp(12px, 2.2vh, 20px) 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .c-half__list b { display: block; font-size: clamp(1.0625rem, min(1.4vw, 2.6vh), 1.375rem); letter-spacing: -0.03em; }
+  .c-half__list span { display: block; margin-top: 4px; font-size: clamp(0.875rem, 0.95vw, 1rem); line-height: 1.45; color: var(--ink-2); }
+  .c-half__list em { flex: none; font-style: normal; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: #fff; color: var(--blue); }
+
+  /* SimplyMeet */
+  .c-sm__brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.375rem; letter-spacing: -0.03em; color: #17294f; margin-bottom: 18px; }
+  .c-sm__brand svg { width: 40px; height: 40px; }
+  .c-sm__violet { color: #4361e6; }
+  .c-panel--sm { background: linear-gradient(160deg, #f5f5f7, #edf1fe); }
+  .c-con { position: relative; width: 82cqmin; aspect-ratio: 1; }
+  .c-con__links { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .c-con__node { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 12px 30px -10px rgba(23,41,79,0.35); }
+  .c-con__node :global(picture), .c-con__node :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .c-con__pill { position: absolute; z-index: 1; transform: translate(-50%, -50%); white-space: nowrap; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid #e3e8f4; box-shadow: 0 8px 20px -10px rgba(23,41,79,0.3); font-size: clamp(11px, 2.2cqmin, 13px); font-weight: 600; color: #17294f; animation: c-drift 6s ease-in-out infinite; }
+  .c-con__card { position: absolute; right: 0; top: 80%; z-index: 1; width: 44%; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid #e3e8f4; box-shadow: 0 20px 40px -16px rgba(23,41,79,0.35); animation: c-drift 6s 2s ease-in-out infinite; }
+  .c-con__who { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: #17294f; }
+  .c-con__who img { border-radius: 50%; object-fit: cover; }
+  .c-con__want { margin-top: 6px; font-size: 13px; line-height: 1.4; color: #2c4070; }
+  @keyframes c-drift { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  @media (prefers-reduced-motion: reduce) { .c-con__pill, .c-con__card { animation: none; } }
+
+  /* Newsletter */
+  .c-mail { width: min(76cqw, 460px); background: #fff; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0,0,0,0.35); overflow: hidden; rotate: -2deg; }
+  .c-mail__bar { display: flex; gap: 6px; padding: 12px 14px; background: #f5f5f7; }
+  .c-mail__bar span { width: 10px; height: 10px; border-radius: 50%; background: #d2d2d7; }
+  .c-mail__head { padding: 16px 22px; border-bottom: 1px solid #ececf0; }
+  .c-mail__from b { display: block; font-size: 0.9375rem; }
+  .c-mail__from span { font-size: 0.8125rem; color: var(--muted); }
+  .c-mail__body { padding: clamp(16px, 4cqh, 28px) 22px clamp(18px, 4.5cqh, 32px); }
+  .c-mail__kicker { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); }
+  .c-mail__h { margin-top: 8px; font-size: clamp(1.25rem, min(4.4cqw, 5cqh), 1.875rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .c-mail__toc { list-style: none; margin: clamp(12px, 3cqh, 22px) 0 0; padding: 0; }
+  .c-mail__toc li { display: flex; gap: 14px; padding: clamp(7px, 1.6cqh, 10px) 0; border-top: 1px solid #ececf0; font-weight: 600; font-size: 0.9375rem; }
+  .c-mail__toc span { color: var(--blue); }
+
+  /* Member card: a realistic physical card (ID-1 proportions, 85.6 x 54 mm) */
+  .c-card3d { perspective: 1400px; width: min(88%, 460px); }
+  .c-card { position: relative; aspect-ratio: 85.6 / 54; border-radius: 4.2% / 6.6%; overflow: hidden;
+    background: linear-gradient(135deg, #ffffff 0%, #f4f5f8 48%, #e9ebf1 100%);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 0 0 1px rgba(0,0,0,0.06), 0 50px 80px -30px rgba(0,0,0,0.85), 0 18px 30px -18px rgba(0,0,0,0.6);
+    transform: rotateY(-16deg) rotateX(8deg) rotateZ(-2deg); transform-style: preserve-3d;
+    display: flex; flex-direction: column; padding: 6.5% 7% 0; color: #08080d; }
+  .c-card::after { content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,0.75) 45%, rgba(255,255,255,0) 58%); mix-blend-mode: soft-light; }
+  .c-card__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .c-card__logo { width: 34%; height: auto; filter: none; }
+  .c-card__type { font-size: clamp(0.625rem, 2.6cqw, 0.75rem); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #6e6e73; padding-top: 2%; }
+  .c-card__holder { margin-top: auto; padding-bottom: 7%; }
+  .c-card__name { font-size: clamp(1.25rem, 6.4cqw, 1.875rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; color: #1d1d1f; text-shadow: 0 1px 0 rgba(255,255,255,0.8); }
+  .c-card__meta { margin-top: 8px; display: flex; justify-content: space-between; gap: 12px; font-size: clamp(0.625rem, 2.5cqw, 0.8125rem); font-weight: 600; color: #6e6e73; letter-spacing: 0.02em; }
+  .c-card__stripe { margin: 0 -7.5%; height: 7%; background: var(--blue); }
+
+  @media (min-width: 900px) and (min-height: 600px) {
+    .c-full, .c-half, .c-open { min-height: calc(100svh - var(--nav-h)); max-height: 1100px; }
+    .c-open { height: calc(100svh - var(--nav-h)); }
+  }
+  @media (max-width: 899px) {
+    .c-split__grid, .c-split--flip .c-split__grid { grid-template-columns: 1fr; gap: 28px; }
+    .c-split--flip .c-panel { order: 0; }
+    .c-panel { height: auto; aspect-ratio: 1; min-height: 0; border-radius: 24px; }
+    .c-panel--grow { aspect-ratio: auto; container-type: inline-size; padding: 32px 0; }
+    .c-panel--grow .c-ev { rotate: 0deg; }
+    .c-why__trio, .c-list, .c-list__grid, .c-member__grid { grid-template-columns: 1fr; }
+    .c-half { grid-template-columns: 1fr; }
+    .c-half__img { aspect-ratio: 4 / 3; min-height: 0; }
+    .c-open__img { aspect-ratio: 4 / 3; min-height: 0; flex: none; width: 100%; }
+  }
+</style>

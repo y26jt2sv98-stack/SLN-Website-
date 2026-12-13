@@ -1,0 +1,61 @@
+---
+// The signature section (system §G): a live dot scene beside its words ("split") or full width under them ("stacked").
+// The scene must say something true about the page; the words carry the meaning, the canvas is decorative.
+import Dots from '../Dots.astro';
+type Scene = 'gather' | 'globe' | 'map' | 'network' | 'rings' | 'merge';
+interface Point { title: string; text: string }
+interface Props {
+  id: string;
+  scene: Scene;
+  title: string;
+  cont?: string;                         // grey continuation of the title (.t-two)
+  lead?: string;
+  points?: Point[];                      // up to four ruled lines under the lead
+  action?: { label: string; href: string };
+  layout?: 'split' | 'stacked';
+  side?: 'left' | 'right';               // which side the words take in "split"
+  ground?: 'white' | 'paper' | 'night';
+  hold?: number;
+  names?: string[];
+}
+const { id, scene, title, cont, lead, points = [], action, layout = 'split', side = 'left', ground = 'white', hold, names } = Astro.props;
+---
+<section class:list={['dm', `dm--${layout}`, `dm--${side}`, `g-${ground}`, { night: ground === 'night' }]} data-ground={ground} data-section="dotmoment" aria-labelledby={id}>
+  <div class="wrap dm__grid">
+    <div class="dm__text" data-reveal>
+      <h2 id={id} class:list={['t-h1', { 't-two': cont }]}>{title}{cont && <> <span>{cont}</span></>}</h2>
+      {lead && <p class="t-lead dm__lead">{lead}</p>}
+      {points.length > 0 && (
+        <ul role="list" class="dm__points">
+          {points.map((p) => <li><strong>{p.title}</strong><span>{p.text}</span></li>)}
+        </ul>
+      )}
+      {action && <a class="btn btn--lg dm__btn" href={action.href}>{action.label}</a>}
+    </div>
+    <div class="dm__scene"><Dots scene={scene} theme={ground === 'night' ? 'dark' : 'light'} hold={hold} names={names} /></div>
+  </div>
+</section>
+
+<style>
+  .dm { padding-block: var(--sec); overflow: hidden; }
+  .dm--split .dm__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 4vw, 72px); align-items: center; min-height: min(calc(100svh - var(--nav-h) - 2 * var(--sec) + 120px), 820px); }
+  .dm--split.dm--right .dm__text { order: 2; }
+  .dm__scene { position: relative; height: clamp(420px, 70vh, 760px); margin-inline: calc(-1 * var(--gutter)) 0; }
+  .dm--split.dm--left .dm__scene { margin-inline: 0 calc(-1 * var(--gutter)); }
+  .dm__scene :global(.dots) { position: absolute; inset: 0; }
+  .dm__lead { margin-top: clamp(20px, 3vh, 32px); max-width: 34ch; }
+  .dm__points { margin: clamp(28px, 4.5vh, 48px) 0 0; border-top: 1px solid var(--line); }
+  .night .dm__points, .night .dm__points li { border-color: var(--ink-2); }
+  .dm__points li { padding: 14px 0; border-bottom: 1px solid var(--line); font-size: var(--t-body); line-height: 1.45; color: var(--ink-2); }
+  .dm__points strong { display: block; color: var(--ink); font-weight: 600; }
+  .night .dm__points li { color: var(--on-night-2); } .night .dm__points strong { color: var(--on-night); }
+  .dm__btn { margin-top: clamp(28px, 4vh, 40px); }
+  .dm--stacked .dm__text { text-align: center; max-width: 52rem; margin-inline: auto; }
+  .dm--stacked .dm__lead { margin-inline: auto; }
+  .dm--stacked .dm__scene { margin-top: clamp(24px, 4vh, 48px); margin-inline: calc(-1 * var(--gutter)); }
+  @media (max-width: 899px) {
+    .dm--split .dm__grid { grid-template-columns: 1fr; min-height: 0; }
+    .dm--split.dm--right .dm__text { order: 0; }
+    .dm__scene { height: min(118vw, 520px); margin-inline: calc(-1 * var(--gutter)) !important; }
+  }
+</style>
