@@ -4,6 +4,7 @@
 // supporting sentence, two buttons.
 import { Picture } from 'astro:assets';
 import { img } from '../data/img';
+import { placeholderStyle } from '../data/placeholder';
 interface Action { label: string; href: string }
 interface Props {
   id: string;
@@ -19,8 +20,8 @@ interface Props {
 }
 const { id, title, line, actions, photo, alt = '', position = '50% 50%', film, typed = false, high = false } = Astro.props;
 ---
-<section class="op" aria-labelledby={id}>
-  {photo && <Picture src={photo} {...img} quality={80} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />}
+<section class="op" aria-labelledby={id} style={placeholderStyle(photo, position)}>
+  {photo && <Picture src={photo} {...img} quality={68} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />}
   {film && (
     <div class="film op__film">
       <video class="film__video" src={film.src} poster={film.poster} muted loop playsinline preload="metadata" aria-label={film.label}></video>

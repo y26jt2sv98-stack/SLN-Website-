@@ -251,3 +251,8 @@ The Technology tile is marked 'In development' (developing initiative, brief 01)
     - Audit on a phone-speed connection: every page shows its main content in about 1 s or less; 0 broken links; 0 errors.
   - IndexNow: 10 URLs submitted (indexnow.py now sends a user agent, because Cloudflare blocks Python's default).
   - Rollback: run npm run deploy in ~/Desktop/SLN/Claude/sln-website-v2/cloudflare.
+- 2026-12-13 Mobile fixes, DEPLOYED (Alex: "Yes, deploy"; version 178ba6a4) and verified live:
+  - Header photos: a blurred preview now shows at once instead of black; photos 15% lighter; page styles built into each page; films lower down no longer load during the first second.
+  - Menu: closes on link tap and on back/forward; a closing menu no longer catches the next swipe or tap.
+  - Phone smoothness: no live blur behind the header and sub-menu on phones; looping animations pause when off screen; Technology fibre lighter on phones and set up in small steps (worst freeze 0.87s down to 0.07s).
+  - Project 2030 globe lets taps through.

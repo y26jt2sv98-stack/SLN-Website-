@@ -4,7 +4,8 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://studentleadershipnetwork.co.uk',
   trailingSlash: 'never',
-  build: { format: 'file' },
   compressHTML: true,
+  // CSS goes inside each page, so nothing has to download before the page (and its header photo) can draw.
+  build: { format: 'file', inlineStylesheets: 'always' },
   devToolbar: { enabled: false },
 });

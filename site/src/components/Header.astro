@@ -52,7 +52,7 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
     if (open) {
       menu.hidden = false;
       requestAnimationFrame(() => menu.classList.add('is-open'));
-      (menu.querySelector('a') as HTMLElement | null)?.focus();
+      (menu.querySelector('a') as HTMLElement | null)?.focus({ preventScroll: true });
     } else {
       menu.classList.remove('is-open');
       setTimeout(() => { if (btn.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 260);
@@ -63,6 +63,12 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
     if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
   });
   window.matchMedia('(min-width: 1000px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
+  // Never leave the page locked: close the menu when a link in it is used, when the page is left, and when it comes
+  // back from the browser's back/forward cache (which would otherwise restore it open, with scrolling switched off).
+  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  const reset = () => { btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('menu-open'); menu.classList.remove('is-open'); menu.hidden = true; };
+  window.addEventListener('pagehide', reset);
+  window.addEventListener('pageshow', reset);
 </script>
 
 <style>
@@ -94,6 +100,8 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
   .menu { display: none; }
 
   @media (max-width: 999px) {
+    /* phones: a solid bar. Live blur behind a sticky bar is redone on every scrolled frame and makes phones stutter. */
+    .hdr { background: rgb(255 255 255 / 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .hdr__nav, .hdr__cta { display: none; }
     .hdr__menu {
       display: grid; place-items: center; margin-left: auto;
@@ -107,12 +115,14 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
 
     .menu {
       display: block; position: fixed; inset: var(--nav-h) 0 0 0; z-index: 49;
-      background: var(--white); overflow-y: auto;
+      background: var(--white); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
       opacity: 0; transform: translateY(-8px);
       transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
     }
     .menu[hidden] { display: none; }
-    :global(.menu.is-open) { opacity: 1; transform: none; }
+    /* while it fades out, a closing menu must not catch taps or swipes meant for the page */
+    .menu { pointer-events: none; }
+    :global(.menu.is-open) { opacity: 1; transform: none; pointer-events: auto; }
     .menu ul { margin: 0; padding-top: 12px; }
     .menu li { border-bottom: 1px solid var(--line); }
     .menu li a {

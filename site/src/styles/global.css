@@ -170,3 +170,7 @@ section[data-ground='night'] + section[data-ground='night'] { padding-top: 0; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   .js-reveal [data-reveal] { opacity: 1; transform: none; }
 }
+
+/* Looping animations stop while their section is off screen (Base.astro marks it .is-off), so they never cost a phone
+   anything while the visitor is elsewhere on the page. */
+.is-off *, .is-off *::before, .is-off *::after { animation-play-state: paused !important; }

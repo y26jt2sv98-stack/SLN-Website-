@@ -61,5 +61,20 @@ const jsonLd = {
         els.forEach((el) => el.classList.add('in'));
       }
     </script>
-  </body>
+      <script>
+      // Films below the header load nothing (not even their poster) until they come near the screen, so they never
+      // compete with the header photo for the first second of bandwidth.
+      const offIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)), { rootMargin: '200px 0px' });
+      document.querySelectorAll('#main > section, #main > div > section').forEach((s) => offIO.observe(s));
+      document.querySelectorAll<HTMLVideoElement>('video[data-poster]').forEach((v) => {
+        const io = new IntersectionObserver((es) => {
+          if (!es.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          v.poster = v.dataset.poster!;
+          v.preload = 'metadata';
+        }, { rootMargin: '300px 0px' });
+        io.observe(v);
+      });
+    </script>
+</body>
 </html>

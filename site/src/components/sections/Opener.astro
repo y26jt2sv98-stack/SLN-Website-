@@ -4,6 +4,7 @@
 // data-ground="photo": photographic space, not counted as a tonal change by check:design.
 import { Picture } from 'astro:assets';
 import { img } from '../../data/img';
+import { placeholderStyle } from '../../data/placeholder';
 interface Action { label: string; href: string }
 interface Props {
   id: string;
@@ -18,8 +19,8 @@ interface Props {
 }
 const { id, title, line, action, secondary, photo, alt, position = '50% 50%', place = 'center' } = Astro.props;
 ---
-<section class={`op op--${place} on-photo`} data-ground="photo" data-section="opener" aria-labelledby={id}>
-  <Picture src={photo} {...img} quality={80} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
+<section class={`op op--${place} on-photo`} data-ground="photo" data-section="opener" aria-labelledby={id} style={placeholderStyle(photo, position)}>
+  <Picture src={photo} {...img} quality={68} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt={alt} loading="eager" fetchpriority="high" style={`object-position:${position}`} />
   <div class="wrap op__in" data-reveal>
     <h1 id={id} class="t-display op__title" set:html={title} />
     {line && <p class="t-lead op__line">{line}</p>}

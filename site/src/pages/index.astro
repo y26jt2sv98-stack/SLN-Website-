@@ -2,6 +2,7 @@
 import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { img } from '../data/img';
+import { placeholderStyle } from '../data/placeholder';
 import techImg from '../assets/photos/developer-blue.webp';
 import heroImg from '../assets/photos/crowd-day-2800.webp';
 import WorldMap from '../components/WorldMap.astro';
@@ -37,8 +38,8 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
 >
   <!-- 1. Opening -->
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero__photo">
-      <Picture src={heroImg} {...img} quality={78} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
+    <div class="hero__photo" style={placeholderStyle(heroImg, '50% 70%')}>
+      <Picture src={heroImg} {...img} quality={66} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
     </div>
     <div class="wrap hero__text">
       <h1 id="hero-title" class="hero__title">A generation<br /> of change.</h1>
@@ -64,8 +65,8 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
         </div>
       </div>
       <div class="film belief__film" data-reveal>
-        <video class="film__video" src="/video/sln-advocacy.mp4" poster="/video/sln-advocacy-poster.jpg"
-          muted loop playsinline preload="metadata" aria-label="SLN advocacy film"></video>
+        <video class="film__video" src="/video/sln-advocacy.mp4" data-poster="/video/sln-advocacy-poster.jpg"
+          muted loop playsinline preload="none" aria-label="SLN advocacy film"></video>
         <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
       </div>
     </div>
@@ -99,8 +100,8 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   <section class="tech" aria-labelledby="tech-title">
     <div class="wrap tech__grid">
     <div class="film tech__film" data-reveal>
-      <video class="film__video tech__video" src="/video/sln-technology.mp4" poster="/video/sln-technology-poster.jpg"
-        muted loop playsinline preload="metadata" aria-label="SLN technology film"></video>
+      <video class="film__video tech__video" src="/video/sln-technology.mp4" data-poster="/video/sln-technology-poster.jpg"
+        muted loop playsinline preload="none" aria-label="SLN technology film"></video>
       <button class="film__sound tech__sound" type="button" aria-pressed="false">Sound on</button>
     </div>
     <div class="tech__in" data-reveal>

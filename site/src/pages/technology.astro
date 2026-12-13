@@ -165,7 +165,7 @@ const principles = [
       </div>
       <div class="tq-home">
         <div class="film tq-home__film">
-          <video class="film__video" src="/video/sln-technology.mp4" poster="/video/sln-technology-poster.jpg" muted loop playsinline preload="metadata" aria-label="SLN technology film"></video>
+          <video class="film__video" src="/video/sln-technology.mp4" data-poster="/video/sln-technology-poster.jpg" muted loop playsinline preload="none" aria-label="SLN technology film"></video>
           <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
         </div>
         <ul role="list" class="tq-home__list">
@@ -455,12 +455,17 @@ const principles = [
     if (!box.querySelector('.fb--back')) return; // fibre parked (Alex 2026-12-13: back to the earlier Oriolis)
     // Fetch three.js only when the devices come near the screen, so it never slows the page's first load.
     await new Promise<void>((go) => { const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '800px 0px' }); io.observe(box); });
+    // Set up in small steps with a pause between each, so no single step holds up scrolling on a phone.
+    const pause = () => new Promise<void>((r) => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(() => r(), { timeout: 300 }) : setTimeout(r, 30)));
     const THREE = await import('three');
+    await pause();
     const back = box.querySelector<HTMLCanvasElement>('.fb--back')!, front = box.querySelector<HTMLCanvasElement>('.fb--front')!;
     if (!back || !front) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const mk = (c: HTMLCanvasElement) => { const r = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: true }); r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); r.setClearColor(0, 0); return r; };
-    const rb = mk(back), rf = mk(front);
+    // Phones: fewer segments and a lower drawing resolution. At phone size it looks the same and costs a fraction.
+    const small = window.matchMedia('(max-width: 760px)').matches;
+    const mk = (c: HTMLCanvasElement) => { const r = new THREE.WebGLRenderer({ canvas: c, alpha: true, antialias: !small, powerPreference: 'low-power' }); r.setPixelRatio(Math.min(small ? 1.5 : 2, window.devicePixelRatio || 1)); r.setClearColor(0, 0); return r; };
+    const rb = mk(back); await pause(); const rf = mk(front); await pause();
     const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, 1, 0.1, 20);
     const D = 0.5 / Math.tan((20 * Math.PI) / 180); cam.position.set(0, 0, D);
     const uni = { uTime: { value: 0 }, uSide: { value: -1 }, uFloor: { value: -0.3 } };
@@ -489,7 +494,7 @@ const principles = [
     const group = new THREE.Group(); scene.add(group);
     const build = (A: number) => {
       group.clear();
-      const N = 30, M = 360, TAU = Math.PI * 2;
+      const N = small ? 22 : 30, M = small ? 160 : 360, TAU = Math.PI * 2;
       // where the band comes towards the viewer it also dips low, so it crosses the devices' lower edges and the
       // laptop's base rather than the screens' content; it rises again as it passes behind.
       // Read where each device sits. The band runs behind a device and comes forward in the gaps between them and at
@@ -520,7 +525,7 @@ const principles = [
           if (s > 0.78) { const t = (s - 0.78) / 0.22, ang = t * t * TAU * 0.85; pt.x += R * Math.sin(ang) * 0.9; pt.y += R * (1 - Math.cos(ang)) * 0.75; pt.z += R * Math.sin(ang) * 0.3; }
           pts.push(pt);
         }
-        const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 600, 0.0018 + 0.0012 * (1 - Math.abs(u) * 2), 5, false);
+        const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), small ? 200 : 600, (small ? 0.0024 : 0.0018) + 0.0012 * (1 - Math.abs(u) * 2), small ? 3 : 5, false);
         g.setAttribute('aI', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i), 1));
         group.add(new THREE.Mesh(g, mat));
       }
@@ -538,7 +543,7 @@ const principles = [
       uni.uSide.value = -1; rb.render(scene, cam); uni.uSide.value = 1; rf.render(scene, cam);
     };
     const loop = () => { render(); if (on) raf = requestAnimationFrame(loop); };
-    size(); render();
+    size(); await pause(); rb.compile(scene, cam); await pause(); render();
     new ResizeObserver(() => { size(); render(); }).observe(box);
     if (!still) new IntersectionObserver((es) => es.forEach((en) => { on = en.isIntersecting; cancelAnimationFrame(raf); if (on) loop(); })).observe(box);
   });

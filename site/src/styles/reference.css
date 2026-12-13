@@ -342,3 +342,6 @@
 .rf-gen__film .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rf-gen__film .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
 @media (max-width: 859px) { .rf-gen { grid-template-columns: 1fr; } .rf-gen__film { justify-self: stretch; max-height: none; } }
+
+/* phones: solid sub-nav, no live blur (it is redone on every scrolled frame) */
+@media (max-width: 999px) { .rf-local { background: rgb(255 255 255 / 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; } }
