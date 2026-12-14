@@ -115,15 +115,15 @@ const connieWords = [
   <section class="rf-sec rf-dark" aria-labelledby="rf-connie">
     <div class="wrap rf-connie">
       <div class="rf-pic rf-pic--port rf-connie__pic">
-        <Picture src={connieImg} {...img} quality={85} widths={[480, 640]} sizes="(min-width: 960px) 30vw, 80vw" alt="Connie Kemmish, Chief of Staff and Head of Community." />
+        <Picture src={connieImg} {...img} quality={85} widths={[480, 640]} sizes="(min-width: 960px) 30vw, 80vw" alt="Connie Kemmish, Chief of Staff and Director of Community." />
       </div>
       <figure class="rf-connie__words">
-        <p class="rf-label">A message from our Head of Community</p>
+        <p class="rf-label">A message from our Director of Community</p>
         <blockquote>
           <p class="rf-quote">“{connieWords[0]}</p>
           {connieWords.slice(1).map((p, i, a) => <p class="rf-quote-rest">{p}{i === a.length - 1 ? '”' : ''}</p>)}
         </blockquote>
-        <figcaption><strong id="rf-connie">Connie Kemmish</strong><span>Chief of Staff &amp; Head of Community</span></figcaption>
+        <figcaption><strong id="rf-connie">Connie Kemmish</strong><span>Chief of Staff &amp; Director of Community</span></figcaption>
       </figure>
     </div>
   </section>
