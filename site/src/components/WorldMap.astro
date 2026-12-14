@@ -35,20 +35,26 @@ const arcs = [...links.values()].map(([i, j]) => {
 }).join('');
 ---
 <figure class="wmap-fig">
+  <!-- Three layers, drawn in the original order: the map and links; the pulsing halos; the glowing pins. The halos are
+       HTML so their pulse runs on the graphics card. Inside one SVG, every pulse repainted the whole dotted map and
+       its blur filter on every frame (2026-12-14). Looks the same. -->
   <svg class="wmap" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`World map of a connected network. Pins mark SLN's ${pins.length} branches (${pins.map((p) => p[0]).join(', ')}) and illustrate its ambition to grow across the world by 2030.`}>
+    <path d={path} class="wmap__land" />
+    <path d={arcs} class="wmap__links" />
+  </svg>
+  <div class="wmap__halos" aria-hidden="true">
+    {all.map(([x, y], i) => {
+      const r = i < pins.length ? 16 : 12;
+      return <i style={`left:${((x - r) / W * 100).toFixed(3)}%;top:${((y - r) / H * 100).toFixed(3)}%;width:${(r * 2 / W * 100).toFixed(3)}%;height:${(r * 2 / H * 100).toFixed(3)}%;--d:${((i * 0.37) % 4).toFixed(2)}s`}></i>;
+    })}
+  </div>
+  <svg class="wmap wmap--top" viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
     <defs>
       <filter id="wmap-glow" x="-50%" y="-50%" width="200%" height="200%">
         <feGaussianBlur stdDeviation="2.4" result="b" />
         <feMerge><feMergeNode in="b" /><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
       </filter>
-      <radialGradient id="wmap-halo"><stop offset="0" stop-color="#9fb4ff" stop-opacity="0.9" /><stop offset="0.35" stop-color="#5b7bff" stop-opacity="0.45" /><stop offset="1" stop-color="#3b5bff" stop-opacity="0" /></radialGradient>
-      <linearGradient id="wmap-line" x1="0" x2="1"><stop offset="0" stop-color="#5b7bff" stop-opacity="0.15" /><stop offset="0.5" stop-color="#7d97ff" stop-opacity="0.6" /><stop offset="1" stop-color="#5b7bff" stop-opacity="0.15" /></linearGradient>
     </defs>
-    <path d={path} class="wmap__land" />
-    <path d={arcs} class="wmap__links" />
-    {all.map(([x, y], i) => (
-      <circle cx={x} cy={y} r={i < pins.length ? 16 : 12} class="wmap__halo" fill="url(#wmap-halo)" style={`--d:${((i * 0.37) % 4).toFixed(2)}s`} />
-    ))}
     <g filter="url(#wmap-glow)">
       {all.map(([x, y], i) => (
         <circle cx={x} cy={y} r={i < pins.length ? 3.6 : 2.8} class="wmap__pin" />
@@ -58,12 +64,15 @@ const arcs = [...links.values()].map(([i, j]) => {
 </figure>
 
 <style>
-  .wmap-fig { margin: 0; }
+  .wmap-fig { margin: 0; position: relative; }
   .wmap { display: block; width: 100%; height: auto; overflow: visible; }
+  .wmap--top, .wmap__halos { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .wmap__land { stroke: #45454d; stroke-width: 3.6; stroke-linecap: round; fill: none; }
-  .wmap__links { fill: none; stroke: url(#wmap-line); stroke: rgba(110, 140, 255, 0.38); stroke-width: 0.9; }
+  .wmap__links { fill: none; stroke: rgba(110, 140, 255, 0.38); stroke-width: 0.9; }
   .wmap__pin { fill: #eef2ff; }
-  .wmap__halo { transform-box: fill-box; transform-origin: center; animation: wmap-glow 3.6s var(--d, 0s) ease-in-out infinite; }
+  .wmap__halos i { position: absolute; border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(159 180 255 / 0.9) 0%, rgb(91 123 255 / 0.45) 35%, rgb(59 91 255 / 0) 100%);
+    animation: wmap-glow 3.6s var(--d, 0s) ease-in-out infinite; }
   @keyframes wmap-glow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.55; transform: scale(0.75); } }
-  @media (prefers-reduced-motion: reduce) { .wmap__halo { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .wmap__halos i { animation: none; } }
 </style>

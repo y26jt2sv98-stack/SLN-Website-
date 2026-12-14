@@ -42,7 +42,7 @@ const { lon = 42, lat = 28, class: cls } = Astro.props;
     const dist = land.map((v) => Math.min(...P.map((p) => ang(p, v))));
     let W = 0, H = 0, dpr = 1, on = false, raf = 0, t0 = performance.now();
     const size = () => {
-      const r = el.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const r = el.getBoundingClientRect(); W = r.width; H = r.height; dpr = Math.min(window.devicePixelRatio || 1, W < 760 ? 1.5 : 2); // phones: 1.5
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     };
     // time since it first came into view, not scroll position: 0 to 1 over four seconds
@@ -85,7 +85,7 @@ const { lon = 42, lat = 28, class: cls } = Astro.props;
       if (on && !reduce) raf = requestAnimationFrame(draw);
     };
     size(); new ResizeObserver(() => { size(); draw(performance.now()); }).observe(el);
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !seen) seen = performance.now(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }).observe(el);
+    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !seen) seen = performance.now(); cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(draw); }, { rootMargin: '200px 0px' }).observe(el); // starts just before it shows, so its first, slower frames are never seen
     if (reduce) draw(0);
   });
 </script>

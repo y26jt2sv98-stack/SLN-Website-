@@ -42,13 +42,13 @@ const { id, title, line, actions, photo, alt = '', position = '50% 50%', film, t
   .op > :global(picture), .op > :global(picture) :global(img), .op__film { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: none !important; }
   .op__film { border-radius: 0; z-index: 0; }
   .op__film :global(video) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .op__film :global(.film__sound) { position: absolute; right: 18px; bottom: 18px; z-index: 3; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .op__film :global(.film__sound) { position: absolute; right: 18px; bottom: 18px; z-index: 3; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
   .op::before { content: ''; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.34); pointer-events: none; }
   .op__in { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; pointer-events: none; }
   .op__in > * { pointer-events: auto; }
   .op__in--high { justify-content: flex-start; padding-top: clamp(40px, 9vh, 120px); }
-  .op__title { font-size: clamp(3rem, min(8vw, 13vh), 8.5rem); letter-spacing: -0.04em; line-height: 1.04; max-width: 14ch; color: #fff; }
-  .op__line { margin-top: clamp(16px, 2.8vh, 28px); max-width: 42ch; font-size: clamp(1.0625rem, min(1.5vw, 2.6vh), 1.375rem); line-height: 1.45; color: rgba(255,255,255,0.9); }
+  .op__title { font-size: clamp(3rem, min(8vw, 13vh), 8.5rem); letter-spacing: -0.04em; line-height: 1.04; max-width: 8.93em; color: #fff; } /* = 14ch in Inter; em so the stand-in font, shown for a moment while Inter loads, wraps the same (2026-12-14) */
+  .op__line { margin-top: clamp(16px, 2.8vh, 28px); max-width: 26.18em; font-size: clamp(1.0625rem, min(1.5vw, 2.6vh), 1.375rem); line-height: 1.45; color: rgba(255,255,255,0.9); }
   .op__actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: clamp(28px, 4.5vh, 48px); }
   @media (max-width: 699px) {
     .op { height: 80svh; }

@@ -61,29 +61,14 @@
   .rf-tile:nth-child(-n+2) h3 { font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.75rem); }
   .rf-tile p { margin: 12px 0 0; max-width: 28rem; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
 
-  /* Beyond: each line lights as it reaches the middle of the screen */
+  /* Beyond: the lines light one at a time on a timer (.rf-beyond--timed). No scroll-driven effects (2026-12-14). */
   .rf-beyond__label { margin: 0 0 clamp(28px, 4vw, 48px); font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); font-weight: 600; letter-spacing: -0.015em; color: var(--blue); }
   .rf-beyond__lines { margin: 0; display: grid; gap: 0.06em; font-size: clamp(3rem, 1rem + 7.4vw, 8.5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
   .rf-beyond__lines span { display: block; color: var(--ink); }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rf-beyond__lines span { animation: rf-lit linear both; animation-timeline: view(); animation-range: entry 40% cover 48%; }
-    }
-  }
-  @keyframes rf-lit { from { color: #c9c9d1; } to { color: var(--ink); } }
 
-  /* The photo that grows from the margins to the full width as it scrolls in */
+  /* A wide photo inset to the page margins (its scroll-driven growth was removed 2026-12-14; unused on live pages) */
   .rf-grow { position: relative; aspect-ratio: 2 / 1; max-height: 88svh; width: 100%; overflow: hidden; clip-path: inset(0 max(var(--gutter), calc((100% - var(--max)) / 2)) round 24px); }
   .rf-grow picture, .rf-grow img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .rf-grow { animation: rf-grow linear both; animation-timeline: view(); animation-range: entry 10% cover 50%; }
-    }
-  }
-  @keyframes rf-grow {
-    from { clip-path: inset(0 max(var(--gutter), calc((100% - var(--max)) / 2)) round 24px); }
-    to { clip-path: inset(0 0 round 0); }
-  }
   .rf-sec:has(.rf-grow) { padding-bottom: 0; }
 
   /* Photo tiles */
@@ -141,7 +126,7 @@
 .rf-sec--grow { padding-bottom: 0; }
 
 /* Local navigation (apple.com product pages) */
-.rf-local { position: sticky; top: var(--nav-h); z-index: 40; background: rgb(255 255 255 / 0.84); backdrop-filter: saturate(1.6) blur(20px); -webkit-backdrop-filter: saturate(1.6) blur(20px); border-bottom: 1px solid var(--line); }
+.rf-local { position: sticky; top: var(--nav-h); z-index: 40; background: rgb(255 255 255 / 0.97); border-bottom: 1px solid var(--line); }
 .rf-local__in { display: flex; align-items: center; gap: 24px; min-height: 52px; }
 .rf-local__title { margin: 0 auto 0 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.02em; }
 .rf-local ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px 22px; flex-wrap: wrap; justify-content: flex-end; }
@@ -169,12 +154,6 @@
 .rf-reframes li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px 48px; align-items: baseline; padding: clamp(22px, 2.6vw, 34px) 0; border-top: 1px solid rgb(255 255 255 / 0.14); }
 .rf-reframes s { font-size: clamp(1.125rem, 0.95rem + 0.6vw, 1.5rem); color: #6e6e76; text-decoration-thickness: 1.5px; text-decoration-color: rgb(255 255 255 / 0.4); }
 .rf-reframes b { font-size: clamp(2rem, 1rem + 3.2vw, 4.25rem); font-weight: 600; letter-spacing: -0.045em; line-height: 1; color: var(--on-night); }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rf-reframes b { animation: rf-lit-dark linear both; animation-timeline: view(); animation-range: entry 40% cover 50%; }
-  }
-}
-@keyframes rf-lit-dark { from { color: #3a3a42; } to { color: var(--on-night); } }
 @media (max-width: 699px) { .rf-reframes li { grid-template-columns: 1fr; gap: 8px; } }
 
 /* Split variations */
@@ -210,7 +189,7 @@
 .rf-story__frame { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.8s var(--ease), transform 1.4s var(--ease); }
 .rf-story__frame.is-on { opacity: 1; transform: none; }
 .rf-story__frame picture, .rf-story__frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-.rf-story__dots { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1; list-style: none; margin: 0; padding: 8px 12px; display: flex; gap: 8px; border-radius: 999px; background: rgb(0 0 0 / 0.32); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.rf-story__dots { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 1; list-style: none; margin: 0; padding: 8px 12px; display: flex; gap: 8px; border-radius: 999px; background: rgb(0 0 0 / 0.42); }
 .rf-story__dots li { width: 7px; height: 7px; border-radius: 999px; background: rgb(255 255 255 / 0.5); transition: width 0.4s var(--ease), background 0.4s; }
 .rf-story__dots li.is-on { width: 22px; background: #fff; }
 .rf-story__steps { list-style: none; margin: 0; padding: 0; }
@@ -340,8 +319,65 @@
 .rf-gen .rf-more { display: inline-block; margin-top: 24px; }
 .rf-gen__film { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; border-radius: 24px; overflow: hidden; background: #111; }
 .rf-gen__film .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
-.rf-gen__film .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+.rf-gen__film .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
 @media (max-width: 859px) { .rf-gen { grid-template-columns: 1fr; } .rf-gen__film { justify-self: stretch; max-height: none; } }
 
 /* phones: solid sub-nav, no live blur (it is redone on every scrolled frame) */
-@media (max-width: 999px) { .rf-local { background: rgb(255 255 255 / 0.97); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+
+/* Community reorder (Alex 2026-12-14): the globe on the left, mirroring the film split above it; the four phrase
+   cards as their own short section before the close. */
+@media (min-width: 960px) {
+  .rf-net--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .rf-net--flip .rf-net__dots { order: -1; }
+}
+.rf-moments .rf-rail { margin-top: 0; }
+.rf-sec.rf-moments:has(.rf-rail) { padding-block: clamp(56px, 6.5vw, 104px); }
+
+/* ---------- Dense Community (Alex 2026-12-14: "too much empty space making it seem as though it lacks substance").
+   Technology-page spacing, headings beside their words instead of stacked in the middle, every section about one screen. */
+.rf-dense .rf-sec { padding-block: clamp(44px, 4.6vw, 76px); }
+/* the Beyond band keeps its own space and full-size lines (Alex 2026-12-13, confirmed 2026-12-14) */
+.rf-dense .rf-sec.rf-beyond { padding-block: clamp(80px, 8vw, 128px); }
+.rf-dense .rf-sec.rf-moments:has(.rf-rail) { padding-block: clamp(44px, 4.6vw, 76px); }
+.rf-dense .rf-statement, .rf-dense .rf-net__title, .rf-dense .rf-gen__title { font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem); }
+.rf-dense .rf-lead { font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem); }
+.rf-dense .rf-cards--still, .rf-dense .rf-on .rf-tiles, .rf-dense .rf-gap { margin-top: clamp(28px, 3vw, 44px); }
+.rf-dense .rf-cols { margin-top: clamp(36px, 4vw, 56px); }
+.rf-dense .rf-close .rf-head { max-width: 46rem; }
+.rf-dense .rf-gen__film { max-height: 64svh; }
+.rf-dense .rf-net__dots { height: clamp(300px, 28vw, 420px); }
+.rf-dense .rf-connie__pic { max-width: 19rem; }
+.rf-dense .rf-on .rf-tile { min-height: clamp(200px, 15vw, 220px) !important; }
+.rf-dense .rf-on .rf-tile:nth-child(-n+2) { min-height: clamp(220px, 17vw, 260px) !important; }
+.rf-dense .rf-on .rf-tile:not(.rf-tile--photo) { background: var(--paper); }
+.rf-dense .rf-on .rf-tile--photo h3 { font-size: clamp(1.375rem, 1rem + .8vw, 1.875rem) !important; }
+@media (min-width: 960px) {
+  .rf-head--split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; max-width: none; text-align: left; }
+  .rf-head--split > h2 { grid-row: 1 / span 3; align-self: end; }
+  .rf-head--split > p { grid-column: 2; margin: 0; max-width: 34rem; }
+  .rf-head--split > p + p { margin-top: 12px; }
+}
+@media (min-width: 960px) {
+  .rf-dense .rf-pic--wide { aspect-ratio: 13 / 5; }
+  .rf-dense .rf-on .rf-tile { min-height: 196px !important; }
+  .rf-dense .rf-on .rf-tile:nth-child(-n+2) { min-height: 228px !important; }
+}
+.rf-dense .rf-on .rf-tile { padding: clamp(20px, 1.7vw, 26px); }
+@media (max-width: 959px) { .rf-dense .rf-pic--wide { aspect-ratio: 4 / 3; } }
+/* "Life is richer" stays centred, the calm emotional opener (Alex 2026-12-14); its photo a little shallower so the section still fits one screen */
+@media (min-width: 960px) { .rf-dense #c-share .rf-pic--wide { aspect-ratio: 3 / 1; } .rf-dense #c-share .rf-lead { margin-top: 14px; } }
+/* Beyond band centred (Alex 2026-12-14: "try having the text central") */
+.rf-beyond .rf-beyond__lines { text-align: center; justify-items: center; }
+/* phones: each Beyond line stays on one line (Alex 2026-12-14), sized to the screen width */
+@media (max-width: 959px) { .rf-beyond .rf-beyond__lines { font-size: 10.4vw; } .rf-beyond .rf-beyond__lines span { white-space: nowrap; } }
+
+/* Community palette (Alex 2026-12-14: "after Connie's the colours start to leave the palette").
+   Only white, grey, ink and SLN blue: no Apple link blue (#2997ff) or light purple (#7b7bff) on dark, and the event
+   photos sit under an even ink veil so their stage lights don't bring in new colours. Photos themselves untouched. */
+.rf-dense .rf-dark .rf-more { color: var(--on-night); }
+.rf-dense .rf-dark .rf-more::after { color: var(--on-night-2); }
+.rf-dense .rf-eyebrow--dark { color: var(--on-night-2); }
+.rf-dense .rf-on .rf-tile--photo::after { background: linear-gradient(to top, rgb(11 11 16 / 0.82), rgb(11 11 16 / 0.28) 65%, rgb(11 11 16 / 0.18)); }
+.rf-dense .rf-on .rf-tile--photo p { color: rgb(255 255 255 / 0.9); }
+/* SimplyMeet's label in the same lighter blue as its visual (Alex 2026-12-14) */
+.rf-label--sm { color: #2f6bff; }

@@ -74,9 +74,9 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
 <style>
   .hdr {
     position: sticky; top: 0; z-index: 50;
-    background: var(--glass);
-    -webkit-backdrop-filter: saturate(180%) blur(18px);
-    backdrop-filter: saturate(180%) blur(18px);
+    /* A near-solid bar on every screen. Live blur behind a sticky bar is recomputed on every scrolled frame, which
+       is what made desktop Chrome stutter over photos and films (2026-12-14). At 97% white it reads the same. */
+    background: rgb(255 255 255 / 0.97);
     border-bottom: 1px solid transparent;
     transition: border-color 0.2s var(--ease);
   }
@@ -100,8 +100,6 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
   .menu { display: none; }
 
   @media (max-width: 999px) {
-    /* phones: a solid bar. Live blur behind a sticky bar is redone on every scrolled frame and makes phones stutter. */
-    .hdr { background: rgb(255 255 255 / 0.97); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .hdr__nav, .hdr__cta { display: none; }
     .hdr__menu {
       display: grid; place-items: center; margin-left: auto;

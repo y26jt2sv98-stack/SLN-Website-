@@ -226,7 +226,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .hero__photo :global(picture), .hero__photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
   .hero__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,0.55), rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.3)); }
   .hero__title { font-size: clamp(3.25rem, min(8.4vw, 13vh), 8.5rem); letter-spacing: -0.045em; line-height: 0.94; color: #fff; }
-  .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); color: rgba(255,255,255,0.9); max-width: 30ch; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
+  .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); color: rgba(255,255,255,0.9); max-width: 18.62em; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
   .hero__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 699px) { .hero { min-height: 600px; } .hero__photo :global(img) { object-position: 50% 55%; } }
   @media (max-width: 699px) {
@@ -244,7 +244,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .belief__btn { margin-top: 0; }
   .film { position: relative; height: min(76vh, 760px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #111; }
   .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
   .film__sound:hover { background: rgba(0,0,0,0.8); }
   @media (max-width: 899px) {
     .belief { padding-block: var(--sec); }
@@ -379,7 +379,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .tech__lead { font-size: clamp(1.1875rem, 1.8vw, 1.625rem); color: #a1a1a6; max-width: 30ch; margin: 18px 0 0; line-height: 1.35; letter-spacing: -0.012em; }
   .tech__link { margin-top: 28px; }
   @media (max-width: 699px) {
-    .tech__grid { grid-template-columns: 1fr; gap: 32px; }
+    .tech__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; /* minmax: never wider than the screen (iPhone SE, 320 px, scrolled sideways by 20 px) */ }
     .tech__in { text-align: center; align-items: center; }
     .tech__img { flex: none; aspect-ratio: 4 / 3; border-radius: 20px; }
     .tech__lead { margin-inline: auto; }
@@ -401,6 +401,12 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
     .pillars__grid { flex: 1; min-height: 0; }
     .pillar, .pillar a { height: 100%; }
     .tech { height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 0; }
+    /* The words and photo share the film's height exactly, so the title lines up with the film's top and the photo
+       with its bottom at every window height. The photo's own height used to set the column, which on laptop windows
+       pushed the title to the top edge and the photo below the section (2026-12-14). */
+    .tech__grid { height: calc(100svh - var(--nav-h) - 64px); max-height: 820px; }
+    .tech__in { min-height: 0; height: 100%; }
+    .tech__img { min-height: 120px; }
     .tech__title { font-size: clamp(2.5rem, min(4.6vw, 8.4vh), 5.25rem); }
     .tech__lead { margin-top: 12px; }
     .tech__link { margin-top: 20px; }

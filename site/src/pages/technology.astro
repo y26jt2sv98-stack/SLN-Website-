@@ -132,7 +132,7 @@ const principles = [
   description="OrgVisor is the technology division of the Student Leadership Network: the SLN app, Oriolis, SLN Agents, OrgVisorAI, and digital products intended to be free for UK charities and nonprofits."
 >
   <!-- 1. Opening (the standard; the heading types out on load) -->
-  <Opener id="t-title" typed title="Innovation for the public good." line="Developing technology that strengthens the organisations and communities working to improve society." photo={corridor} alt="A long corridor between glass server rooms, lit in deep blue." actions={[{ label: 'Explore our technology', href: '#app' }, { label: 'Partner with us', href: '/get-involved#organisations' }]} />
+  <Opener id="t-title" title="Innovation for the public good." line="Developing technology that strengthens the organisations and communities working to improve society." photo={corridor} alt="A long corridor between glass server rooms, lit in deep blue." actions={[{ label: 'Explore our technology', href: '#app' }, { label: 'Partner with us', href: '/get-involved#organisations' }]} />
 
   <!-- Running order agreed with Alex 2026-12-13: opener; CTO message (why); 01 Stronger at home (app, Oriolis, Agents);
        02 Beyond SLN (OrgVisorAI); our three core policies; build it with us. "How we build" removed: it repeated the policies.
@@ -291,7 +291,7 @@ const principles = [
         <div class="dv-stage">
         <!-- Laptop -->
         <div class="dv-laptop" aria-hidden="true">
-          <div class="dv-laptop__lid"><div class="dv-screen dv-screen--laptop">
+          <div class="dv-laptop__lid"><div class="dv-screen dv-screen--laptop"><i class="dv-edge" aria-hidden="true"></i>
             <div class="ou-side"><span class="tq-mark tq-mark--white"></span>{parts.map((p) => <em class={p.name === 'Oriolis' ? 'on' : ''}>{p.name}</em>)}</div>
             <div class="ou-main">
               <p class="ou-name"><span class="ou-orb"></span>Ori</p>
@@ -305,7 +305,7 @@ const principles = [
           <div class="dv-laptop__base"></div>
         </div>
         <!-- Tablet -->
-        <div class="dv-tablet" aria-hidden="true"><div class="dv-screen dv-screen--tablet">
+        <div class="dv-tablet" aria-hidden="true"><div class="dv-screen dv-screen--tablet"><i class="dv-edge" aria-hidden="true"></i>
           <div class="ou-main ou-main--tab">
             <p class="ou-name"><span class="ou-orb"></span>Ori</p>
             <p class="ou-ask">What’s on this week?</p>
@@ -313,7 +313,7 @@ const principles = [
           </div>
         </div></div>
         <!-- Phone -->
-        <div class="dv-phone" aria-hidden="true"><div class="dv-screen dv-screen--phone">
+        <div class="dv-phone" aria-hidden="true"><div class="dv-screen dv-screen--phone"><i class="dv-edge" aria-hidden="true"></i>
           <span class="dv-phone__island"></span>
           <div class="ou-main ou-main--phone">
             <p class="ou-name"><span class="ou-orb"></span>Ori</p>
@@ -492,8 +492,11 @@ const principles = [
         }`,
     });
     const group = new THREE.Group(); scene.add(group);
-    const build = (A: number) => {
-      group.clear();
+    // Built a few strands at a time, with a pause between, into a separate group that replaces the old one only when
+    // complete: the whole band at once took 80-200 ms in one go and held up scrolling (2026-12-14).
+    let buildId = 0;
+    const build = async (A: number) => {
+      const id = ++buildId, next = new THREE.Group();
       const N = small ? 22 : 30, M = small ? 160 : 360, TAU = Math.PI * 2;
       // where the band comes towards the viewer it also dips low, so it crosses the devices' lower edges and the
       // laptop's base rather than the screens' content; it rises again as it passes behind.
@@ -527,15 +530,19 @@ const principles = [
         }
         const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), small ? 200 : 600, (small ? 0.0024 : 0.0018) + 0.0012 * (1 - Math.abs(u) * 2), small ? 3 : 5, false);
         g.setAttribute('aI', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count).fill(i), 1));
-        group.add(new THREE.Mesh(g, mat));
+        next.add(new THREE.Mesh(g, mat));
+        if (i % 3 === 2) { await pause(); if (id !== buildId) { next.children.forEach((m) => (m as any).geometry.dispose()); return; } }
       }
+      group.children.forEach((m) => (m as any).geometry.dispose());
+      group.clear(); group.add(...next.children);
+      if (!on) render();
     };
     let A = 0, on = false, raf = 0, t0 = performance.now();
     const size = () => {
       const r = box.getBoundingClientRect(); if (!r.width) return;
       const a = r.width / r.height; cam.aspect = a; cam.updateProjectionMatrix();
       rb.setSize(r.width, r.height, false); rf.setSize(r.width, r.height, false);
-      if (Math.abs(a - A) > 0.01) { A = a; build(A); }
+      if (Math.abs(a - A) > 0.01) { A = a; return build(A); }
     };
     const render = () => {
       const t = (performance.now() - t0) / 1000; uni.uTime.value = t;
@@ -543,7 +550,8 @@ const principles = [
       uni.uSide.value = -1; rb.render(scene, cam); uni.uSide.value = 1; rf.render(scene, cam);
     };
     const loop = () => { render(); if (on) raf = requestAnimationFrame(loop); };
-    size(); await pause(); rb.compile(scene, cam); await pause(); render();
+    // Shaders compile in the background where the browser supports it (compileAsync), one canvas at a time.
+    await size(); await pause(); await rb.compileAsync(scene, cam); await pause(); await rf.compileAsync(scene, cam); await pause(); render();
     new ResizeObserver(() => { size(); render(); }).observe(box);
     if (!still) new IntersectionObserver((es) => es.forEach((en) => { on = en.isIntersecting; cancelAnimationFrame(raf); if (on) loop(); })).observe(box);
   });
@@ -646,7 +654,7 @@ const principles = [
   /* The film */
   .film { position: relative; border-radius: 24px; overflow: hidden; background: #111; }
   .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; backdrop-filter: blur(8px); }
+  .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
   .tq-film { aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; }
 
   /* App grid */
@@ -970,13 +978,17 @@ const principles = [
   .tq-black .tq-try li { background: #161618; color: #c7c7cc; }
   .tq-black .tq-devices { background: radial-gradient(55% 45% at 50% 100%, rgb(61 91 255 / 0.45), transparent 70%), radial-gradient(40% 35% at 30% 95%, rgb(95 208 255 / 0.22), transparent 70%), radial-gradient(40% 35% at 72% 95%, rgb(122 92 255 / 0.3), transparent 70%), #000; }
   /* Apple Intelligence style glowing edge on each screen */
-  .dv-screen::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.22cqw;
-    background: conic-gradient(from var(--a, 0deg), #5fd0ff, #3d5bff, #7a5cff, #c06bff, #5fd0ff); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
-    filter: blur(0.25cqw); opacity: 0.95; animation: tq-edge 8s linear infinite; }
-  @property --a { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
-  @keyframes tq-edge { to { --a: 360deg; } }
+  /* The ring is a fixed mask; inside it a conic gradient turns by transform, so the graphics card does the motion and
+     nothing is repainted per frame (it used to animate the gradient's angle, repainting all three screens every frame).
+     The old blur on a smooth gradient changed nothing visible and is gone. 2026-12-14. */
+  .dv-edge { position: absolute; z-index: 10; inset: 0; border-radius: inherit; pointer-events: none; padding: 0.22cqw; overflow: hidden; opacity: 0.95;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .dv-edge::before { content: ''; position: absolute; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; translate: -50% -50%;
+    background: conic-gradient(#5fd0ff, #3d5bff, #7a5cff, #c06bff, #5fd0ff); animation: tq-edge 8s linear infinite; }
+  .dv-screen--phone .dv-edge::before { width: auto; height: 200%; }
+  @keyframes tq-edge { to { rotate: 360deg; } }
   .dv-laptop__base { box-shadow: inset 0 0.15cqw 0 #fff, 0 -0.2cqw 1.4cqw rgb(122 92 255 / 0.55); }
-  @media (prefers-reduced-motion: reduce) { .tq-glow, .dv-screen::after { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .tq-glow, .dv-edge::before { animation: none; } }
 
   /* Oriolis for organisations */
   .tq-own { margin-top: clamp(32px, 3.5vw, 56px); }

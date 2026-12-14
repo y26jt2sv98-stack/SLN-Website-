@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { org } from '../data/site';
+import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 
 interface Props { title: string; description: string; image?: string; noindex?: boolean }
 const { title, description, image = '/brand/sln-share.jpg', noindex = false } = Astro.props;
@@ -27,6 +28,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -42,6 +44,9 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script is:inline>document.documentElement.classList.add('js-reveal');</script>
+    <!-- Every page is fetched as soon as this one has loaded, and the page you point at is fully prepared, so moving
+         between pages is instant in Chrome and Edge (Alex 2026-12-14: no opening-photo delay). -->
+    <script type="speculationrules" is:inline>{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"eager"}],"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/admin/*"}}]},"eagerness":"moderate"}]}</script>
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -75,6 +80,43 @@ const jsonLd = {
         }, { rootMargin: '300px 0px' });
         io.observe(v);
       });
+    </script>
+    <script>
+      // Warm every other page's opening photo once this page has finished loading, so it is already in the browser
+      // cache when you click through (all browsers, including Safari). One page at a time, in the background, and
+      // skipped on data saver or very slow connections. Photos are cached for a year, so this happens once per visit.
+      const warm = async () => {
+        const c = (navigator as any).connection;
+        if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+        const seen = new Set([location.pathname]);
+        const pages = [...document.querySelectorAll<HTMLAnchorElement>('header a[href], footer a[href]')]
+          .map((a) => new URL(a.href, location.href))
+          .filter((u) => u.origin === location.origin && !u.pathname.startsWith('/admin'))
+          .map((u) => u.pathname)
+          .filter((p) => !seen.has(p) && (seen.add(p), true));
+        const box = document.createElement('div');
+        box.setAttribute('aria-hidden', 'true');
+        box.style.cssText = 'position:fixed;left:-200vw;top:0;width:100vw;height:1px;overflow:hidden;visibility:hidden;pointer-events:none';
+        document.body.append(box);
+        for (const p of pages) {
+          try {
+            const doc = new DOMParser().parseFromString(await (await fetch(p)).text(), 'text/html');
+            const poster = doc.querySelector('.op video[poster]')?.getAttribute('poster');
+            if (poster) new Image().src = poster;
+            const pic = doc.querySelector('img[fetchpriority="high"]')?.closest('picture');
+            if (!pic) continue;
+            const copy = document.importNode(pic, true) as HTMLElement;
+            const im = copy.querySelector('img')!;
+            im.alt = '';
+            box.append(copy);
+            await new Promise((r) => { if (im.complete) r(0); im.onload = im.onerror = r; setTimeout(r, 6000); });
+            copy.remove();
+          } catch { /* offline or blocked: the page simply loads as normal */ }
+        }
+        box.remove();
+      };
+      const later = () => ('requestIdleCallback' in window ? requestIdleCallback(() => warm(), { timeout: 3000 }) : setTimeout(warm, 1500));
+      if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
     </script>
 </body>
 </html>

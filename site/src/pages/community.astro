@@ -83,32 +83,12 @@ const connieWords = [
     action={{ label: 'Become a member', href: '/get-involved?route=Join+the+SLN+Community#form' }} secondary={{ label: 'What it is', href: '#what' }} />
 
   <!-- Compact version (Alex 2026-12-13: "try one with less white space"). Remove the rf-compact wrapper to go back. -->
-  <div class="rf-compact">
+  <div class="rf-compact rf-dense">
 
-  <!-- 2. Come together: the statement, then four captioned photo cards (orgvisor.co.uk "Personal to everyone") -->
-  <section id="what" class="rf-sec rf-sec--short-end g-white" aria-labelledby="rf-together">
-    <div class="wrap">
-      <div class="rf-head">
-        <h2 id="rf-together" class="rf-statement">Come together.</h2>
-        <p class="rf-lead">Part of SLN’s mission is to build genuine communities. We bring young people together, so they can find each other, learn from each other and do more together.</p>
-      </div>
-      <!-- The four ways, each with its own photograph. Nothing moves or scrolls (Alex 2026-12-13: "just display 4 relevant photos"). -->
-      <ul class="rf-cards rf-cards--still" role="list">
-        {ways.map((w) => (
-          <li class="rf-card">
-            <div class="rf-pic rf-pic--four">
-              <Picture src={w.photo} {...img} quality={82} widths={[400, 640, 900]} sizes="(min-width: 1100px) 25vw, 50vw" alt={w.alt} style={`object-position:${w.pos}`} />
-            </div>
-            <h3>{w.title}</h3>
-            <p>{w.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
+  <!-- Order (Alex 2026-12-14): idea, feeling, voice, what, how, what's on, future, one network, what it brings, join.
+       No two neighbours share a layout; light sections alternate white and grey; dark at Connie, Project 2030 and the close. -->
   <!-- 2b. The brief's line: each group lights in turn, on a timer -->
-  <section class="rf-sec rf-sec--tight g-paper rf-beyond rf-beyond--timed" aria-label="A community beyond your own">
+  <section class="rf-sec rf-sec--tight g-white rf-beyond rf-beyond--timed" aria-label="A community beyond your own">
     <div class="wrap">
       <p class="rf-beyond__lines" aria-label="Bringing young people together beyond the boundaries of institutions, interests and geography.">
         <span>Beyond institutions.</span>
@@ -116,6 +96,19 @@ const connieWords = [
         <span>Beyond geography.</span>
       </p>
     </div>
+  </section>
+
+  <!-- 4. Life is richer: statement, then one wide rounded photograph (orgvisor.co.uk hero picture) -->
+  <section id="c-share" class="rf-sec g-paper" aria-labelledby="rf-share">
+    <div class="wrap">
+      <div class="rf-head">
+        <h2 id="rf-share" class="rf-statement">Life is richer when we share&nbsp;it.</h2>
+        <p class="rf-lead">Community at SLN is about relationships, shared experiences and a genuine sense of belonging. You can take part whatever your role, or without one.</p>
+      </div>
+    </div>
+    <div class="wrap"><div class="rf-pic rf-pic--wide rf-gap">
+      <Picture src={shared} {...img} quality={82} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="Friends laughing together in falling snow." style="object-position:50% 35%" />
+    </div></div>
   </section>
 
   <!-- 3. Connie Kemmish, on black (orgvisor.co.uk founder block) -->
@@ -135,16 +128,60 @@ const connieWords = [
     </div>
   </section>
 
-  <!-- 3b. The network: SLN's branches on the 3D globe, in Project 2030's style -->
-  <section class="rf-sec g-white" aria-labelledby="rf-net">
-    <div class="wrap rf-net">
-      <div class="rf-net__words">
-        <h2 id="rf-net" class="rf-net__title">One Global Community.</h2>
-        <p class="rf-lead rf-lead--left">Wherever you join, you join all of it. Every branch is part of one network, and every member can meet people in all of them.</p>
-        <p class="rf-body">Locally led and internationally connected. Each branch responds to the priorities of its own community, while sharing the people, ideas and support of a network that reaches across countries.</p>
-        <div class="rf-actions rf-actions--left"><a class="rf-more rf-more--light" href="/branches">Find your branch</a></div>
+  <!-- 2. Come together: the statement, then four captioned photo cards (orgvisor.co.uk "Personal to everyone") -->
+  <section id="what" class="rf-sec g-white" aria-labelledby="rf-together">
+    <div class="wrap">
+      <div class="rf-head rf-head--split">
+        <h2 id="rf-together" class="rf-statement">Come together.</h2>
+        <p class="rf-lead">Part of SLN’s mission is to build genuine communities. We bring young people together, so they can find each other, learn from each other and do more together.</p>
       </div>
-      <div class="rf-net__dots"><Globe3D /></div>
+      <!-- The four ways, each with its own photograph. Nothing moves or scrolls (Alex 2026-12-13: "just display 4 relevant photos"). -->
+      <ul class="rf-cards rf-cards--still" role="list">
+        {ways.map((w) => (
+          <li class="rf-card">
+            <div class="rf-pic rf-pic--four">
+              <Picture src={w.photo} {...img} quality={82} widths={[400, 640, 900]} sizes="(min-width: 1100px) 25vw, 50vw" alt={w.alt} style={`object-position:${w.pos}`} />
+            </div>
+            <h3>{w.title}</h3>
+            <p>{w.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 5. SimplyMeet: photo and words side by side (orgvisor.co.uk split) -->
+  <section class="rf-sec g-paper" aria-labelledby="rf-sm">
+    <div class="wrap rf-split">
+      <div class="rf-sm-visual"><SimplyMeetVisual /></div>
+      <div>
+        <p class="rf-label rf-label--light rf-label--sm">SimplyMeet</p>
+        <h2 id="rf-sm" class="rf-h2">All of the people.<br /><span>None of the noise.</span></h2>
+        <p class="rf-lead rf-lead--left">SLN’s community lives on SimplyMeet, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
+        <p class="rf-body">SimplyMeet makes it easier to find each other. The community itself happens in person, at branch events, flagship events and wherever members choose to meet.</p>
+        <p class="rf-status">Opens to members in January 2027</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. What's on: rounded tiles (apple.com tile grid) -->
+  <section class="rf-sec g-white rf-on" aria-labelledby="rf-on">
+    <div class="wrap">
+      <div class="rf-head rf-head--split">
+        <h2 id="rf-on" class="rf-statement">Something always on.</h2>
+        <p class="rf-lead">Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
+        <p class="rf-body">Every branch runs events for members nearby. Flagship events and the online global meeting bring people together from across the network.</p>
+      </div>
+      <ul class="rf-tiles" role="list">
+        {events.map((e) => (
+          <li class={`rf-tile${e.photo ? ' rf-tile--photo' : ''}`}>
+            {e.photo && <Picture src={e.photo} {...img} quality={82} widths={[600, 900, 1080]} sizes="(min-width: 960px) 50vw, 100vw" alt={e.alt} style={`object-position:${e.pos}`} />}
+            <span class="rf-tile__meta">{e.meta}</span>
+            <h3>{e.title}</h3>
+            <p>{e.text}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -165,59 +202,27 @@ const connieWords = [
     </div>
   </section>
 
-  <!-- 4. Life is richer: statement, then one wide rounded photograph (orgvisor.co.uk hero picture) -->
-  <section id="c-share" class="rf-sec g-paper" aria-labelledby="rf-share">
-    <div class="wrap">
-      <div class="rf-head">
-        <h2 id="rf-share" class="rf-statement">Life is richer when we share&nbsp;it.</h2>
-        <p class="rf-lead">Community at SLN is about relationships, shared experiences and a genuine sense of belonging. You can take part whatever your role, or without one.</p>
+  <!-- 3b. The network: SLN's branches on the 3D globe, in Project 2030's style -->
+  <section class="rf-sec g-white" aria-labelledby="rf-net">
+    <div class="wrap rf-net rf-net--flip">
+      <div class="rf-net__words">
+        <h2 id="rf-net" class="rf-net__title">One Global Community.</h2>
+        <p class="rf-lead rf-lead--left">Wherever you join, you join all of it. Every branch is part of one network, and every member can meet people in all of them.</p>
+        <p class="rf-body">Locally led and internationally connected. Each branch responds to the priorities of its own community, while sharing the people, ideas and support of a network that reaches across countries.</p>
+        <div class="rf-actions rf-actions--left"><a class="rf-more rf-more--light" href="/branches">Find your branch</a></div>
       </div>
+      <div class="rf-net__dots"><Globe3D /></div>
     </div>
-    <div class="wrap"><div class="rf-pic rf-pic--wide rf-gap">
-      <Picture src={shared} {...img} quality={82} widths={[800, 1200, 1600, 2000]} sizes="100vw" alt="Friends laughing together in falling snow." style="object-position:50% 35%" />
-    </div></div>
-    <!-- The brief's sentence, one phrase per photograph -->
+  </section>
+
+  <!-- The brief's sentence, one phrase per photograph: its own section before the close (moved out of "Life is richer", Alex 2026-12-14) -->
+  <section class="rf-sec rf-sec--tight g-paper rf-moments" aria-label="What community brings">
     <div class="wrap rf-rail">
       <ul class="rf-rail__track" role="list" aria-label="New friendships, unexpected opportunities, different perspectives and experiences we would never have discovered alone.">
         {moments.map((m) => (
           <li class="rf-rail__card">
             <Picture src={m.photo} {...img} quality={85} widths={[500, 800, 1080]} sizes="(min-width: 960px) 34vw, 82vw" alt={m.alt} style={`object-position:${m.pos}`} />
             <p>{m.text}</p>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <!-- 5. SimplyMeet: photo and words side by side (orgvisor.co.uk split) -->
-  <section class="rf-sec g-white" aria-labelledby="rf-sm">
-    <div class="wrap rf-split">
-      <div class="rf-sm-visual"><SimplyMeetVisual /></div>
-      <div>
-        <p class="rf-label rf-label--light">SimplyMeet</p>
-        <h2 id="rf-sm" class="rf-h2">All of the people.<br /><span>None of the noise.</span></h2>
-        <p class="rf-lead rf-lead--left">SLN’s community lives on SimplyMeet, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
-        <p class="rf-body">SimplyMeet makes it easier to find each other. The community itself happens in person, at branch events, flagship events and wherever members choose to meet.</p>
-        <p class="rf-status">Opens to members in January 2027</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. What's on: rounded tiles (apple.com tile grid) -->
-  <section class="rf-sec g-paper rf-on" aria-labelledby="rf-on">
-    <div class="wrap">
-      <div class="rf-head">
-        <h2 id="rf-on" class="rf-statement">Something always on.</h2>
-        <p class="rf-lead">Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
-        <p class="rf-body rf-body--center">Every branch runs events for members nearby. Flagship events and the online global meeting bring people together from across the network.</p>
-      </div>
-      <ul class="rf-tiles" role="list">
-        {events.map((e) => (
-          <li class={`rf-tile${e.photo ? ' rf-tile--photo' : ''}`}>
-            {e.photo && <Picture src={e.photo} {...img} quality={82} widths={[600, 900, 1080]} sizes="(min-width: 960px) 50vw, 100vw" alt={e.alt} style={`object-position:${e.pos}`} />}
-            <span class="rf-tile__meta">{e.meta}</span>
-            <h3>{e.title}</h3>
-            <p>{e.text}</p>
           </li>
         ))}
       </ul>
