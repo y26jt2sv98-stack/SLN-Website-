@@ -66,8 +66,13 @@
   --nav-h: 68px;
 
   /* Shape and motion */
-  --radius: 20px;
-  --radius-sm: 10px;
+  /* Cards, photos and films share one corner and one gap (apple.com's: 11px, 12px); --r-inner is for a photo or panel
+     sitting inside a card. Buttons stay pills. Pictures of phones, tablets and app screens keep their own corners. */
+  --r-card: 11px;
+  --r-inner: 8px;
+  --gap-card: 12px;
+  --radius: var(--r-card);
+  --radius-sm: var(--r-inner);
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }

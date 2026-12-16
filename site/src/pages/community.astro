@@ -58,14 +58,6 @@ const moments = [
   { text: 'Experiences we would never have discovered alone.', photo: tower, pos: '50% 60%', alt: 'Two friends sitting on a stone wall, looking across a lake to a snow-capped mountain.' },
 ];
 
-// What membership gives you.
-const perks = [
-  { title: 'Your local branch', text: 'Join the branch where you live and take part in what it runs.' },
-  { title: 'SimplyMeet', text: 'Find and meet other members. Opens to members in January 2027.' },
-  { title: 'Events and opportunities', text: 'Invitations to meetups, flagship events and openings across the network.' },
-  { title: 'The newsletter', text: 'News from the branches, events and opportunities, straight to your inbox.' },
-];
-
 // Words supplied by Alex, 2026-12-12, verbatim.
 const connieWords = [
   "I believe one of the greatest things we can give young people is the opportunity to find one another. There is enormous value in bringing together people whose lives, experiences and ambitions might otherwise never intersect.",
@@ -103,7 +95,7 @@ const connieWords = [
     <div class="wrap">
       <div class="rf-head">
         <h2 id="rf-share" class="rf-statement">Life is richer when we share&nbsp;it.</h2>
-        <p class="rf-lead">Community at SLN is about relationships, shared experiences and a genuine sense of belonging. You can take part whatever your role, or without one.</p>
+        <p class="rf-lead">You can take part whatever your role, or without one.</p>
       </div>
     </div>
     <div class="wrap"><div class="rf-pic rf-pic--wide rf-gap">
@@ -115,7 +107,7 @@ const connieWords = [
   <section class="rf-sec rf-dark" aria-labelledby="rf-connie">
     <div class="wrap rf-connie">
       <div class="rf-pic rf-pic--port rf-connie__pic">
-        <Picture src={connieImg} {...img} quality={85} widths={[480, 640]} sizes="(min-width: 960px) 30vw, 80vw" alt="Connie Kemmish, Chief of Staff and Director of Community." />
+        <Picture src={connieImg} {...img} quality={85} widths={[480, 640, 900]} sizes="(min-width: 960px) 30vw, 80vw" alt="Connie Kemmish, Chief of Staff and Director of Community." />
       </div>
       <figure class="rf-connie__words">
         <p class="rf-label">A message from our Director of Community</p>
@@ -133,7 +125,7 @@ const connieWords = [
     <div class="wrap">
       <div class="rf-head rf-head--split">
         <h2 id="rf-together" class="rf-statement">Come together.</h2>
-        <p class="rf-lead">Part of SLN’s mission is to build genuine communities. We bring young people together, so they can find each other, learn from each other and do more together.</p>
+        <p class="rf-lead">We bring young people together, so they can find each other, learn from each other and do more together.</p>
       </div>
       <!-- The four ways, each with its own photograph. Nothing moves or scrolls (Alex 2026-12-13: "just display 4 relevant photos"). -->
       <ul class="rf-cards rf-cards--still" role="list">
@@ -158,7 +150,6 @@ const connieWords = [
         <p class="rf-label rf-label--light rf-label--sm">SimplyMeet</p>
         <h2 id="rf-sm" class="rf-h2">All of the people.<br /><span>None of the noise.</span></h2>
         <p class="rf-lead rf-lead--left">SLN’s community lives on SimplyMeet, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
-        <p class="rf-body">SimplyMeet makes it easier to find each other. The community itself happens in person, at branch events, flagship events and wherever members choose to meet.</p>
         <p class="rf-status">Opens to members in January 2027</p>
       </div>
     </div>
@@ -170,7 +161,6 @@ const connieWords = [
       <div class="rf-head rf-head--split">
         <h2 id="rf-on" class="rf-statement">Something always on.</h2>
         <p class="rf-lead">Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
-        <p class="rf-body">Every branch runs events for members nearby. Flagship events and the online global meeting bring people together from across the network.</p>
       </div>
       <ul class="rf-tiles" role="list">
         {events.map((e) => (
@@ -208,7 +198,6 @@ const connieWords = [
       <div class="rf-net__words">
         <h2 id="rf-net" class="rf-net__title">One Global Community.</h2>
         <p class="rf-lead rf-lead--left">Wherever you join, you join all of it. Every branch is part of one network, and every member can meet people in all of them.</p>
-        <p class="rf-body">Locally led and internationally connected. Each branch responds to the priorities of its own community, while sharing the people, ideas and support of a network that reaches across countries.</p>
         <div class="rf-actions rf-actions--left"><a class="rf-more rf-more--light" href="/branches">Find your branch</a></div>
       </div>
       <div class="rf-net__dots"><Globe3D /></div>
@@ -234,15 +223,12 @@ const connieWords = [
     <div class="wrap">
       <div class="rf-head">
         <h2 id="rf-join" class="rf-statement">Free, open and&nbsp;yours.</h2>
-        <p class="rf-lead">Our community is built around people, not positions. You do not need a leadership title or formal role to belong.</p>
+        <p class="rf-lead">Our community is built around people, not positions.</p>
         <div class="rf-actions">
           <a class="btn btn--lg btn--white" href="/get-involved?route=Join+the+SLN+Community#form">Become a member</a>
           <a class="rf-more" href="/branches">Find your branch</a>
         </div>
       </div>
-      <ul class="rf-cols" role="list">
-        {perks.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
-      </ul>
     </div>
   </section>
   </div>

@@ -4,28 +4,34 @@
 // The form posts to the same Cloudflare Worker as the live site (form-name "get-involved"; fields route, name, email,
 // location, age, message, consent; honeypot "company"), which stores it in the D1 database sln-forms. The fields
 // match cloudflare/worker.js FORMS exactly; do not rename them.
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import { img } from '../data/img';
+// The same three photos as the homepage's "Be part of the movement" cards, which link straight to these routes.
+import youngImg from '../assets/photos/cm-go-1800.webp';
+import proImg from '../assets/photos/ad-listen-1800.webp';
+import orgImg from '../assets/photos/rt-org-1600.webp';
 import '../styles/reference.css';
 
 const email = 'alexwreford.slnuk@gmail.com'; // the contact address published on the live site's Privacy and Safeguarding pages
 
 // The three routes in (live Join page). `route` preselects the form's first question.
 const routes = [
-  { id: 'young-people', n: '01', title: 'I’m a young leader', text: 'Join SLN Community, join a branch team or start something of your own.', tags: ['You own it', 'Real responsibility', 'Any age under 25'], cta: 'Start building', route: 'Build something' },
-  { id: 'professionals', n: '02', title: 'I’m a professional', text: 'Mentor, advise or open a door for young people in SLN.', tags: ['Mentor', 'Advise', 'Open doors'], cta: 'Back a young leader', route: 'Mentor or advise' },
-  { id: 'organisations-route', n: '03', title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies can partner with SLN.', tags: ['Partner', 'Collaborate', 'Create opportunities'], cta: 'Partner with SLN', route: 'Partner with SLN' },
+  { id: 'young-people', img: youngImg, alt: 'A young man leading a session, speaking to a room of young people.', title: 'I’m a young leader', text: 'Join SLN Community, join a branch team or start something of your own.', cta: 'Start building', route: 'Build something' },
+  { id: 'professionals', img: proImg, alt: 'A professional woman in conversation with a young man, taking notes.', title: 'I’m a professional', text: 'Mentor, advise or open a door for young people in SLN.', cta: 'Back a young leader', route: 'Mentor or advise' },
+  { id: 'organisations-route', img: orgImg, alt: 'A team meeting around a long table in an office.', title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies can partner with SLN.', cta: 'Partner with SLN', route: 'Partner with SLN' },
 ];
 // The form's first question (live Join page), plus joining the SLN team, which the Leadership page links here.
 const choices = ['Build something', 'Lead something', 'Join or start a branch', 'Join the SLN team', 'Mentor or advise', 'Partner with SLN', 'Join the SLN Community', 'Submit an event', 'Still working it out'];
 const ages = ['Under 16', '16–18', '19–24', '25+', 'Prefer not to say'];
 // Partnering with SLN (live Join page).
 const partnerships = [
-  { title: 'Projects', text: 'Work with a branch on a project in your community.', tag: 'Collaboration' },
-  { title: 'Events', text: 'Co-host a flagship, panel or skill clinic, or offer a space.', tag: 'Events · Facilities' },
-  { title: 'Expertise', text: 'Mentoring, advice and skills.', tag: 'Mentoring' },
-  { title: 'Resources', text: 'Funding, sponsorship or in-kind support that helps branches deliver.', tag: 'Funding · In kind' },
-  { title: 'Access', text: 'Open doors to communities, students and opportunities.', tag: 'Reach' },
-  { title: 'Research', text: 'Support evidence and advocacy on young people’s leadership.', tag: 'Research · Advocacy' },
+  { title: 'Projects', text: 'Work with a branch on a project in your community.' },
+  { title: 'Events', text: 'Co-host a flagship, panel or skill clinic, or offer a space.' },
+  { title: 'Expertise', text: 'Mentoring, advice and skills.' },
+  { title: 'Resources', text: 'Funding, sponsorship or in-kind support that helps branches deliver.' },
+  { title: 'Access', text: 'Open doors to communities, students and opportunities.' },
+  { title: 'Research', text: 'Support evidence and advocacy on young people’s leadership.' },
 ];
 ---
 <Base
@@ -48,11 +54,12 @@ const partnerships = [
       <ul role="list" class="gi-routes">
         {routes.map((r) => (
           <li id={r.id}>
-            <span class="gi-n">{r.n}</span>
+            <div class="gi-photo"><Picture src={r.img} {...img} widths={[480, 800]} sizes="(min-width: 900px) 30vw, 100vw" alt={r.alt} loading="eager" /></div>
+            <div class="gi-body">
             <h3>{r.title}</h3>
             <p>{r.text}</p>
-            <ul role="list" class="gi-tags">{r.tags.map((t) => <li>{t}</li>)}</ul>
             <a class="btn btn--black gi-pick" href="#form" data-route={r.route}>{r.cta} <span aria-hidden="true">→</span></a>
+            </div>
           </li>
         ))}
       </ul>
@@ -112,7 +119,7 @@ const partnerships = [
         <h2 id="g-partners" class="rf-statement gi-left">Ways to partner with&nbsp;SLN.</h2>
       </div>
       <ul role="list" class="gi-partners">
-        {partnerships.map((p) => <li><span>{p.tag}</span><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        {partnerships.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
       </ul>
       <p class="gi-partnercta"><a class="btn btn--lg btn--white gi-pick" href="#form" data-route="Partner with SLN">Talk to us about partnering <span aria-hidden="true">→</span></a></p>
     </div>
@@ -157,7 +164,7 @@ const partnerships = [
 </script>
 
 <style>
-  .rf-compact :global(.rf-sec) { padding-block: clamp(44px, 4.6vw, 76px) !important; }
+  .rf-compact :global(.rf-sec) { padding-block: clamp(64px, 8vw, 128px) !important; }
   .rf-compact :global(.rf-statement) { font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem); }
   .rf-compact :global(.rf-lead) { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem); }
   .gi-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(20px, 4vw, 64px); align-items: end; margin-bottom: clamp(24px, 2.8vw, 40px); }
@@ -165,28 +172,32 @@ const partnerships = [
 
   /* Routes */
   .gi-routes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .gi-routes > li { display: flex; flex-direction: column; padding: clamp(22px, 2.4vw, 34px); border-radius: 24px; background: var(--paper); scroll-margin-top: 80px; }
-  .gi-n { font-size: 0.875rem; font-weight: 600; color: var(--blue); }
-  .gi-routes h3 { margin: 14px 0 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
+  .gi-routes > li { display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r-card); background: var(--paper); scroll-margin-top: 80px; }
+  .gi-photo { aspect-ratio: 16 / 9; overflow: hidden; }
+  .gi-photo :global(picture), .gi-photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .gi-body { flex: 1; display: flex; flex-direction: column; padding: clamp(20px, 2vw, 28px); }
+  .gi-routes h3 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
   .gi-routes p { margin: 10px 0 0; color: var(--ink-2); line-height: 1.55; }
   .gi-tags { list-style: none; margin: 16px 0 22px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
   .gi-tags li { padding: 5px 11px; border-radius: 999px; background: #fff; font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
+  .gi-routes p { margin-bottom: 24px; }
   .gi-routes .btn { margin-top: auto; align-self: flex-start; }
 
   /* Form */
   .gi-formrow { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 80px); align-items: start; }
   .gi-formintro .rf-lead { margin-top: 14px; }
-  .gi-next { margin-top: clamp(22px, 2.4vw, 32px); padding: 20px 22px; border-radius: 20px; background: #fff; }
+  .gi-next { margin-top: clamp(22px, 2.4vw, 32px); padding: 20px 22px; border-radius: var(--r-inner); background: #fff; }
   .gi-next strong { font-weight: 600; }
   .gi-next p { margin: 4px 0 0; color: var(--ink-2); line-height: 1.5; }
-  .gi-form, .gi-done { padding: clamp(22px, 2.6vw, 36px); border-radius: 28px; background: #fff; }
+  .gi-form, .gi-done { padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-card); background: #fff; }
   .gi-form { display: grid; gap: 16px; }
   .gi-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
   .gi-field { display: grid; gap: 7px; margin: 0; padding: 0; border: 0; min-width: 0; }
+  legend.gi-label { margin-bottom: 10px; }
   .gi-label { padding: 0; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
   .gi-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .gi-form input[type='text'], .gi-form input[type='email'], .gi-form select, .gi-form textarea {
-    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink);
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-inner); background: #fff; color: var(--ink);
     font: inherit; font-size: 1rem; transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
   }
   .gi-form textarea { resize: vertical; min-height: 104px; }
@@ -211,7 +222,7 @@ const partnerships = [
   /* Partnerships */
   #organisations { scroll-margin-top: 68px; }
   .gi-partners { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-  .gi-partners li { padding: clamp(20px, 2vw, 28px); border-radius: 22px; background: #141418; border: 1px solid #24242b; }
+  .gi-partners li { padding: clamp(20px, 2vw, 28px); border-radius: var(--r-card); background: #141418; border: 1px solid #24242b; }
   .gi-partners span { font-size: 0.8125rem; font-weight: 600; color: #a9a9ff; }
   .gi-partners h3 { margin: 10px 0 0; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; color: #f5f5f7; }
   .gi-partners p { margin: 8px 0 0; color: #a1a1a6; line-height: 1.5; }

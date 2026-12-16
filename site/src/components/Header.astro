@@ -94,6 +94,14 @@ const current = (href: string) => path === href || path.startsWith(href + '/');
   }
   .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--ink); }
   .hdr__cta { flex: none; }
+  /* The header's button is a squircle (the app-icon curve); buttons on the page itself stay pills. Browsers that cannot
+     draw the curve yet (Safari, Firefox) get an ordinary rounded corner of about the same visible size. */
+  .hdr__cta { border-radius: 9px; }
+  .menu__cta { border-radius: 12px; }
+  @supports (corner-shape: squircle) {
+    .hdr__cta { border-radius: 16px; corner-shape: squircle; }
+    .menu__cta { border-radius: 21px; corner-shape: squircle; }
+  }
 
   .hdr__menu { display: none; }
 

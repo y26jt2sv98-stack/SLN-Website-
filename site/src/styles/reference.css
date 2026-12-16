@@ -20,7 +20,7 @@
   .rf-label--light { color: var(--blue); }
 
   /* Photography: big rounded frames inside the margins */
-  .rf-pic { position: relative; overflow: hidden; border-radius: 24px; background: var(--paper); }
+  .rf-pic { position: relative; overflow: hidden; border-radius: var(--r-card); background: var(--paper); }
   .rf-dark .rf-pic { background: #16161b; }
   .rf-pic picture, .rf-pic img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; filter: none !important; }
   .rf-pic img { transition: transform 0.9s var(--ease); }
@@ -53,8 +53,8 @@
   .rf-status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--blue); }
 
   /* Event tiles: two large, three smaller */
-  .rf-tiles { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
-  .rf-tile { grid-column: span 2; display: flex; flex-direction: column; min-height: 260px; padding: clamp(28px, 2.6vw, 40px); border-radius: 24px; background: var(--paper); }
+  .rf-tiles { list-style: none; margin: clamp(48px, 6vw, 80px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap-card); }
+  .rf-tile { grid-column: span 2; display: flex; flex-direction: column; min-height: 260px; padding: clamp(28px, 2.6vw, 40px); border-radius: var(--r-card); background: var(--paper); }
   .rf-tile:nth-child(-n+2) { grid-column: span 3; min-height: 300px; }
   .rf-tile__meta { align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: var(--white); font-size: 0.8125rem; font-weight: 500; color: var(--ink-2); }
   .rf-tile h3 { margin: auto 0 0; padding-top: 48px; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
@@ -185,7 +185,7 @@
 /* ---------- Community, second refinement ---------- */
 /* Sticky story: the photograph holds while the steps scroll */
 .rf-story { margin-top: clamp(56px, 7vw, 104px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(48px, 7vw, 112px); }
-.rf-story__media { position: sticky; top: calc(var(--nav-h) + 6svh); height: calc(88svh - var(--nav-h)); max-height: 760px; border-radius: 24px; overflow: hidden; background: var(--paper); }
+.rf-story__media { position: sticky; top: calc(var(--nav-h) + 6svh); height: calc(88svh - var(--nav-h)); max-height: 760px; border-radius: var(--r-card); overflow: hidden; background: var(--paper); }
 .rf-story__frame { position: absolute; inset: 0; opacity: 0; transform: scale(1.04); transition: opacity 0.8s var(--ease), transform 1.4s var(--ease); }
 .rf-story__frame.is-on { opacity: 1; transform: none; }
 .rf-story__frame picture, .rf-story__frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -216,9 +216,9 @@
 
 /* The rail */
 .rf-rail { margin-top: clamp(40px, 5vw, 72px); }
-.rf-rail__track { list-style: none; margin: 0; padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2)); display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); scrollbar-width: none; }
+.rf-rail__track { list-style: none; margin: 0; padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2)); display: flex; gap: var(--gap-card); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); scrollbar-width: none; }
 .rf-rail__track::-webkit-scrollbar { display: none; }
-.rf-rail__card { position: relative; flex: 0 0 clamp(280px, 34vw, 500px); aspect-ratio: 4 / 5; border-radius: 24px; overflow: hidden; scroll-snap-align: start; background: var(--ink); }
+.rf-rail__card { position: relative; flex: 0 0 clamp(280px, 34vw, 500px); aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; scroll-snap-align: start; background: var(--ink); }
 .rf-rail__card picture, .rf-rail__card img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .rf-rail__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0) 45%); }
 .rf-rail__card p { position: absolute; z-index: 1; left: clamp(22px, 2.4vw, 32px); right: clamp(22px, 2.4vw, 32px); bottom: clamp(22px, 2.4vw, 32px); margin: 0; color: #fff; font-size: clamp(1.5rem, 1rem + 1.4vw, 2.375rem); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance; }
@@ -254,7 +254,7 @@
 /* the photographs: a plain grid, nothing slides */
 .rf-rail .rf-rail__track { padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; scroll-snap-type: none; }
 .rf-rail .rf-rail__card { flex: none; }
-@media (max-width: 959px) { .rf-rail .rf-rail__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .rf-rail__card p { font-size: 1.125rem; } }
+@media (max-width: 959px) { .rf-rail .rf-rail__track { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-card); } .rf-rail__card p { font-size: 1.125rem; } }
 .rf-story--timed .rf-story__media { aspect-ratio: 1 / 1; max-height: min(600px, calc(100svh - var(--nav-h) - 80px)); width: 100%; justify-self: center; }
 .rf-rail .rf-rail__card p { font-size: clamp(1.125rem, 0.8rem + 0.85vw, 1.75rem); }
 @media (max-width: 959px) { .rf-rail .rf-rail__card p { font-size: 1rem; left: 14px; right: 14px; bottom: 14px; letter-spacing: -0.02em; } }
@@ -282,10 +282,10 @@
 .rf-net__title { font-size: clamp(2.75rem, 1.2rem + 5.6vw, 6.25rem); letter-spacing: -0.045em; }
 .rf-cards--still, .rf-on .rf-tiles { margin-top: clamp(48px, 6vw, 88px); }
 .rf-cards--still { gap: 40px 24px; }
-.rf-on .rf-tiles { gap: 24px; }
+.rf-on .rf-tiles { gap: var(--gap-card); }
 .rf-rail { margin-top: 24px; }
-.rf-rail .rf-rail__track { gap: 24px; }
-@media (max-width: 959px) { .rf-rail { margin-top: 12px; } .rf-rail .rf-rail__track { gap: 12px; } .rf-cards--still { gap: 32px 12px; } .rf-on .rf-tiles { gap: 12px; } }
+.rf-rail .rf-rail__track { gap: var(--gap-card); }
+@media (max-width: 959px) { .rf-rail { margin-top: 12px; } .rf-rail .rf-rail__track { gap: var(--gap-card); } .rf-cards--still { gap: 32px 12px; } .rf-on .rf-tiles { gap: var(--gap-card); } }
 
 /* ---------- Compact Community (Alex 2026-12-13: "try one with less white space. a more compact version") ---------- */
 .rf-compact .rf-sec { padding-block: clamp(56px, 6.5vw, 104px); }
@@ -317,7 +317,7 @@
 .rf-gen__title { margin: 0; font-size: clamp(2.5rem, 1.2rem + 4.4vw, 5rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; color: var(--on-night); text-wrap: balance; }
 .rf-gen .rf-lead { text-align: left; margin: 20px 0 0; max-width: 34rem; }
 .rf-gen .rf-more { display: inline-block; margin-top: 24px; }
-.rf-gen__film { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; border-radius: 24px; overflow: hidden; background: #111; }
+.rf-gen__film { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: 78svh; justify-self: end; border-radius: var(--r-card); overflow: hidden; background: #111; }
 .rf-gen__film .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .rf-gen__film .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
 @media (max-width: 859px) { .rf-gen { grid-template-columns: 1fr; } .rf-gen__film { justify-self: stretch; max-height: none; } }
@@ -335,10 +335,10 @@
 
 /* ---------- Dense Community (Alex 2026-12-14: "too much empty space making it seem as though it lacks substance").
    Technology-page spacing, headings beside their words instead of stacked in the middle, every section about one screen. */
-.rf-dense .rf-sec { padding-block: clamp(44px, 4.6vw, 76px); }
+.rf-dense .rf-sec { padding-block: clamp(64px, 8vw, 128px); }
 /* the Beyond band keeps its own space and full-size lines (Alex 2026-12-13, confirmed 2026-12-14) */
 .rf-dense .rf-sec.rf-beyond { padding-block: clamp(80px, 8vw, 128px); }
-.rf-dense .rf-sec.rf-moments:has(.rf-rail) { padding-block: clamp(44px, 4.6vw, 76px); }
+.rf-dense .rf-sec.rf-moments:has(.rf-rail) { padding-block: clamp(64px, 8vw, 128px); }
 .rf-dense .rf-statement, .rf-dense .rf-net__title, .rf-dense .rf-gen__title { font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.5rem); }
 .rf-dense .rf-lead { font-size: clamp(1.125rem, 1rem + 0.35vw, 1.25rem); }
 .rf-dense .rf-cards--still, .rf-dense .rf-on .rf-tiles, .rf-dense .rf-gap { margin-top: clamp(28px, 3vw, 44px); }
@@ -352,9 +352,10 @@
 .rf-dense .rf-on .rf-tile:not(.rf-tile--photo) { background: var(--paper); }
 .rf-dense .rf-on .rf-tile--photo h3 { font-size: clamp(1.375rem, 1rem + .8vw, 1.875rem) !important; }
 @media (min-width: 960px) {
-  .rf-head--split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 88px); align-items: end; max-width: none; text-align: left; }
-  .rf-head--split > h2 { grid-row: 1 / span 3; align-self: end; }
+  .rf-head--split { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: clamp(40px, 5vw, 88px); align-items: start; max-width: none; text-align: left; }
+  .rf-head--split > h2 { grid-row: 1 / span 3; align-self: start; } /* heading and text start level */
   .rf-head--split > p { grid-column: 2; margin: 0; max-width: 34rem; }
+  .rf-head--split > h2 + p { margin-top: 0.35em; }
   .rf-head--split > p + p { margin-top: 12px; }
 }
 @media (min-width: 960px) {
@@ -381,3 +382,9 @@
 .rf-dense .rf-on .rf-tile--photo p { color: rgb(255 255 255 / 0.9); }
 /* SimplyMeet's label in the same lighter blue as its visual (Alex 2026-12-14) */
 .rf-label--sm { color: #2f6bff; }
+
+/* A message from a leader: the portrait fills its column, so it holds its own beside the words (2026-12-15). */
+@media (min-width: 960px) {
+  .rf-connie, .rf-compact .rf-connie { grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(48px, 6vw, 96px); }
+  .rf-connie__pic, .rf-compact .rf-connie__pic, .rf-dense .rf-connie__pic { max-width: none; width: 100%; }
+}

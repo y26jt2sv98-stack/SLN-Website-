@@ -28,8 +28,6 @@ const leadImgs: Record<string, ImageMetadata> = { edinburgh: sophieImg };
 const leadTitles: Record<string, string> = { edinburgh: 'Director of Legal Affairs and Branch Director, Edinburgh' };
 
 
-const capitalise = (t: string) => t[0].toUpperCase() + t.slice(1);
-const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
 const cityImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/cities/*.webp', { eager: true });
 const cityImg = (key: string) => cityImgs[`../assets/photos/cities/${key === 'chennai' ? 'india' : key}.webp`]?.default;
 const target = (label: string) => targets2030.find((t) => t.label === label)?.value;
@@ -83,14 +81,6 @@ const activities = [
   { img: clinicImg, alt: 'A young woman pointing to sticky notes on a wall during a workshop.', short: 'Clinics', title: 'Skill clinics and panels', text: 'Hands-on sessions that build one skill, and experienced speakers answering young people’s questions.' },
 ];
 
-const steps = [
-  { title: 'Identify local needs', text: 'Work out what the community actually needs before building anything.' },
-  { title: 'Develop practical initiatives', text: 'Bring young people together around the need and give each a real role.' },
-  { title: 'Deliver meaningful work', text: 'Lead the initiative through, drawing on the network for help and ideas.' },
-  { title: 'Evaluate and share', text: 'Record what changed and feed it back so the next branch starts further ahead.' },
-];
-
-
 const start = [
   { title: 'Talk to us', text: 'Tell us where you are and what young people there need.' },
   { title: 'Lead it', text: 'Become the Branch Director and recruit a founding team.' },
@@ -128,7 +118,6 @@ const start = [
           <p class="b-label b-label--dark">Where we are</p>
           <h2 id="b-route-title" class="b-h2 b-h2--dark">From Aberdeen <span class="b-grey-dark">to Chennai.</span></h2>
         </div>
-        <p class="b-head__note b-head__note--dark">{capitalise(inWords(branches.length))} branches across {list(branchCountries)}.</p>
       </div>
       <ul role="list" class="b-route__grid" data-reveal>
       {route.map((b) => {
@@ -139,7 +128,7 @@ const start = [
             <div class="b-route__body">
               <h3 class="b-route__name">{b.name}{b.flagship && <span class="b-route__flag">Flagship</span>}</h3>
               <p class="b-route__region">{b.region}</p>
-              <p class="b-route__detail">{b.lead ? <>Led by <span class="b-route__who">{b.lead.split(',')[0]}</span>,{b.lead.slice(b.lead.indexOf(',') + 1)}.</> : b.detail}</p>
+              {b.lead && <p class="b-route__detail">Led by <span class="b-route__who">{b.lead.split(',')[0]}</span></p>}
             </div>
           </li>
         );
@@ -163,7 +152,6 @@ const start = [
           <li class="b-role2">
             <span class="b-role2__icon"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={icons[t.icon]} /></span>
             <h3 class="b-role2__name">{t.role}</h3>
-            <p class="b-role2__text">{t.text}</p>
           </li>
         ))}
       </ul>
@@ -176,7 +164,6 @@ const start = [
       <div class="b-city__text" data-reveal>
         <p class="b-label">Flagship branch · {cityFilms[0].b.flagship}</p>
         <h2 id="b-city-0" class="b-city__title">{cityFilms[0].b.name}.</h2>
-        <p class="b-city__line">Our flagship branch in {cityFilms[0].b.flagship}.</p>
         {cityFilms[0].b.lead && (
           <div class="b-lead">
             {leadImgs[cityFilms[0].b.key] && <Picture class="b-lead__img" src={leadImgs[cityFilms[0].b.key]} {...img} widths={[300, 600]} sizes="(min-width: 900px) 220px, 40vw" alt={cityFilms[0].b.lead.split(',')[0]} />}
@@ -215,11 +202,11 @@ const start = [
       <div class="b-std__intro" data-reveal>
         <p class="b-label">What every branch does</p>
         <h2 id="b-std-title" class="b-h2">Freedom to choose. <span class="b-grey">A standard to meet.</span></h2>
-        <p class="b-std__lead">Branches decide what to work on. In return, every branch works to the same values, policies and standards, so a young person gets the same SLN wherever they join.</p>
+        <p class="b-std__lead">Branches decide what to work on. In return, every branch works to the same standards.</p>
       </div>
       <ol class="b-std__grid" data-reveal>
         {standards.map((s, i) => (
-          <li class="b-std__card"><p class="b-std__n">{String(i + 1).padStart(2, '0')}</p><h3 class="b-std__title">{s.title}</h3><p class="b-std__text">{s.text}</p></li>
+          <li class="b-std__card"><p class="b-std__n">{String(i + 1).padStart(2, '0')}</p><h3 class="b-std__title">{s.title}</h3></li>
         ))}
       </ol>
     </div>
@@ -231,7 +218,6 @@ const start = [
       <div class="b-city__text" data-reveal>
         <p class="b-label">Flagship branch · {cityFilms[1].b.flagship}</p>
         <h2 id="b-city-1" class="b-city__title">{cityFilms[1].b.name}.</h2>
-        <p class="b-city__line">Our flagship branch in {cityFilms[1].b.flagship}.</p>
         {cityFilms[1].b.lead && (
           <div class="b-lead">
             {leadImgs[cityFilms[1].b.key] && <Picture class="b-lead__img" src={leadImgs[cityFilms[1].b.key]} {...img} widths={[300, 600]} sizes="(min-width: 900px) 220px, 40vw" alt={cityFilms[1].b.lead.split(',')[0]} />}
@@ -243,20 +229,6 @@ const start = [
         <video class="film__video" src={cityFilms[1].src} data-poster={cityFilms[1].poster} muted loop playsinline preload="none" aria-label={`SLN ${cityFilms[1].b.name} branch film`}></video>
         <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
       </div>
-    </div>
-  </section>
-
-  <!-- 5. Approach -->
-  <section class="b-dark" aria-labelledby="b-steps-title">
-    <div class="wrap">
-      <div class="b-head" data-reveal>
-        <h2 id="b-steps-title" class="b-h2 b-h2--dark">From ideas <span class="b-grey-dark">to outcomes.</span></h2>
-      </div>
-      <ol class="b-steps" data-reveal>
-        {steps.map((s, i) => (
-          <li class="b-step"><p class="b-step__n">{i + 1}</p><h3 class="b-step__title">{s.title}</h3><p class="b-step__text">{s.text}</p></li>
-        ))}
-      </ol>
     </div>
   </section>
 
@@ -317,7 +289,7 @@ const start = [
   .b-h2--dark { color: #fff; }
   .b-sec { padding-block: clamp(44px, 8vh, 120px); }
   .b-sec--paper { background: var(--paper); }
-  .b-sec--tight { padding-block: clamp(32px, 5.5vh, 96px); }
+  .b-sec--tight { padding-block: clamp(64px, 8vw, 128px); }
   .b-sec--tight .b-head { margin-bottom: clamp(20px, 3.5vh, 48px); }
   .b-dark { background: #000; color: #f5f5f7; padding-block: clamp(56px, 9vh, 120px); }
   .b-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 64px; flex-wrap: wrap; margin-bottom: clamp(32px, 5vh, 64px); }
@@ -340,9 +312,9 @@ const start = [
   /* 2. All branches */
   .b-route { background: #000; color: #f5f5f7; padding-block: clamp(36px, 6vh, 96px); }
   .b-route .b-head { margin-bottom: clamp(20px, 3.5vh, 44px); }
-  .b-route__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1vw, 16px); }
-  .b-route__card { display: grid; grid-template-columns: clamp(96px, min(11vw, 17vh), 200px) 1fr; gap: clamp(14px, 1.3vw, 22px); align-items: center; padding: clamp(8px, 0.8vw, 12px); background: #161617; border-radius: 20px; }
-  .b-route__img { aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #1d1d1f; }
+  .b-route__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); }
+  .b-route__card { display: grid; grid-template-columns: clamp(96px, min(11vw, 17vh), 200px) 1fr; gap: clamp(14px, 1.3vw, 22px); align-items: center; padding: clamp(8px, 0.8vw, 12px); background: #161617; border-radius: var(--r-card); }
+  .b-route__img { aspect-ratio: 1; border-radius: var(--r-inner); overflow: hidden; background: #1d1d1f; }
   .b-route__img :global(picture), .b-route__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .b-route__body { padding-right: 8px; }
   .b-route__name { font-size: clamp(1.25rem, min(1.8vw, 3.2vh), 1.875rem); letter-spacing: -0.035em; line-height: 1.05; color: #fff; }
@@ -371,7 +343,7 @@ const start = [
   .b-city__line { margin-top: clamp(18px, 3vh, 28px); font-size: clamp(1.0625rem, min(1.35vw, 2.4vh), 1.375rem); line-height: 1.45; color: var(--ink-2); max-width: 30ch; }
   .b-city--dark .b-city__line { color: #a1a1a6; }
   .b-city__film { flex: none; }
-  .film { position: relative; height: min(calc(100svh - var(--nav-h) - 2 * clamp(36px, 5.5vh, 80px)), 820px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #111; }
+  .film { position: relative; height: min(calc(100svh - var(--nav-h) - 2 * clamp(36px, 5.5vh, 80px)), 820px); aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: #111; }
   .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
   .film__sound:hover { background: rgba(0,0,0,0.8); }
@@ -391,8 +363,8 @@ const start = [
   .b-work__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vh, 36px); }
   .b-work__h { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
   .b-work__sub { font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; }
-  .b-work__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 10px; }
-  .b-work__card { position: relative; height: clamp(420px, 60vh, 640px); border-radius: 20px; overflow: hidden; color: #fff; background: var(--paper); }
+  .b-work__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: var(--gap-card); }
+  .b-work__card { position: relative; height: clamp(420px, 60vh, 640px); border-radius: var(--r-card); overflow: hidden; color: #fff; background: var(--paper); }
   .b-work__card :global(picture), .b-work__card :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .b-work__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82)); }
   .b-work__label { position: absolute; left: clamp(18px, 1.8vw, 26px); right: clamp(18px, 1.8vw, 26px); bottom: clamp(18px, 1.8vw, 26px); z-index: 1; }
@@ -400,11 +372,11 @@ const start = [
   .b-work__line { margin-top: 8px; max-width: 30ch; font-size: clamp(0.875rem, 1vw, 1rem); line-height: 1.4; opacity: 0.9; }
 
   /* 4. Standards: editorial list with large numbers */
-  .b-std { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+  .b-std { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
   .b-std__lead { margin-top: clamp(18px, 2.6vh, 28px); color: var(--ink-2); font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; max-width: 38ch; }
   .b-std__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(28px, 4vw, 64px); }
-  .b-std__card { display: grid; grid-template-columns: clamp(56px, 5vw, 84px) 1fr; gap: 0 12px; padding: clamp(14px, 2.4vh, 26px) 0; border-top: 1px solid rgba(0,0,0,0.12); }
-  .b-std__n { grid-row: span 2; font-size: clamp(2rem, min(3.4vw, 6vh), 3.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: var(--ink); }
+  .b-std__card { align-items: center; display: grid; grid-template-columns: clamp(56px, 5vw, 84px) 1fr; gap: 0 12px; padding: clamp(14px, 2.4vh, 26px) 0; border-top: 1px solid rgba(0,0,0,0.12); }
+  .b-std__n { font-size: clamp(2rem, min(3.4vw, 6vh), 3.25rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; color: var(--ink); }
   .b-std__title { font-size: clamp(1.125rem, 1.45vw, 1.4375rem); letter-spacing: -0.025em; line-height: 1.15; }
   .b-std__text { margin-top: 6px; color: var(--ink-2); line-height: 1.5; font-size: clamp(0.875rem, 0.95vw, 0.9688rem); }
 
@@ -443,7 +415,7 @@ const start = [
   .b-cta__title { font-size: clamp(2.75rem, min(6vw, 10vh), 6.5rem); letter-spacing: -0.055em; line-height: 0.98; color: #fff; }
   .b-cta__line { margin: clamp(18px, 2.6vh, 28px) auto 0; color: #a1a1a6; font-size: clamp(1.0625rem, 1.4vw, 1.375rem); line-height: 1.5; max-width: 44ch; }
   .b-start { list-style: none; margin: clamp(40px, 6vh, 72px) auto 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 1100px; text-align: left; }
-  .b-start__item { background: #161617; border-radius: 18px; padding: clamp(18px, 1.8vw, 26px); }
+  .b-start__item { background: #161617; border-radius: var(--r-card); padding: clamp(18px, 1.8vw, 26px); }
   .b-start__n { font-size: 0.875rem; font-weight: 600; color: #86868b; }
   .b-start__title { margin-top: 14px; font-size: clamp(1.125rem, 1.4vw, 1.375rem); letter-spacing: -0.02em; color: #fff; }
   .b-start__text { margin-top: 6px; color: #a1a1a6; line-height: 1.45; font-size: 0.9375rem; }
@@ -452,6 +424,9 @@ const start = [
   @media (min-width: 900px) and (min-height: 600px) {
     .b-hero { min-height: calc(100svh - var(--nav-h)); display: flex; align-items: center; padding-block: clamp(24px, 6vh, 80px); }
     .b-hero > .wrap { width: 100%; }
+    .b-route, .b-people, .b-cta { min-height: calc(100svh - var(--nav-h)); display: grid; grid-template-columns: minmax(0, 1fr); align-items: safe center; }
+    /* the drawing has empty space above its circles: pull it up so the section looks even, and give the heading room */
+    .b-cta__rings { margin: calc(-0.25 * clamp(110px, 15vh, 170px)) auto clamp(32px, 5vh, 56px); }
     .b-close { min-height: calc(100svh - var(--nav-h)); max-height: 1100px; }
     .b-work__wrap { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); display: flex; flex-direction: column; }
     .b-work__grid { flex: 1; min-height: 0; }
@@ -467,7 +442,7 @@ const start = [
     .b-city__grid { flex-direction: column; align-items: stretch; gap: 28px; }
     .b-city--flip .b-city__text { order: 0; }
     .b-city__text { max-width: none; }
-    .film { height: auto; width: 100%; border-radius: 20px; }
+    .film { height: auto; width: 100%; border-radius: var(--r-card); }
     .b-work__grid, .b-roles2 { grid-template-columns: 1fr 1fr; }
 
     .b-route__grid { grid-template-columns: 1fr; }

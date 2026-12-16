@@ -30,7 +30,7 @@ const { photo, name, role, label, words, theme = 'light', id } = Astro.props;
   .msg--grey { background: var(--paper); color: var(--ink); }
   .msg--dark { background: var(--ink); color: var(--on-night); }
   .msg__grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 3.4vw, 56px); align-items: start; }
-  .msg__photo { border-radius: 20px; overflow: hidden; aspect-ratio: 4 / 5; width: clamp(120px, min(13vw, 24vh), 210px); }
+  .msg__photo { border-radius: var(--r-card); overflow: hidden; aspect-ratio: 4 / 5; width: clamp(120px, min(13vw, 24vh), 210px); }
   .msg__photo :global(picture), .msg__photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; filter: none !important; }
   .msg__body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(24px, 3.4vw, 56px); }
   .msg__label { grid-column: 1 / -1; font-size: var(--t-meta); font-weight: 500; letter-spacing: 0; color: var(--muted); margin-bottom: clamp(14px, 2.2vh, 24px); }

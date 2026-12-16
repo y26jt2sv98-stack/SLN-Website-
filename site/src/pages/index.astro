@@ -58,7 +58,6 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
         <div class="belief__body">
           <p>The Student Leadership Network is an entirely youth-led international nonprofit, founded on the belief that age should not be an unnecessary barrier to ambition, responsibility or contribution.</p>
           <p>Our mission is to engage young people in meaningful community action, build genuine communities and change the culture surrounding youth leadership.</p>
-          <p>We believe society should encourage initiative, trust young people with meaningful responsibility and recognise the contribution they are capable of making today.</p>
         </div>
         <div class="belief__foot">
           <a class="btn btn--lg btn--black belief__btn" href="/advocacy">Our advocacy</a>
@@ -166,13 +165,14 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
     <div class="wrap">
       <div class="team__head" data-reveal>
         <div>
-          <div class="team__title"><h2 id="team-title">Our team</h2><a class="btn btn--black" href="/leadership">Leadership team</a></div>
+          <h2 id="team-title">Our team</h2>
           <p class="team__lead">Led by young people at every level.</p>
         </div>
         <div class="team__side">
           <p>From international leadership to the teams that run each branch, SLN is built by the people it serves.</p>
           <div class="team__actions">
             <a class="btn" href="/get-involved?route=Join+the+SLN+team#form">Join our team</a>
+            <a class="link" href="/leadership">Meet the leadership team</a>
           </div>
         </div>
       </div>
@@ -213,7 +213,6 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
           </li>
         ))}
       </ul>
-      <p class="join__all" data-reveal><a class="btn btn--lg" href="/get-involved">Get involved</a></p>
     </div>
   </section>
 </Base>
@@ -224,9 +223,9 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .hero__text { position: relative; z-index: 2; margin-block: auto; padding-block: 24px; }
   .hero__photo { position: absolute; inset: 0; overflow: hidden; }
   .hero__photo :global(picture), .hero__photo :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; }
-  .hero__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 50% 50%, rgba(0,0,0,0.55), rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.3)); }
+  .hero__photo::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 52% 58% at 50% 52%, rgba(0,0,0,0.6), rgba(0,0,0,0.42) 45%, rgba(0,0,0,0) 100%), linear-gradient(180deg, rgba(0,0,0,0.5), rgba(0,0,0,0.38)); } /* darkest behind the words: the crowd is busy */
   .hero__title { font-size: clamp(3.25rem, min(8.4vw, 13vh), 8.5rem); letter-spacing: -0.045em; line-height: 0.94; color: #fff; }
-  .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); color: rgba(255,255,255,0.9); max-width: 18.62em; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
+  .hero__sub { font-size: clamp(1.1875rem, 1.7vw, 1.625rem); font-weight: 500; color: #fff; max-width: 18.62em; margin: clamp(20px, 2.4vw, 32px) auto clamp(28px, 3vw, 40px); line-height: 1.35; letter-spacing: -0.012em; }
   .hero__actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 699px) { .hero { min-height: 600px; } .hero__photo :global(img) { object-position: 50% 55%; } }
   @media (max-width: 699px) {
@@ -242,7 +241,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .belief__body p { margin: 0; }
   .belief__key { color: var(--muted); }
   .belief__btn { margin-top: 0; }
-  .film { position: relative; height: min(76vh, 760px); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; background: #111; }
+  .film { position: relative; height: min(76vh, 760px); aspect-ratio: 4 / 5; border-radius: var(--r-card); overflow: hidden; background: #111; }
   .film__video { display: block; width: 100%; height: 100%; object-fit: cover; }
   .film__sound { position: absolute; right: 14px; bottom: 14px; min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.6); color: #fff; font: 600 0.8125rem/1 var(--font); cursor: pointer; }
   .film__sound:hover { background: rgba(0,0,0,0.8); }
@@ -252,7 +251,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
     .belief__in { text-align: center; gap: 24px; }
     .belief__title { margin-inline: auto; }
     .belief__body { margin-inline: auto; }
-    .film { height: auto; width: 100%; max-width: 520px; margin-inline: auto; border-radius: 20px; }
+    .film { height: auto; width: 100%; max-width: 520px; margin-inline: auto; border-radius: var(--r-card); }
   }
 
   /* ---------- 3. What we do ---------- */
@@ -260,8 +259,8 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .pillars__head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px 40px; flex-wrap: wrap; margin-bottom: clamp(20px, 3vh, 36px); }
   .pillars__head h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
   .pillars__sub { font-size: clamp(1.375rem, 2.2vw, 2.125rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; }
-  .pillars__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0; padding: 0; }
-  .pillar a { position: relative; display: block; height: clamp(420px, 60vh, 640px); border-radius: 20px; overflow: hidden; color: #fff; text-decoration: none; background: var(--paper); }
+  .pillars__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); margin: 0; padding: 0; }
+  .pillar a { position: relative; display: block; height: clamp(420px, 60vh, 640px); border-radius: var(--r-card); overflow: hidden; color: #fff; text-decoration: none; background: var(--paper); }
   .pillar :global(picture), .pillar :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
   .pillar a:hover :global(img) { transform: scale(1.03); }
   .pillar a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(0, 0, 0, 0.82)); }
@@ -270,7 +269,7 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .pillar__line { margin-top: 8px; max-width: 30ch; font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.4; opacity: 0.9; }
   .pillar__btn { margin-top: 16px; min-height: 40px; padding-inline: 18px; font-size: 0.9375rem; }
   @media (max-width: 899px) {
-    .pillars { padding-block: var(--sec); }
+    .pillars { padding-block: 0 var(--sec); } /* white follows white: one gap, not two */
     .pillars__grid { grid-template-columns: 1fr; }
     .pillar a { height: auto; aspect-ratio: 4 / 3; }
   }
@@ -289,8 +288,8 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .branches__btn { margin-top: 4px; }
   .branches__count { margin: 22px 0 10px; color: var(--muted); }
   .branches__count strong { color: var(--ink); font-weight: 600; }
-  .cities { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: 10px; margin: 0; height: 100%; }
-  .city { position: relative; border-radius: 16px; overflow: hidden; background: var(--paper); min-height: 0; }
+  .cities { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); gap: var(--gap-card); margin: 0; height: 100%; }
+  .city { position: relative; border-radius: var(--r-card); overflow: hidden; background: var(--paper); min-height: 0; }
   .city :global(picture), .city :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .city::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgba(0, 0, 0, 0.55)); }
   .city__label { position: absolute; left: 14px; right: 12px; bottom: 12px; z-index: 1; color: #fff; }
@@ -302,7 +301,10 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
     .cities { height: auto; grid-template-rows: none; }
     .city { aspect-ratio: 4 / 3; }
   }
-  @media (max-width: 559px) { .cities { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 559px) {
+    .cities { grid-template-columns: 1fr 1fr; }
+    .city:last-child:nth-child(odd) { grid-column: 1 / -1; aspect-ratio: 8 / 3; } /* an odd one out fills its row */
+  }
 
   /* ---------- 5. Project 2030 ---------- */
   .p2030 { background: #000; color: #f5f5f7; overflow: hidden; }
@@ -322,19 +324,23 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .team { background: #fff; padding-block: var(--sec); }
   .team__head { display: flex; justify-content: space-between; align-items: end; gap: 24px 64px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vh, 48px); }
   .team__head h2 { font-size: clamp(3rem, 6.4vw, 6rem); letter-spacing: -0.05em; line-height: 0.92; }
-  .team__title { display: flex; align-items: center; gap: 20px 28px; flex-wrap: wrap; }
   .team__lead { font-size: clamp(1.375rem, 2.2vw, 2rem); font-weight: 600; color: var(--muted); letter-spacing: -0.025em; margin-top: 14px; line-height: 1.15; }
-  .team__side { max-width: 34ch; }
-  .team__side p { color: var(--ink-2); }
-  .team__actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 18px; }
-  .faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.2vw, 16px); margin: 0; }
-  .face { aspect-ratio: 1; border-radius: 20px; overflow: hidden; background: var(--paper); }
+  .team__side p { color: var(--ink-2); max-width: 40ch; }
+  .team__actions { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-top: 18px; }
+  @media (min-width: 900px) { .team__side { flex: none; } .team__actions { flex-wrap: nowrap; white-space: nowrap; } }
+  .faces { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap-card); margin: 0; }
+  .face { aspect-ratio: 1; border-radius: var(--r-card); overflow: hidden; background: var(--paper); }
   .face :global(picture), .face :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
   @media (min-width: 900px) and (min-height: 600px) {
     .team { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 36px; }
     .faces { width: min(100%, calc((100svh - var(--nav-h) - 300px) * 2.5)); margin-inline: auto; }
   }
-  @media (max-width: 699px) { .faces { grid-template-columns: repeat(5, 1fr); gap: 6px; } .face { border-radius: 10px; } }
+  /* Phones: portraits big enough to recognise, in one row that swipes sideways to the screen's edge. */
+  @media (max-width: 699px) {
+    .faces { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+    .faces::-webkit-scrollbar { display: none; }
+    .face { flex: 0 0 min(42%, 220px); scroll-snap-align: start; }
+  }
   .today { position: relative; height: calc(100svh - var(--nav-h)); min-height: 520px; max-height: 1100px; overflow: hidden; color: #fff; }
   .today > :global(picture), .today > :global(picture) :global(img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
   .today::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.12) 45%, rgba(0,0,0,0) 70%); }
@@ -345,16 +351,14 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .p2030__title { font-size: clamp(1.75rem, 3.4vw, 3.25rem); letter-spacing: -0.035em; line-height: 1.08; color: #a1a1a6; margin-inline: auto; }
   @media (min-width: 700px) { .p2030__title { white-space: nowrap; } }
 
-  @media (max-width: 899px) {
-      .p2030__stage { min-height: 0; }
-    }
+  @media (max-width: 899px) { .p2030__targets { padding-bottom: var(--sec); } }
 
   /* ---------- 7. Get involved ---------- */
   .join__head { text-align: center; margin-bottom: clamp(48px, 5vw, 80px); }
   .join__head h2 { font-size: var(--t-h1); letter-spacing: -0.035em; }
   .join__head .lead { margin: 20px auto 0; max-width: 44ch; }
-  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0; }
-  .path a { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-radius: 24px; overflow: hidden; text-decoration: none; color: inherit; }
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap-card); margin: 0; }
+  .path a { display: flex; flex-direction: column; height: 100%; background: var(--paper); border-radius: var(--r-card); overflow: hidden; text-decoration: none; color: inherit; }
   .path__img { aspect-ratio: 4 / 3; overflow: hidden; }
   .path__img :global(picture), .path__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
   .path a:hover .path__img :global(img) { transform: scale(1.03); }
@@ -363,17 +367,16 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   .path__text { color: var(--ink-2); margin-top: 8px; flex: 1; font-size: clamp(1rem, 1.1vw, 1.0625rem); line-height: 1.45; }
   .path__btn { align-self: flex-start; margin-top: 16px; }
   .path a:hover .path__btn { background: var(--blue); color: #fff; }
-  .join__all { text-align: center; margin-top: clamp(48px, 5vw, 72px); }
   @media (max-width: 899px) {
-    .paths { grid-template-columns: 1fr; gap: 12px; }
-    .path a { border-radius: 20px; }
+    .paths { grid-template-columns: 1fr; gap: var(--gap-card); }
+    .path a { border-radius: var(--r-card); }
   }
 
   /* ---------- 4. Technology: one dark slide, image first ---------- */
-  .tech { background: #000; color: #f5f5f7; padding-block: var(--sec); margin-top: var(--sec); }
+  .tech { background: #000; color: #f5f5f7; padding-block: var(--sec); }
   .tech__grid { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(40px, 6vw, 96px); }
   .tech__in { text-align: left; align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
-  .tech__img { margin-top: clamp(28px, 4vh, 48px); width: 100%; flex: 1; min-height: 240px; border-radius: 24px; overflow: hidden; }
+  .tech__img { position: relative; margin-top: clamp(28px, 4vh, 48px); width: 100%; flex: 1; min-height: 240px; border-radius: var(--r-card); overflow: hidden; }
   .tech__img :global(picture), .tech__img :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 60% 45%; }
   .tech__title { font-size: clamp(2.25rem, 4.4vw, 4rem); letter-spacing: -0.04em; line-height: 1.05; }
   .tech__lead { font-size: clamp(1.1875rem, 1.8vw, 1.625rem); color: #a1a1a6; max-width: 30ch; margin: 18px 0 0; line-height: 1.35; letter-spacing: -0.012em; }
@@ -381,51 +384,70 @@ const teamPhotos = Object.values(import.meta.glob<{ default: ImageMetadata }>('.
   @media (max-width: 699px) {
     .tech__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; /* minmax: never wider than the screen (iPhone SE, 320 px, scrolled sideways by 20 px) */ }
     .tech__in { text-align: center; align-items: center; }
-    .tech__img { flex: none; aspect-ratio: 4 / 3; border-radius: 20px; }
+    .tech__img { flex: none; aspect-ratio: 4 / 3; border-radius: var(--r-card); }
     .tech__lead { margin-inline: auto; }
   }
 
   /* Project 2030 lockup */
   .p2030__name { font-size: clamp(3.5rem, 11vw, 10rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.9; color: #fff; margin-bottom: clamp(16px, 2vw, 28px); }
-  /* ---------- Every section fits one screen on desktop ---------- */
+  /* ---------- Every section fills one screen on desktop ----------
+     One set of measurements for every panel: --panel is the screen below the header, --pad the space kept at its top
+     and bottom, --fit what is left for the content. Panels use min-height, so if the content ever needs more room
+     (short windows, larger text) the panel grows downwards instead of clipping or sliding under the header. */
   @media (min-width: 900px) and (min-height: 600px) {
-    .belief { display: flex; align-items: center; min-height: calc(100svh - var(--nav-h)); padding-block: 0; }
-    .belief > .wrap { width: 100%; }
+    section { --panel: calc(100svh - var(--nav-h)); --pad: clamp(32px, 5vh, 64px); --fit: calc(var(--panel) - 2 * var(--pad)); }
+    .hero, .today { height: var(--panel); min-height: 0; max-height: none; }
+    .belief, .pillars, .tech, .branches, .team, .join { min-height: var(--panel); padding-block: var(--pad); display: grid; grid-template-columns: minmax(0, 1fr); align-items: safe center; }
+    #mission { scroll-margin-top: -16px; } /* cancels the page's 16px scroll padding, so "Discover SLN" lands exactly on the panel */
+
     .belief__title { white-space: nowrap; }
-    .belief__grid { height: min(calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)), 820px); }
-    .film { height: calc(100svh - var(--nav-h) - 64px); max-height: 820px; }
-    .belief__film { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); }
+    .belief__grid, .tech__grid { min-height: min(var(--fit), 900px); }
+    .film { height: min(var(--fit), 900px); }
+
     .pillars__head { flex-wrap: nowrap; }
     .pillars__sub { white-space: nowrap; }
-    .pillars__wrap { height: calc(100svh - var(--nav-h) - 2 * clamp(40px, 5vh, 64px)); display: flex; flex-direction: column; }
+    .pillars__wrap { height: var(--fit); display: flex; flex-direction: column; }
     .pillars__grid { flex: 1; min-height: 0; }
     .pillar, .pillar a { height: 100%; }
-    .tech { height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: 0; }
-    /* The words and photo share the film's height exactly, so the title lines up with the film's top and the photo
-       with its bottom at every window height. The photo's own height used to set the column, which on laptop windows
-       pushed the title to the top edge and the photo below the section (2026-12-14). */
-    .tech__grid { height: calc(100svh - var(--nav-h) - 64px); max-height: 820px; }
-    .tech__in { min-height: 0; height: 100%; }
+
+    /* The words and photo share the film's height exactly, so the title lines up with the film's top and the photo with
+       its bottom. The photo is taken out of the flow so its own height can never set the column. */
     .tech__img { min-height: 120px; }
+    .tech__img :global(picture) { position: absolute; inset: 0; }
     .tech__title { font-size: clamp(2.5rem, min(4.6vw, 8.4vh), 5.25rem); }
     .tech__lead { margin-top: 12px; }
     .tech__link { margin-top: 20px; }
-    .p2030__stage { height: calc(100svh - var(--nav-h)); }
-    .p2030__top { padding-top: clamp(28px, 5vh, 64px); }
-    .p2030__name { font-size: clamp(3.5rem, min(10vw, 14vh), 9rem); }
-    .p2030__stage { position: relative; }
-    .p2030__map { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
-    .p2030__map :global(.wmap-fig) { width: min(100%, calc((100svh - var(--nav-h) - 450px) * 2.69)); }
-          .join { height: calc(100svh - var(--nav-h)); padding-block: clamp(32px, 5vh, 56px); }
-    .join > .wrap { height: 100%; display: flex; flex-direction: column; }
+
+    .branches__grid { height: min(var(--fit), 900px); min-height: 440px; max-height: none; }
+
+    /* The map takes whatever height the words leave, and is sized from that space, so it never touches the button or
+       the targets and never shrinks more than it has to. */
+    .p2030__stage { min-height: var(--panel); }
+    .p2030__top { padding-top: var(--pad); }
+    .p2030__name { font-size: clamp(3.5rem, min(10vw, 13vh), 9rem); margin-bottom: clamp(10px, 2vh, 28px); }
+    .p2030__map { flex: 1 0 160px; container-type: size; margin-block: clamp(16px, 3vh, 36px); padding-block: 0; display: grid; place-items: center; }
+    .p2030__map :global(.wmap-fig) { width: min(100cqw, 100cqh * 2.69); }
+    .p2030__targets { padding-block: 0 var(--pad); }
+
+    .team__head { flex-wrap: nowrap; margin-bottom: clamp(20px, 3.5vh, 40px); }
+    .faces { width: min(100%, calc((var(--fit) - 180px) * 2.5)); margin-inline: auto; }
+
+    .join > .wrap { min-height: var(--fit); display: flex; flex-direction: column; }
     .join__head { margin-bottom: clamp(20px, 3.5vh, 40px); }
     .join__head h2 { font-size: clamp(2.5rem, 7vh, 5.25rem); }
     .join__head .lead { margin-top: 10px; }
-    .paths { flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr) auto; row-gap: 0; }
+    .paths { flex: 1; grid-template-rows: minmax(120px, 1fr) auto; row-gap: 0; }
     .path { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-height: 0; }
     .path a { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-height: 0; height: auto; }
-    .path__img { aspect-ratio: auto; height: 100%; min-height: 0; }
-    .join__all { margin-top: clamp(20px, 3.5vh, 40px); }
+    .path__img { position: relative; aspect-ratio: auto; min-height: 0; }
+    .path__img :global(picture) { position: absolute; inset: 0; }
+    .path__btn { white-space: nowrap; padding-inline: 20px; }
+  }
+  /* Laptop-height windows: tighter cards, so their photos keep a useful height. */
+  @media (min-width: 900px) and (min-height: 600px) and (max-height: 759px) {
+    .path__body { padding-block: 16px; }
+    .path__text { margin-top: 4px; line-height: 1.4; }
+    .path__btn { margin-top: 12px; min-height: 40px; }
   }
 </style>
 
