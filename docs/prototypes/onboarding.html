@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SLN onboarding prototype</title>
+<meta name="claude:search" content="A clickable prototype of a member onboarding and digital induction system. An admin accepts applications, tracks progress, sends reminders and publishes policy versions; a new member works through five induction steps and agrees to each policy. White and bright blue, with made-up people. Also: induction portal, volunteer onboarding tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b10);--paper:light-dark(#f5f5f7,#17171d);--card:light-dark(#fff,#202028);--ink:light-dark(#0b0b10,#f5f5f7);--ink2:light-dark(#424248,#b9b9c2);--line:light-dark(#dcdce1,#33333d);--fill:light-dark(#1f1fe8,#4646ff);--blue:light-dark(#1f1fe8,#a3a3ff);--tint:light-dark(#e8e8fd,#24244d);--bad:light-dark(#b3261e,#ff9d94);--badbg:light-dark(#fdeceA,#3d1b19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1{font-size:32px;line-height:1.15;letter-spacing:-.03em;font-weight:600}h2{font-size:20px;line-height:1.2;letter-spacing:-.025em;font-weight:600}h3{font-size:17px;font-weight:600}
+h1:focus,h2:focus{outline:none}
+button,input,select{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:24px}
+.soft{color:var(--ink2)}.small{font-size:14px}
+.btn{min-height:44px;padding:8px 20px;border:0;border-radius:99px;background:var(--fill);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{justify-content:space-between}
+input[type=text],input[type=search],select{min-height:44px;width:100%;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+input[type=checkbox]{width:22px;height:22px;margin:1px 0 0;flex:none;accent-color:var(--fill)}
+label.ck{display:flex;gap:12px;cursor:pointer;padding-block:10px;font-weight:500}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.note{background:var(--fill);color:#fff;font-size:14px;padding-block:8px}
+header .row{padding-block:12px;flex-wrap:nowrap}header{border-bottom:1px solid var(--line)}
+.logo{display:flex;gap:12px;align-items:center;font-weight:600;font-size:18px;letter-spacing:-.02em}.logo svg{width:32px;height:32px}.logo g{fill:var(--blue)}
+.seg{display:flex;background:var(--paper);border-radius:99px;padding:4px}.seg button{min-height:40px;white-space:nowrap;border:0;background:none;border-radius:99px;padding:6px 18px;font-weight:600;cursor:pointer;color:var(--ink2)}.seg button[aria-pressed=true]{background:var(--fill);color:#fff}
+</style>
+<div class="note"><div class="wrap">Prototype with made-up people. Nothing is emailed or saved, and reloading starts it again.</div></div>
+<header><div class="wrap row sp"><div class="logo"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="-4 492 680 640"><g transform="translate(0.000000,1668.000000) scale(0.100000,-0.100000)"
+ stroke="none">
+<path d="M1125 11583 c-27 -2 -64 -10 -82 -18 -17 -8 -41 -15 -53 -15 -33 0
+-192 -73 -231 -106 -8 -8 -24 -14 -33 -14 -16 0 -45 -20 -144 -97 -51 -41
+-123 -110 -140 -134 -9 -15 -38 -58 -64 -96 -27 -39 -48 -74 -48 -78 0 -4 -9
+-18 -20 -32 -11 -14 -20 -33 -20 -43 0 -9 -9 -25 -20 -35 -11 -10 -20 -28 -20
+-41 0 -13 -9 -46 -20 -74 -11 -28 -20 -65 -20 -83 0 -18 -7 -68 -15 -112 -19
+-104 -19 -191 0 -288 8 -43 15 -95 15 -115 1 -21 9 -55 20 -77 11 -22 19 -52
+20 -66 0 -15 9 -38 20 -52 11 -14 20 -32 20 -40 0 -8 7 -20 15 -27 9 -7 32
+-42 52 -77 48 -87 131 -187 208 -249 34 -29 74 -64 88 -77 22 -23 68 -47 202
+-107 22 -10 61 -27 88 -39 26 -11 58 -21 71 -21 13 0 43 -8 67 -17 66 -26 420
+-26 466 0 18 9 47 17 66 17 19 0 46 9 60 20 14 11 28 20 32 20 15 0 201 84
+229 103 118 83 215 179 305 301 62 84 101 160 101 196 0 8 11 37 24 65 63 133
+61 119 61 395 0 224 -2 259 -17 285 -10 17 -18 39 -18 49 0 11 -8 38 -19 60
+-10 23 -31 71 -46 109 -16 37 -32 67 -36 67 -4 0 -11 10 -15 23 -18 60 -262
+309 -344 351 -30 16 -62 34 -71 42 -8 8 -21 14 -28 14 -7 0 -24 9 -38 20 -14
+11 -37 20 -51 20 -14 0 -34 8 -45 18 -18 17 -85 34 -197 52 -54 8 -275 10
+-375 3z"/>
+<path d="M5395 11340 c-22 -5 -71 -14 -110 -20 -38 -6 -87 -20 -107 -31 -20
+-10 -44 -19 -53 -19 -10 0 -29 -7 -43 -15 -15 -8 -56 -28 -92 -45 -94 -45
+-115 -59 -182 -120 -112 -102 -152 -147 -218 -250 -5 -8 -30 -46 -55 -83 -25
+-38 -45 -71 -45 -74 0 -3 -26 -48 -57 -101 -32 -54 -60 -101 -62 -107 -2 -5
+-15 -23 -27 -38 -13 -16 -24 -37 -24 -47 0 -9 -6 -23 -13 -29 -17 -14 -87
+-146 -87 -164 0 -7 -24 -44 -53 -81 -30 -36 -60 -79 -67 -94 -17 -36 -21 -45
+-77 -137 -26 -44 -53 -91 -60 -105 -7 -14 -25 -46 -40 -71 -16 -25 -44 -71
+-63 -103 -64 -106 -79 -131 -109 -188 -17 -31 -35 -59 -41 -63 -6 -3 -17 -21
+-26 -38 -8 -18 -26 -50 -39 -72 -14 -22 -38 -65 -53 -96 -15 -31 -38 -69 -50
+-84 -12 -15 -22 -31 -22 -35 0 -5 -16 -32 -35 -61 -19 -30 -35 -57 -35 -62 0
+-4 -20 -38 -45 -76 -25 -38 -45 -71 -45 -75 0 -4 -15 -28 -32 -54 -35 -51 -45
+-67 -96 -164 -19 -35 -40 -70 -47 -78 -7 -8 -16 -25 -19 -36 -4 -12 -15 -29
+-26 -39 -11 -10 -20 -24 -20 -32 0 -8 -9 -26 -19 -41 -60 -84 -117 -182 -151
+-254 -12 -26 -30 -54 -41 -64 -10 -9 -19 -25 -19 -34 0 -10 -10 -30 -22 -46
+-23 -29 -36 -49 -88 -144 -63 -113 -114 -197 -151 -252 -11 -15 -19 -31 -19
+-36 0 -5 -8 -20 -19 -33 -10 -13 -31 -47 -45 -76 -15 -28 -34 -57 -42 -64 -8
+-6 -14 -19 -14 -27 0 -9 -11 -32 -24 -51 -54 -80 -133 -219 -139 -242 -3 -13
+-12 -44 -21 -69 -45 -133 -51 -172 -51 -345 1 -150 3 -177 23 -233 12 -34 29
+-93 37 -130 12 -61 27 -95 86 -203 15 -27 135 -178 150 -189 4 -3 39 -34 78
+-69 70 -63 87 -75 146 -106 17 -8 37 -19 45 -23 63 -35 101 -52 113 -52 8 0
+22 -9 32 -20 10 -11 28 -20 41 -20 13 0 47 -10 76 -22 49 -20 69 -22 278 -21
+210 0 228 2 265 22 21 11 52 21 68 21 16 0 40 9 54 20 14 11 33 20 43 20 10 0
+29 9 43 20 14 11 31 20 39 20 29 0 156 94 243 179 67 66 108 118 155 196 93
+153 105 174 135 230 15 28 33 57 40 65 8 9 27 40 43 70 17 30 46 80 66 110 20
+30 36 60 36 66 0 6 7 17 16 24 8 8 23 30 33 49 16 34 68 125 118 209 13 20 26
+44 29 52 4 8 15 24 25 35 9 11 32 49 50 85 40 80 119 213 154 259 14 19 25 40
+25 48 0 7 15 35 33 61 18 26 38 58 45 72 7 14 22 42 35 62 12 20 39 65 60 100
+20 35 41 70 46 78 24 40 111 190 130 225 28 51 58 100 95 155 15 24 35 64 43
+89 8 25 25 55 37 66 13 11 36 42 52 68 40 67 80 137 95 167 7 14 25 43 40 65
+15 22 34 56 43 75 21 42 42 79 84 145 17 28 32 55 32 61 0 6 7 18 17 25 9 8
+22 28 30 44 8 17 34 62 58 100 24 39 51 84 58 100 8 17 21 36 30 44 10 7 17
+18 17 23 0 5 16 37 35 69 19 33 35 66 35 73 0 7 9 21 20 31 11 10 22 27 26 38
+3 11 22 41 40 67 19 26 34 52 34 57 0 6 7 16 15 23 13 11 39 57 102 182 13 26
+28 50 33 53 6 3 10 14 10 24 0 10 9 28 20 41 11 13 20 31 20 40 0 9 9 25 20
+35 11 10 20 29 20 42 0 13 8 43 19 66 38 86 36 475 -4 570 -8 20 -15 49 -15
+65 0 16 -7 35 -15 42 -8 7 -15 20 -15 29 0 20 -46 109 -71 137 -11 11 -19 27
+-19 36 0 15 -33 57 -119 150 -63 69 -171 155 -236 188 -31 16 -64 35 -72 42
+-15 12 -29 18 -123 53 -25 9 -48 21 -51 27 -6 9 -71 22 -239 48 -67 10 -142
+10 -195 0z"/>
+</g></svg><span>SLN onboarding</span></div>
+<div class="seg" role="group" aria-label="View as"><button id="vAdmin">Admin</button><button id="vMember">New member</button></div></div></header>
+<style>
+main{padding-block:32px 64px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block:24px 32px}.stats div{background:var(--paper);border-radius:16px;padding:16px;font-size:14px;line-height:1.35;color:var(--ink2)}.stats b{display:block;font-size:32px;line-height:1;margin-bottom:8px;letter-spacing:-.03em;font-weight:600;color:var(--ink)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}.tabs button{min-height:44px;background:none;border:0;border-bottom:3px solid transparent;padding:6px 0;font-weight:600;color:var(--ink2);cursor:pointer;white-space:nowrap}.tabs [aria-selected=true]{color:var(--ink);border-color:var(--blue)}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:8px}
+.mem{display:grid;grid-template-columns:2fr 2fr 1.6fr 1.5fr;gap:16px;width:100%;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;cursor:pointer}.mem:hover strong{color:var(--blue)}.mem>:last-child{justify-self:end}.mem .small{line-height:1.4}.bar{margin-bottom:6px}.mem strong{display:block}
+.bar{display:block;height:6px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--fill)}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:14px;font-weight:600;background:var(--paper)}.tag.done{background:var(--fill);color:#fff}.tag.go{background:var(--tint);color:var(--blue)}.tag.bad{background:var(--badbg);color:var(--bad)}
+.card{background:var(--paper);border-radius:16px;padding:24px;margin-bottom:12px;display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two label{font-size:14px;font-weight:600;display:grid;gap:5px}
+.warn{background:var(--badbg);color:var(--bad);border-radius:14px;padding:6px 16px}
+dialog{width:min(620px,calc(100vw - 24px));max-height:88vh;overflow:auto;border:0;border-radius:24px;padding:clamp(20px,4vw,32px);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b0b10b3}
+dialog section{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}dialog li{padding-block:4px}ul{padding-left:20px}ul.plain{list-style:none;padding:0}
+.mail{background:var(--paper);border-radius:16px;padding:18px;display:grid;gap:10px;margin-block:16px}
+.flow{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.steps{list-style:none;padding:0;margin:0}.steps button{display:flex;gap:12px;align-items:center;width:100%;min-height:44px;text-align:left;background:none;border:0;font-weight:500;cursor:pointer;color:var(--ink2);padding:6px 12px;border-radius:12px}.steps li+li{margin-top:4px}.steps button:disabled{cursor:default;opacity:.7}.steps [aria-current]{background:var(--tint);color:var(--blue);font-weight:600}
+.dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:13px}.dot.on{background:var(--fill);border-color:var(--fill);color:#fff}
+.panel{background:var(--paper);border-radius:16px;padding:32px;display:grid;gap:16px;align-content:start}.panel p,.panel li{max-width:66ch}.panel li+li{margin-top:8px}.panel h2{font-size:28px}.panel>.row{margin-top:8px}
+.pol{background:var(--card);border-radius:12px;padding:20px;display:grid;gap:12px}.pol label.ck{border-top:1px solid var(--line);padding:16px 0 0}.view{display:flex;gap:8px;align-items:center;white-space:nowrap}.view select{width:auto;max-width:230px;min-height:40px;padding-block:6px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:500;width:max-content;max-width:calc(100vw - 32px)}
+@media(max-width:820px){.flow{grid-template-columns:1fr;gap:16px}.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps li+li{margin:0}.steps button{flex-direction:column;gap:6px;justify-content:center;text-align:center;padding:8px 2px;font-size:14px}}
+@media(max-width:600px){.wrap{padding-inline:16px}.mem{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}.mem>:first-child{grid-area:1/1}.mem .hideable{grid-area:2/1}.mem>:last-child{grid-area:1/2/3/3}.mem .prog{grid-column:1/-1;margin-top:8px}.stats{grid-template-columns:1fr 1fr}.two,.tools{grid-template-columns:1fr}.panel{padding:20px}.card{padding:20px}.steps button{font-size:0;min-height:40px}.logo span{display:none}}
+</style>
+<main class="wrap" id="app"></main><dialog id="dlg" aria-labelledby="dlgT"></dialog><div class="toast" id="toast" role="status" hidden></div>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return d},fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}),days=d=>Math.round((Date.now()-d)/864e5);
+const STEPS=['Welcome','Expectations','Your role','Policies','Confirm'];
+const BR=['Edinburgh','Glasgow','Aberdeen','Oxford','Exeter','London','Chennai','Pakistan','China'];
+const ROLES={'Branch Director':'Lead the branch, build the team and decide with them what the branch works on.','Operations':'Keep the branch running day to day and deputise for the Director.','Research and policy':'Look into the issues the branch takes on, so its work rests on evidence.','Membership and volunteers':'Bring young people in and find each of them a role.','Partnerships and outreach':'Build links with schools, universities, charities and local organisations.','Marketing':'Tell the branch’s story locally and get people to what it runs.'};
+const POL=[
+{id:'safe',name:'Safeguarding',v:2,date:ago(40),url:'https://studentleadershipnetwork.co.uk/safeguarding',pts:['Treat every young person with respect and put their safety first.','Talk to under-18s through SLN’s official channels and group spaces, not private one-to-one messages.','Avoid being alone with an under-18 where others can’t see or hear.','Report any concern to the Designated Safeguarding Lead straight away. In immediate danger, call 999 in the UK, 112 in India and the EU, or your local emergency number first.']},
+{id:'priv',name:'Privacy',v:1,date:ago(100),url:'https://studentleadershipnetwork.co.uk/privacy',pts:['SLN collects only what it needs to run your membership.','You can ask to see, correct or delete your information.','Extra protections apply if you are under 18.']},
+{id:'code',name:'Code of conduct',v:1,date:ago(30),draft:1,pts:['Be respectful, inclusive and honest with everyone you work with.','Do what you say you will, and tell your lead early if you can’t.','Speak for SLN only when you have been asked to.','Keep members’ information private.']}];
+let id=0;const mk=(name,age,role,branch,inv,step,ack=[],log=[])=>({id:++id,name,age,role,branch,email:name.toLowerCase().replace(/[^a-z]+/g,'.')+'@example.com',inv:ago(inv),step,ack:Object.fromEntries(ack.map(([p,v,n])=>[p,{v,d:ago(n)}])),log:[...log,[ago(inv),'Application accepted and invitation created']]});
+let M=[
+mk('Maya Okafor','18–24','Marketing','Edinburgh',2,2,[],[[ago(1),'Finished Expectations'],[ago(1),'Finished Welcome']]),
+mk('Callum Reid','16–17','Operations','Glasgow',11,0),
+mk('Priya Nair','18–24','Research and policy','Chennai',20,5,[['safe',2,17],['priv',1,17],['code',1,17]],[[ago(17),'Onboarding complete']]),
+mk('Ewan Fraser','18–24','Partnerships and outreach','Aberdeen',5,3,[['safe',2,3]],[[ago(3),'Agreed to Safeguarding version 2'],[ago(3),'Finished Your role']]),
+mk('Amelia Hart','16–17','Membership and volunteers','Exeter',28,5,[['safe',2,25],['priv',1,25],['code',1,25]],[[ago(25),'Onboarding complete']]),
+mk('Hamza Qureshi','18–24','Operations','Pakistan',1,0)];
+let A=[
+{id:1,name:'Isla Morgan',age:'18–24',where:'Edinburgh, UK',d:ago(1),msg:'I run my university’s volunteering society and would like to help plan community projects.'},
+{id:2,name:'Arjun Mehta',age:'16–17',where:'Chennai, India',d:ago(2),msg:'I enjoy writing and would like to help tell people what the branch does.'},
+{id:3,name:'Poppy Lane',age:'Under 13',where:'Exeter, UK',d:ago(3),msg:'I want to help with a litter pick near my school.'}];
+let view='admin',tab='members',who=1,at=null,q='',filt='';
+const due=m=>POL.filter(p=>m.ack[p.id]?.v!==p.v),st=m=>m.step>=5?(due(m).length?'Re-agree':'Complete'):m.step?'In progress':'Not started',late=m=>m.step<5&&days(m.inv)>7,pct=m=>st(m)==='Re-agree'?80:m.step*20;
+const tag=m=>{const s=st(m);return late(m)?`<span class="tag bad">Overdue</span>`:`<span class="tag ${s==='Complete'?'done':s==='In progress'?'go':s==='Re-agree'?'bad':''}">${s==='Re-agree'?'Needs to re-agree':s}</span>`};
+const first=m=>esc(m.name.split(' ')[0]),log=(m,t)=>m.log.unshift([new Date(),t]);
+let tt;const toast=t=>{const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,3500)};
+const list=()=>{const r=M.filter(m=>(m.name+m.role+m.branch).toLowerCase().includes(q.toLowerCase())&&(!filt||(filt==='Overdue'?late(m):st(m)===filt)));$('#list').innerHTML=r.map(m=>`<button class="mem" data-a="open" data-id="${m.id}"><span><strong>${esc(m.name)}</strong></span><span class="soft small hideable">${esc(m.role)}, ${esc(m.branch)}</span><span class="prog"><span class="bar"><i style="width:${pct(m)}%"></i></span><span class="small soft">${st(m)==='Re-agree'?due(m).length+' to re-agree':Math.min(m.step,5)+' of 5 steps'}</span></span><span>${tag(m)}</span></button>`).join('')||'<p class="soft" style="padding:24px 0">No members match. Clear the search or choose another status.</p>'};
+function admin(){
+const n=s=>M.filter(m=>st(m)===s).length;
+const body=tab==='members'?`<div class="tools"><input type="search" id="q" aria-label="Search members" placeholder="Search name, role or branch" value="${esc(q)}"><select id="f" aria-label="Filter by status">${[['','All statuses'],['Not started'],['In progress'],['Overdue'],['Re-agree','Needs to re-agree'],['Complete']].map(([v,l])=>`<option value="${v}" ${v===filt?'selected':''}>${l||v}</option>`).join('')}</select></div><div id="list"></div>`
+:tab==='apps'?(A.map(a=>`<article class="card"><div class="row sp"><h2>${esc(a.name)}</h2><span class="small soft">Applied ${fmt(a.d)}</span></div><p>${esc(a.msg)}</p><p class="small soft">Age ${a.age}. ${esc(a.where)}</p>
+<div class="two"><label>Role<select id="r${a.id}">${Object.keys(ROLES).map(r=>`<option ${a.id===1&&r==='Operations'||a.id===2&&r==='Marketing'||a.id===3&&r==='Membership and volunteers'?'selected':''}>${r}</option>`).join('')}</select></label><label>Branch<select id="b${a.id}">${BR.map(b=>`<option ${a.where.startsWith(b)?'selected':''}>${b}</option>`).join('')}</select></label></div>
+${a.age==='Under 13'?`<div class="warn"><label class="ck"><input type="checkbox" id="c${a.id}" data-c="${a.id}"><span>Under 13: a parent or guardian has given consent, and we have checked it is them.</span></label></div>`:''}
+<div class="row"><button class="btn" id="ok${a.id}" data-a="accept" data-id="${a.id}" ${a.age==='Under 13'?'disabled':''}>Accept and invite</button><button class="btn alt" data-a="decline" data-id="${a.id}">Decline</button></div></article>`).join('')||'<p class="soft">No applications waiting. New ones from the Get involved form would appear here.</p>')
+:POL.map((p,i)=>{const c=M.filter(m=>m.ack[p.id]?.v===p.v).length;return`<article class="card"><div class="row sp"><h2>${p.name}</h2><span class="tag">Version ${p.v}</span></div><p class="soft">Published ${fmt(p.date)}. ${c} of ${M.length} members have agreed to this version.${p.draft?' The wording is a draft and needs SLN’s approval.':''}</p><span class="bar"><i style="width:${c/M.length*100}%"></i></span><div><button class="btn alt" data-a="bump" data-id="${i}">Publish version ${p.v+1}</button></div></article>`}).join('')+'<p class="soft small">Publishing a new version asks everyone who finished onboarding to agree again. Their earlier agreement stays in their history.</p>';
+$('#app').innerHTML=`<h1 tabindex="-1">Member onboarding</h1><div class="stats"><div><b>${A.length}</b>Applications</div><div><b>${n('Not started')+n('In progress')}</b>Onboarding now</div><div><b>${M.filter(late).length}</b>Overdue</div><div><b>${n('Complete')}</b>Active members</div></div>
+<div class="tabs" role="tablist">${[['members','Members'],['apps','Applications'],['pols','Policies']].map(([k,l])=>`<button role="tab" aria-selected="${tab===k}" data-a="tab" data-id="${k}">${l}</button>`).join('')}</div>${body}`;
+if(tab==='members')list()}
+function member(){
+const m=M.find(x=>x.id===who),s=st(m),re=s==='Re-agree';if(at===null||(at>m.step&&m.step<5))at=re?3:Math.min(m.step,4);
+const lead=m.role==='Branch Director'?'SLN’s leadership team':`your Branch Director in ${esc(m.branch)}`;
+const P=[
+`<h2 tabindex="-1">Welcome to SLN, ${first(m)}</h2><p>We’re a network run by young people, and you’re joining the ${esc(m.branch)} branch.</p><p>There are five short steps, taking about ten minutes. You can stop and come back using the same link.</p>`,
+`<h2 tabindex="-1">What we expect</h2><ul><li>Turn up to what you agree to, and say early if you can’t.</li><li>Use SLN’s official channels for SLN work.</li><li>Put young people’s safety first, and report any concern.</li></ul><p>In return, you get a real role, someone to go to for help, and respect for your studies and time.</p>`,
+`<h2 tabindex="-1">${esc(m.role)}, ${esc(m.branch)}</h2><p>${ROLES[m.role]}</p><p>You report to ${lead}. Start by meeting them and agreeing your first task.</p>`,
+`<h2 tabindex="-1">${re?'A policy has changed':'Policies to read and agree'}</h2><p>${re?'Please read the updated policy and agree to the new version.':'Read each one, then tick to agree. We record the version and the date.'}</p>${POL.map(p=>{const ok=m.ack[p.id]?.v===p.v;return`<article class="pol"><div class="row sp"><h3>${p.name}</h3><span class="small soft">Version ${p.v}${p.draft?', draft wording':''}</span></div><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul>${p.url?`<p class="small"><a href="${p.url}" target="_blank" rel="noopener" style="color:var(--blue)">Read the full ${p.name.toLowerCase()} policy</a></p>`:''}<label class="ck"><input type="checkbox" id="p-${p.id}" data-p="${p.id}" ${ok?'checked':''} ${ok&&m.step>=5?'disabled':''}><span>I have read and agree to the ${p.name.toLowerCase()}${p.url?' policy':''}${ok?` <span class="soft small">(agreed ${fmt(m.ack[p.id].d)})</span>`:''}</span></label></article>`}).join('')}`,
+s==='Complete'?`<h2 tabindex="-1">You’re all set, ${first(m)}</h2><p>Your onboarding is complete and your membership is active. Your lead can see you are ready to start.</p><ul>${POL.map(p=>`<li>${p.name}, version ${p.v}, agreed ${fmt(m.ack[p.id].d)}</li>`).join('')}</ul><p>Worried about someone’s safety? Contact Tyler Davies, our Designated Safeguarding Lead, at alexwreford.slnuk@gmail.com with “Safeguarding” in the subject line.</p>`:`<h2 tabindex="-1">Confirm and finish</h2><p>You have agreed to all ${POL.length} policies. Type your full name to confirm that your answers are your own.</p><label for="sig" style="font-weight:600">Full name</label><input type="text" id="sig" autocomplete="off" placeholder="${esc(m.name)}"><p id="sigE" role="alert" style="color:var(--bad)" hidden></p>`];
+const blocked=at===3&&due(m).length,next=at<4?`<button class="btn" data-a="next" ${blocked?'disabled':''}>${re||at===3&&m.step>=5?'Save and finish':'Continue'}</button>`:s==='Complete'?`<button class="btn" data-a="toAdmin">See this in the admin view</button>`:`<button class="btn" data-a="finish">Finish onboarding</button>`;
+$('#app').innerHTML=`<div class="row sp"><h1>${s==='Complete'?'Onboarding complete':'Your onboarding'}</h1><label class="small soft view">Viewing as <select id="who">${M.map(x=>`<option value="${x.id}" ${x.id===who?'selected':''}>${esc(x.name)} (${st(x).toLowerCase()})</option>`).join('')}</select></label></div>
+<div class="flow"><ol class="steps">${STEPS.map((t,i)=>{const d=i<m.step&&!(re&&i>=3);return`<li><button data-a="step" data-id="${i}" ${i===at?'aria-current="step"':''} ${i>m.step&&m.step<5||re&&i===4?'disabled':''}><span class="dot ${d?'on':''}">${d?'✓':''}</span>${t}</button></li>`}).join('')}</ol><section class="panel">${P[at]}<div class="row">${at&&!re?'<button class="btn alt" data-a="back">Back</button>':''}${next}</div>${blocked?`<p class="small soft">${due(m).length} left to agree before you can continue.</p>`:''}</section></div>`}
+function draw(focus){$('#vAdmin').setAttribute('aria-pressed',view==='admin');$('#vMember').setAttribute('aria-pressed',view==='member');view==='admin'?admin():member();if(focus){scrollTo(0,0);$('#app [tabindex="-1"]')?.focus({preventScroll:true})}}
+const D=$('#dlg'),show=h=>{D.innerHTML=h;if(!D.open)D.showModal();D.scrollTop=0};
+const record=m=>show(`<div class="row sp"><h2 id="dlgT">${esc(m.name)}</h2>${tag(m)}</div><p class="soft">${esc(m.role)}, ${esc(m.branch)}. Age ${m.age}<br>${esc(m.email)}</p>
+<section><h3>Policy agreements</h3><ul class="plain">${POL.map(p=>{const a=m.ack[p.id];return`<li>${p.name}: ${a?`version ${a.v}, ${fmt(a.d)}${a.v<p.v?` <span class="tag bad">Version ${p.v} needed</span>`:''}`:'<span class="soft">not agreed yet</span>'}</li>`}).join('')}</ul></section><section><h3>History</h3><ul class="plain">${m.log.map(([d,t])=>`<li><span class="soft small">${fmt(d)}</span> ${esc(t)}</li>`).join('')}</ul></section>
+<section class="row">${st(m)!=='Complete'?`<button class="btn" data-a="remind" data-id="${m.id}">Send reminder</button>`:''}<button class="btn alt" data-a="link" data-id="${m.id}">Open as ${first(m)}</button><button class="btn alt" data-a="close">Close</button></section>`);
+const go=(i,s)=>{who=i;at=s??null;view='member';D.close();draw(1)};
+const act={
+tab:k=>{tab=k;draw();$(`[data-id=${k}]`).focus()},open:i=>record(M.find(m=>m.id==i)),close:()=>D.close(),link:i=>go(+i),
+remind:i=>{const m=M.find(m=>m.id==i);log(m,'Reminder sent');record(m);draw();toast(`Reminder recorded for ${m.name}. No email is sent in the prototype.`)},
+accept:i=>{const a=A.find(a=>a.id==i);const m=mk(a.name,a.age,$('#r'+i).value,$('#b'+i).value,0,0);if(a.age==='Under 13')log(m,'Parent or guardian consent recorded');M.unshift(m);A=A.filter(x=>x!==a);draw();show(`<h2 id="dlgT">${esc(m.name)} now has a member record</h2><p class="soft">In the real system, this email would go out automatically.</p><div class="mail"><p><strong>Subject: Welcome to SLN, ${first(m)}</strong></p><p>Hi ${first(m)},</p><p>We’re glad you’re joining the ${esc(m.branch)} branch in ${esc(m.role.toLowerCase())}. Before you start, please complete your onboarding. It takes about ten minutes.</p><p>This link is private to you and works for 14 days.</p></div><div class="row"><button class="btn" data-a="link" data-id="${m.id}">Open ${first(m)}’s link</button><button class="btn alt" data-a="close">Back to applications</button></div>`)},
+decline:i=>{const a=A.find(a=>a.id==i);show(`<h2 id="dlgT">Decline ${esc(a.name)}’s application?</h2><p class="soft" style="margin-block:12px 20px">They won’t get a member record.</p><div class="row"><button class="btn" data-a="declineYes" data-id="${i}">Decline application</button><button class="btn alt" data-a="close">Keep it</button></div>`)},
+declineYes:i=>{A=A.filter(a=>a.id!=i);D.close();draw();toast('Application declined.')},
+bump:i=>{const p=POL[i];show(`<h2 id="dlgT">Publish ${p.name.toLowerCase()} version ${p.v+1}?</h2><p class="soft" style="margin-block:12px 20px">${M.filter(m=>m.ack[p.id]).length} members agreed to an earlier version and will need to agree again.</p><div class="row"><button class="btn" data-a="bumpYes" data-id="${i}">Publish version ${p.v+1}</button><button class="btn alt" data-a="close">Cancel</button></div>`)},
+bumpYes:i=>{const p=POL[i];p.v++;p.date=new Date();M.forEach(m=>{if(m.ack[p.id])log(m,`${p.name} version ${p.v} published, needs to agree again`);if(m.step===4)m.step=3});at=null;D.close();draw();toast(`${p.name} version ${p.v} published.`)},
+step:i=>{at=+i;draw(1)},back:()=>{at--;draw(1)},toAdmin:()=>{view='admin';tab='members';draw(1)},
+next:()=>{const m=M.find(x=>x.id===who);if(m.step>=5&&at===3){at=4;return draw(1)}if(at===m.step){log(m,'Finished '+STEPS[at]);m.step++}at++;draw(1)},
+finish:()=>{const m=M.find(x=>x.id===who),v=$('#sig').value.trim().toLowerCase();if(v!==m.name.toLowerCase()){const e=$('#sigE');e.hidden=false;e.textContent=`Enter your name as it appears on your record: ${m.name}`;return $('#sig').focus()}m.step=5;log(m,'Onboarding complete');draw(1)}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b.dataset.id)});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value;list()}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='f'){filt=t.value;list()}if(t.id==='who')go(+t.value);if(t.dataset.c)$('#ok'+t.dataset.c).disabled=!t.checked;
+if(t.dataset.p){const m=M.find(x=>x.id===who),p=POL.find(p=>p.id===t.dataset.p);if(t.checked){m.ack[p.id]={v:p.v,d:new Date()};log(m,`Agreed to ${p.name} version ${p.v}`)}else{delete m.ack[p.id];log(m,`Withdrew agreement to ${p.name}`);if(m.step===4)m.step=3}draw();$('#p-'+p.id).focus()}});
+$('#vAdmin').onclick=()=>{view='admin';draw()};$('#vMember').onclick=()=>{view='member';at=null;draw()};
+draw()}</script></body></html>
