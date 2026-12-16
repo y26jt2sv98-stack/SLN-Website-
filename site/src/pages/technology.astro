@@ -773,7 +773,7 @@ const principles = [
   .iph__top i { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: #2b2d8c; color: #fff; font: 600 0.6875rem/28px var(--font); text-align: center; font-style: normal; }
   .iph__feed { position: absolute; inset: 0 12px; overflow: hidden; }
   .iph__roll { padding-top: 92px; animation: tq-feed 20s linear infinite; }
-  .iph__tabs { position: absolute; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-around; padding: 10px 6px 18px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.5625rem; font-weight: 600; color: #5e6380; }
+  .iph__tabs { position: absolute; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-between; padding: 10px 14px 18px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.4375rem; font-weight: 600; color: #5e6380; }
   .iph__tabs span:first-child { color: var(--blue); }
   @media (prefers-reduced-motion: reduce) { .iph__roll { animation: none; } }
 
@@ -832,6 +832,7 @@ const principles = [
   .tq-part__stage--soft { background: linear-gradient(160deg, #f1f3ff, #fafaff); padding: 8px; }
   .tq-part--meet .tq-part__stage { padding: 8px 8px 56px; overflow: visible; }
   .tq-part--meet .tq-part__stage :global(.smv) { max-width: 340px; }
+  .tq-part--meet .tq-part__stage :global(.smv__pill:last-of-type) { top: 105% !important; }   /* small stage: keeps the label off the face above it */
   .tq-instead { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; margin: 20px; padding: 22px; border-radius: 20px; background: var(--paper); }
   .tq-instead ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .tq-instead li { padding: 7px 13px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); }

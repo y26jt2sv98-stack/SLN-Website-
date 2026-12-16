@@ -52,9 +52,10 @@ const pills = [
   @keyframes smv-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
   .smv__node { position: absolute; transform: translate(-50%, -50%); aspect-ratio: 1; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 30px rgb(11 11 16 / 0.12); }
   .smv__node :global(picture), .smv__node :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .smv__pill { position: absolute; z-index: 1; transform: translate(-50%, -50%); white-space: nowrap; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 6px 18px rgb(11 11 16 / 0.08); font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); font-weight: 600; color: var(--ink); animation: smv-drift 6s ease-in-out infinite; }
-  @keyframes smv-drift { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
-  .smv__card { position: absolute; right: 0; top: 80%; z-index: 1; width: 44%; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 16px 40px rgb(11 11 16 / 0.12); animation: smv-drift 6s ease-in-out 2s infinite; }
+  .smv__pill { position: absolute; z-index: 1; transform: translate(-50%, -50%); white-space: nowrap; padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 6px 18px rgb(11 11 16 / 0.08); font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); font-weight: 600; color: var(--ink); animation: smv-float 6s ease-in-out infinite; }
+  /* Its own name: the Technology page has a "smv-drift" that overrode this one and pushed the labels off centre. */
+  @keyframes smv-float { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
+  .smv__card { position: absolute; right: 0; top: 80%; z-index: 1; width: 44%; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 16px 40px rgb(11 11 16 / 0.12); animation: smv-float 6s ease-in-out 2s infinite; }
   .smv__who { display: flex; align-items: center; gap: 8px; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); }
   .smv__who :global(picture), .smv__who :global(img) { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; }
   .smv__card p { margin: 6px 0 0; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); line-height: 1.35; color: var(--ink-2); }
