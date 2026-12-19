@@ -77,7 +77,7 @@ const jsonLd = {
           io.disconnect();
           v.poster = v.dataset.poster!;
           v.preload = 'metadata';
-        }, { rootMargin: '300px 0px' });
+        }, { rootMargin: '1200px 0px' }); // a full screen ahead, so the film is ready rather than a black box on arrival
         io.observe(v);
       });
     </script>
@@ -100,7 +100,7 @@ const jsonLd = {
         document.body.append(box);
         for (const p of pages) {
           try {
-            const doc = new DOMParser().parseFromString(await (await fetch(p)).text(), 'text/html');
+            const doc = new DOMParser().parseFromString(await (await fetch(p, { priority: 'low' } as RequestInit)).text(), 'text/html');
             const poster = doc.querySelector('.op video[poster]')?.getAttribute('poster');
             if (poster) new Image().src = poster;
             const pic = doc.querySelector('img[fetchpriority="high"]')?.closest('picture');
@@ -108,6 +108,7 @@ const jsonLd = {
             const copy = document.importNode(pic, true) as HTMLElement;
             const im = copy.querySelector('img')!;
             im.alt = '';
+            im.setAttribute('fetchpriority', 'low'); // background work: never ahead of the pictures on the page being read
             box.append(copy);
             await new Promise((r) => { if (im.complete) r(0); im.onload = im.onerror = r; setTimeout(r, 6000); });
             copy.remove();

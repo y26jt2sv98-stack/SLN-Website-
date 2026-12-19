@@ -388,24 +388,6 @@ const native = [
       </ol>
     </div>
   </section>
-
-  <!-- 10. Close, on black: the technology film beside the call (2026-12-15; it was a stock photo) -->
-  <section class="rf-sec rf-dark" aria-labelledby="t-close">
-    <div class="wrap tn-close">
-      <div class="film tn-film">
-        <video class="film__video" src="/video/sln-technology.mp4" data-poster="/video/sln-technology-poster.jpg" muted loop playsinline preload="none" aria-label="SLN technology film"></video>
-        <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
-      </div>
-      <div>
-        <h2 id="t-close" class="tn-close__title">Build it with&nbsp;us.</h2>
-        <p class="rf-lead tq-left">There is a place in this work for developers, designers and organisations who share our purpose.</p>
-        <div class="rf-actions tq-actions">
-          <a class="btn btn--lg btn--white" href="/get-involved?route=Join+the+SLN+team#form">Join our team</a>
-          <a class="rf-more" href="/get-involved#organisations">Partner with us</a>
-        </div>
-      </div>
-    </div>
-  </section>
   </div>
 </Base>
 
@@ -568,6 +550,22 @@ const native = [
       setTimeout(step, 250);
     }), { threshold: 0.6 }).observe(el);
   });
+
+  /* Once the opening screen has loaded, fetch the rest of the page's pictures in page order, one at a time, so they
+     are already there when you scroll to them (Safari otherwise waits until each is almost on screen and they pop in).
+     Skipped on data saver and very slow connections. (Alex 2026-12-19: the page felt slow.) */
+  const fill = async () => {
+    const c = (navigator as any).connection;
+    if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+    for (const im of document.querySelectorAll<HTMLImageElement>('#main img[loading="lazy"]')) {
+      if (im.complete && im.naturalWidth) continue;
+      if (!im.getClientRects().length) continue; // not shown at this screen size
+      im.loading = 'eager';
+      await new Promise((r) => { if (im.complete) r(0); im.onload = im.onerror = r; setTimeout(r, 4000); });
+    }
+  };
+  const soon = () => setTimeout(fill, 300);
+  if (document.readyState === 'complete') soon(); else addEventListener('load', soon, { once: true });
 </script>
 
 <style>
@@ -949,11 +947,6 @@ const native = [
   .tn-pol details li { font-size: 0.9375rem; line-height: 1.45; color: var(--ink-2); }
   .tn-pol details strong { display: block; font-weight: 600; color: var(--ink); }
 
-  /* The close */
-  .tn-close { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(40px, 7vw, 120px); align-items: center; }
-  .tn-film { height: clamp(460px, 70vh, 640px); aspect-ratio: 4 / 5; }
-  .tn-film video { width: 100%; height: 100%; object-fit: cover; }
-  .tn-close__title { margin: 0; font-size: clamp(3rem, 1.4rem + 5vw, 6rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.055em; color: #f5f5f7; }
 
   @media (max-width: 999px) {
     /* all six agents shown at once: three to a row, then two on a phone; nothing slides (Alex 2026-12-19) */
@@ -973,8 +966,6 @@ const native = [
     .tn-run__head { order: 1; padding-block: 48px 24px; background: #6f6f77; }
     .tn-run::before { display: none; }
     .tn-run__labels { position: static; order: 3; padding: 14px 8px 28px; font-size: 0.875rem; line-height: 1.2; }
-    .tn-close { grid-template-columns: 1fr; }
-    .tn-film { height: auto; width: 100%; }
   }
   @media (max-width: 599px) { .tn-line { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 10px; } .tn-line__pic { height: clamp(150px, 42vw, 220px); } .tn-line h3 { margin-top: 18px; } }
   @media (prefers-reduced-motion: reduce) { .tn-line__float :global(img) { animation: none !important; } .tn-line__pic { transition: none; } }
