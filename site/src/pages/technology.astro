@@ -62,8 +62,8 @@ const feed = [
 ];
 // What Messages and Spaces bring into one place. Plain names, struck through; no third-party logos.
 const instead = {
-  messages: ['WhatsApp', 'Slack', 'Teams', 'Discord'],
-  spaces: ['Facebook Groups', 'Group chats', 'Mailing lists'],
+  messages: ['WhatsApp', 'Slack', 'Zoom', 'Teams', 'Discord', 'Messenger'],
+  spaces: ['Facebook Groups', 'Discord servers', 'Group chats', 'Mailing lists', 'Shared drives'],
 };
 // Messages and Spaces illustrations: SimplyMeet's sample people, sample conversations and spaces (not real SLN data).
 const chats = [
@@ -78,17 +78,7 @@ const spaces = [
   { name: 'Education', meta: 'Interest space', faces: [imani, amelia, mei], n: 118, tone: 'c' },
   { name: 'Craft and art', meta: 'Interest space', faces: [hannah, tunde], n: 63, tone: 'd' },
 ];
-// What you can ask Ori: choosing one types the question on the laptop and Ori answers. Sample people, events and chats.
-const asks = [
-  { label: 'Help this weekend', q: 'Find me a way to help this weekend, and someone to go with.', go: 'Say hello to Mei',
-    cards: [{ photo: e1, t: 'Riverside clean-up', s: 'Saturday, 10:00' }, { photo: mei, t: 'Mei is going too', s: 'Looking for a climate project', person: true }] },
-  { label: 'What’s on this week?', q: 'What’s on this week?', go: 'Add all three to my calendar',
-    cards: [{ photo: e2, t: 'Idea Night', s: 'Thursday, 18:30' }, { photo: e1, t: 'Riverside clean-up', s: 'Saturday, 10:00' }, { photo: e3, t: 'Football in the park', s: 'Sunday, 14:00' }] },
-  { label: 'Find my people', q: 'Find people at my university who care about the same things.', go: 'Introduce me',
-    cards: [{ photo: mei, t: 'Mei', s: 'A climate project', person: true }, { photo: tunde, t: 'Tunde', s: 'An education startup', person: true }, { photo: hannah, t: 'Hannah', s: 'Craft and art', person: true }] },
-  { label: 'Summarise my chats', q: 'Summarise my chats.', go: 'Reply to Mei',
-    cards: [{ photo: mei, t: 'Mei needs an answer', s: 'The clean-up on Saturday', person: true }, { photo: amelia, t: 'Amelia is asking', s: 'Are you at Idea Night?', person: true }, { photo: tunde, t: 'Tunde sent a plan', s: 'It’s for Thursday', person: true }] },
-];
+const asks = ['Find people at my university who care about the same things.', 'What’s on this week?', 'Summarise my chats.'];
 // Roles and lines from Alex's "Meet the SLN Agents" artwork, lightly edited (no "high-impact", no "worldwide").
 const agents = [
   { name: 'Ollie', img: ollieImg, role: 'People and onboarding', text: 'Finds, welcomes and gets new people involved at SLN.' },
@@ -116,13 +106,6 @@ const socialPts = [
   { title: 'Built for communities', text: 'Made for how community groups really work.' },
   { title: 'No endless feed', text: 'No followers, and nothing built to keep you scrolling.' },
   { title: 'Measured by what people do', text: 'Success is time spent together, not time on screen.' },
-];
-// The app's four parts, in the order the phone shows them.
-const tabs = [
-  { name: 'Discover', text: 'Everything you can get involved in.' },
-  { name: 'SimplyMeet', text: 'Everyone you could meet. Say what you care about, and find the people who share it.' },
-  { name: 'Messages', text: 'Everyone you talk to, in one place.', was: instead.messages },
-  { name: 'Spaces', text: 'Everything you can be part of, without the scattered groups.', was: instead.spaces },
 ];
 const commitments = [
   { id: 'privacy', photo: lock, at: '50% 60%', alt: 'A brushed steel padlock carrying the OrgVisor mark, on a pale grey surface.', title: 'Private and secure.', text: 'We work with young people and the organisations that support them. What we build should collect only what it needs, and protect what it holds.', points: charge },
@@ -165,85 +148,127 @@ const native = [
     </div>
   </section>
 
-  <!-- 2. Chapter 01 and the SLN app (2026-12-15): one phone, four screens. Choosing a part of the app on the left changes
-       what the phone shows; it moves on by itself until someone takes over. Sample people and events, not live data. -->
-  <section id="app" class="rf-sec g-white tn-app" aria-labelledby="t-app">
+  <!-- Chapter 01 and the SLN app as they were before the 2026-12-15 redesign: brought back at Alex's request, 2026-12-19. -->
+  <!-- 2. Chapter 01, on black: the line across the top; the film left, the three products right -->
+  <section class="rf-sec rf-dark tq-tight" aria-labelledby="t-ch1">
     <div class="wrap">
-      <div class="tn-app__grid">
-        <div class="tn-app__words">
-          <div class="tn-app__id">
-            <div class="tx-icon tn-icon"><Picture src={appIcon} {...img} quality={92} widths={[160, 320]} sizes="72px" alt="The SLN app icon: the SLN mark in blue glass." /></div>
-            <p class="rf-eyebrow">The SLN app <span class="tx-pill">Coming soon</span></p>
-          </div>
-          <h2 id="t-app" class="tn-app__title">One app. <span class="rf-grey">One&nbsp;account.</span></h2>
-          <p class="rf-lead tq-left">Where young people meet people and find what’s happening around them. No endless feed, and no followers.</p>
-          <ul role="list" class="tn-tabs">
-            {tabs.map((t, i) => (
-              <li class={`tn-tab${i === 0 ? ' is-on' : ''}`}>
-                <button type="button" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`tn-p${i}`}>{t.name}</button>
-                <div class="tn-tab__more" id={`tn-p${i}`}><div>
-                  <p>{t.text}</p>
-                  {t.was && <p class="tn-was"><span class="vh">Instead of </span>{t.was.map((x) => <s>{x}</s>)}</p>}
-                </div></div>
-              </li>
-            ))}
-          </ul>
+      <div class="tq-chapterhead">
+        <p class="tq-n">01</p>
+        <h2 id="t-ch1" class="tq-chapter">Stronger at home. <span class="rf-grey-dark">Technology that strengthens SLN’s own&nbsp;work.</span></h2>
+      </div>
+      <div class="tq-home">
+        <div class="film tq-home__film">
+          <video class="film__video" src="/video/sln-technology.mp4" data-poster="/video/sln-technology-poster.jpg" muted loop playsinline preload="none" aria-label="SLN technology film"></video>
+          <button class="film__sound" type="button" aria-pressed="false">Sound on</button>
         </div>
-
-        <div class="tn-stage" aria-hidden="true">
-          <div class="iph tn-phone">
-            <span class="iph__btn iph__btn--a"></span><span class="iph__btn iph__btn--b"></span><span class="iph__btn iph__btn--c"></span>
-            <div class="iph__screen">
-              <span class="iph__island"></span>
-              <div class="tn-view is-on">
-                <div class="iph__top"><span class="tq-mark"></span><b>Discover</b><i>SL</i></div>
-                <div class="iph__feed"><div class="iph__roll">
-                  {[...feed, ...feed].map((e, k) => (
-                    <div class="tq-event">
-                      <Picture src={e.photo} {...img} quality={80} widths={[560]} sizes="290px" alt="" />
-                      <div class="tq-event__body"><small>{e.kind}</small><strong>{e.title}</strong><span>{e.when}</span><em class={k % 3 === 2 ? 'is-going' : ''}>{k % 3 === 2 ? 'Going' : 'Join'}</em></div>
-                    </div>
-                  ))}
-                </div></div>
-              </div>
-              <div class="tn-view">
-                <div class="iph__top"><span class="tq-mark"></span><b>SimplyMeet</b><i>SL</i></div>
-                <div class="tn-view__body tn-view__body--meet"><SimplyMeetVisual /></div>
-              </div>
-              <div class="tn-view">
-                <div class="iph__top"><span class="tq-mark"></span><b>Messages</b><i>SL</i></div>
-                <div class="tn-view__body">
-                  {chats.map((c) => (
-                    <div class="tq-chat-row">
-                      <Picture class="tq-av" src={c.photo} {...img} quality={80} widths={[120]} sizes="40px" alt="" />
-                      <div class="tq-chat-row__words"><strong>{c.who}</strong><span>{c.line}</span></div>
-                      <div class="tq-chat-row__meta"><small>{c.time}</small>{c.unread > 0 && <b>{c.unread}</b>}</div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div class="tn-view">
-                <div class="iph__top"><span class="tq-mark"></span><b>Spaces</b><i>SL</i></div>
-                <div class="tn-view__body tn-view__body--spaces">
-                  {spaces.map((x) => (
-                    <div class={`tq-space tq-space--${x.tone}`}>
-                      <strong>{x.name}</strong><span>{x.meta}</span>
-                      <div class="tq-space__foot"><span class="tq-faces">{x.faces.map((f) => <Picture src={f} {...img} quality={80} widths={[96]} sizes="26px" alt="" />)}</span><small>{x.n} members</small></div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              <div class="iph__tabs tn-phone__tabs">{['Discover', 'SimplyMeet', 'Messages', 'Spaces'].map((n, i) => <span class={i === 0 ? 'is-on' : ''}>{n}</span>)}</div>
-            </div>
-          </div>
-        </div>
+        <ul role="list" class="tq-home__list">
+          <li><a href="#app">
+            <span class="tq-home__pic tq-home__pic--app"><Picture src={appIcon} {...img} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>Coming soon</small><strong>The SLN app</strong><span>One app, one account: people, events and spaces in one place.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+          <li><a href="#ori">
+            <span class="tq-home__pic tq-home__pic--ori"><Picture src={ori} {...img} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>Coming soon</small><strong>Oriolis</strong><span>A personal AI assistant, built into every part of the app.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+          <li><a href="#agents">
+            <span class="tq-home__pic tq-home__pic--agent"><Picture src={ollieImg} {...img} pictureAttributes={{ style: "display:block;width:100%;height:100%" }} quality={90} widths={[160, 320]} sizes="96px" alt="" /></span>
+            <span class="tq-home__words"><small>In development</small><strong>SLN Agents</strong><span>Six AI agents, each with one job, taking on the routine work.</span></span>
+            <span class="tq-home__go" aria-hidden="true">›</span>
+          </a></li>
+        </ul>
       </div>
     </div>
   </section>
 
+  <!-- 3. The SLN app: the heading, then one tile per part of the app, each with its own visual
+       (Alex 2026-12-13: SimplyMeet visual from its site; Oriolis; Messages and Spaces with the apps they replace crossed out) -->
+  <section id="app" class="rf-sec g-paper tq-tight" aria-labelledby="t-app">
+    <div class="wrap">
+      <div class="tq-headrow">
+        <div>
+          <div class="tx-icon tq-icon-sm"><Picture src={appIcon} {...img} quality={92} widths={[160, 320]} sizes="88px" alt="The SLN app icon: the SLN mark in blue glass." /></div>
+          <p class="rf-eyebrow">The SLN app <span class="tx-pill">Coming soon</span></p>
+          <h2 id="t-app" class="rf-statement tq-left">One app. <span class="rf-grey">One&nbsp;account.</span></h2>
+        </div>
+        <p class="rf-lead tq-left">Where young people meet people, find what’s happening around them and build communities of their own. No endless feed, and no followers.</p>
+      </div>
+
+      <div class="tq-appgrid">
+        <!-- Discover: the feed on a realistic phone, on a light stage, with two notes floating beside it -->
+        <article class="tq-part tq-part--discover">
+          <header><h3>Discover</h3><p>Everything you can get involved in.</p></header>
+          <div class="tq-part__stage tq-part__stage--discover" aria-hidden="true">
+            <div class="iph">
+              <span class="iph__btn iph__btn--a"></span><span class="iph__btn iph__btn--b"></span><span class="iph__btn iph__btn--c"></span>
+              <div class="iph__screen">
+                <span class="iph__island"></span>
+                <div class="iph__top"><span class="tq-mark"></span><b>Discover</b><i>SL</i></div>
+                <div class="iph__feed"><div class="iph__roll">
+                  {[...feed, ...feed].map((e, k) => (
+                    <div class="tq-event">
+                      <Picture src={e.photo} {...img} quality={80} widths={[480]} sizes="260px" alt="" />
+                      <div class="tq-event__body"><small>{e.kind}</small><strong>{e.title}</strong><span>{e.when}</span><em class={k % 3 === 2 ? 'is-going' : ''}>{k % 3 === 2 ? 'Going' : 'Join'}</em></div>
+                    </div>
+                  ))}
+                </div></div>
+                <div class="iph__tabs">{parts.map((p) => <span>{p.name}</span>)}</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SimplyMeet: the visual from simplymeet.uk, in SLN blue -->
+        <article class="tq-part tq-part--meet">
+          <header><h3>SimplyMeet</h3><p>Everyone you could meet. Say what you care about, and find the people who share it.</p></header>
+          <div class="tq-part__stage tq-part__stage--soft"><SimplyMeetVisual /></div>
+        </article>
+
+        <!-- Messages: one inbox instead of many apps; the apps it replaces sit struck through above it -->
+        <article class="tq-part">
+          <header><h3>Messages</h3><p>Everyone you talk to, in one place.</p></header>
+          <div class="tq-mx" aria-hidden="true">
+            <ul role="list" class="tq-was">{instead.messages.map((x) => <li><s>{x}</s></li>)}</ul>
+            <div class="tq-inbox">
+              <p class="tq-inbox__head"><span class="tq-mark"></span>Messages</p>
+              {chats.map((c) => (
+                <div class="tq-chat-row">
+                  {c.photo ? <Picture class="tq-av" src={c.photo} {...img} quality={80} widths={[96]} sizes="36px" alt="" /> : <span class="tq-av tq-av--group">{c.group}</span>}
+                  <div class="tq-chat-row__words"><strong>{c.who}</strong><span>{c.line}</span></div>
+                  <div class="tq-chat-row__meta"><small>{c.time}</small>{c.unread > 0 && <b>{c.unread}</b>}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Spaces: the groups you belong to, in one place; scattered group tools struck through above -->
+        <article class="tq-part">
+          <header><h3>Spaces</h3><p>Everything you can be part of, without the scattered groups.</p></header>
+          <div class="tq-mx" aria-hidden="true">
+            <ul role="list" class="tq-was">{instead.spaces.map((x) => <li><s>{x}</s></li>)}</ul>
+            <div class="tq-spaces">
+              {spaces.map((x) => (
+                <div class={`tq-space tq-space--${x.tone}`}>
+                  <strong>{x.name}</strong><span>{x.meta}</span>
+                  <div class="tq-space__foot"><span class="tq-faces">{x.faces.map((f) => <Picture src={f} {...img} quality={80} widths={[96]} sizes="26px" alt="" />)}</span><small>{x.n} members</small></div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+
+        <!-- Oriolis: one request, in brief; the full section follows -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Oriolis as it was before the 2026-12-15 redesign: brought back at Alex's request, 2026-12-19. -->
   <!-- 4. Oriolis: words across the top, then Ori on a laptop, an iPad and a phone (Alex 2026-12-13). Illustrations in the
        technology film's design: sample requests, sample people, not live data. -->
-  <section id="ori" class="rf-sec tq-black" aria-labelledby="t-ori">
+  <section id="ori" class="rf-sec tq-black tq-tight" aria-labelledby="t-ori">
     <div class="wrap">
       <div class="tq-orihead">
         <div class="tx-orb tq-orb"><Picture src={ori} {...img} quality={90} widths={[320, 640]} sizes="110px" alt="The Oriolis mark: a dark sphere with a ribbon of blue light curving through it." /></div>
@@ -251,11 +276,10 @@ const native = [
         <!-- Rendered as an image (Inter 600, the site font), fibre strands inside the letters; the words stay in the heading for screen readers and search -->
         <h2 id="t-ori" class="tq-oriline"><span class="sr-only">But you can call me Ori.</span><Picture src={oriLine} {...img} quality={92} widths={[900, 1400, 2245]} sizes="(min-width: 1200px) 1000px, 96vw" alt="" loading="lazy" /></h2>
         <p class="rf-lead">A personal AI assistant, built into every part of the SLN app. Ori searches people, spaces, events and opportunities at once, within the permissions you set.</p>
-        <div class="tn-asks" role="group" aria-label="Ask Ori something">{asks.map((a, i) => <button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>{a.label}</button>)}</div>
-        <p class="vh" aria-live="polite" id="ori-said"></p>
+        <ul role="list" class="tq-try" aria-label="Things you could ask">{asks.map((a) => <li>“{a}”</li>)}</ul>
       </div>
 
-      <div class="tq-devices" role="img" aria-label="Ori on a laptop, with strands of light passing around it, answering requests about events and people.">
+      <div class="tq-devices" role="img" aria-label="Ori on a laptop, a tablet and a phone, joined by strands of light, answering requests about events and people.">
         <!-- Strands of light woven behind and in front of the devices: Ori is the same on all three (Alex 2026-12-13) -->
         <canvas class="fb fb--back" aria-hidden="true"></canvas>
         <div class="dv-stage">
@@ -265,20 +289,33 @@ const native = [
             <div class="ou-side"><span class="tq-mark tq-mark--white"></span>{parts.map((p) => <em class={p.name === 'Oriolis' ? 'on' : ''}>{p.name}</em>)}</div>
             <div class="ou-main">
               <p class="ou-name"><span class="ou-orb"></span>Ori</p>
-              <div class="tn-scenes">
-                {asks.map((a, k) => (
-                  <div class={`tn-scene${k === 0 ? ' is-on' : ''}`} data-said={`You ask: ${a.q} Ori answers: ${a.cards.map((c) => `${c.t}, ${c.s}`).join('. ')}.`}>
-                    <p class="ou-ask" data-q={a.q}>{a.q}</p>
-                    {a.cards.map((c) => <div class={`ou-card${c.person ? ' ou-card--person' : ''}`}><Picture src={c.photo} {...img} quality={85} widths={[200, 320]} sizes="120px" alt="" /><div><strong>{c.t}</strong><span>{c.s}</span></div></div>)}
-                    <p class="ou-go">{a.go}</p>
-                  </div>
-                ))}
-              </div>
+              <p class="ou-ask">Find me a way to help this weekend, and someone to go with.</p>
+              <div class="ou-card"><Picture src={e1} {...img} quality={80} widths={[320]} sizes="160px" alt="" /><div><strong>Riverside clean-up</strong><span>Saturday, 10:00</span></div></div>
+              <div class="ou-card ou-card--person"><Picture src={mei} {...img} quality={85} widths={[200]} sizes="80px" alt="" /><div><strong>Mei is going too</strong><span>Looking for a climate project</span></div></div>
+              <p class="ou-go">Say hello to Mei</p>
               <p class="ou-input">Ask Ori anything<span></span></p>
             </div>
           </div></div>
           <div class="dv-laptop__base"></div>
         </div>
+        <!-- Tablet -->
+        <div class="dv-tablet" aria-hidden="true"><div class="dv-screen dv-screen--tablet"><i class="dv-edge" aria-hidden="true"></i>
+          <div class="ou-main ou-main--tab">
+            <p class="ou-name"><span class="ou-orb"></span>Ori</p>
+            <p class="ou-ask">What’s on this week?</p>
+            {feed.map((e) => <div class="ou-card"><Picture src={e.photo} {...img} quality={80} widths={[320]} sizes="120px" alt="" /><div><strong>{e.title}</strong><span>{e.when}</span></div></div>)}
+          </div>
+        </div></div>
+        <!-- Phone -->
+        <div class="dv-phone" aria-hidden="true"><div class="dv-screen dv-screen--phone"><i class="dv-edge" aria-hidden="true"></i>
+          <span class="dv-phone__island"></span>
+          <div class="ou-main ou-main--phone">
+            <p class="ou-name"><span class="ou-orb"></span>Ori</p>
+            <p class="ou-ask">Find people at my university who care about the same things.</p>
+            <div class="ou-card ou-card--person"><Picture src={mei} {...img} quality={85} widths={[200]} sizes="60px" alt="" /><div><strong>Mei</strong><span>A climate project</span></div></div>
+            <div class="ou-card ou-card--person"><Picture src={tunde} {...img} quality={85} widths={[200]} sizes="60px" alt="" /><div><strong>Tunde</strong><span>A co-founder</span></div></div>
+          </div>
+        </div></div>
         </div>
         <canvas class="fb fb--front" aria-hidden="true"></canvas>
       </div>
@@ -371,59 +408,6 @@ const native = [
   </section>
   </div>
 </Base>
-
-<script>
-  // Ori: choosing a question types it out on the laptop, then the answer arrives. Plays once by itself when it comes on
-  // screen; after that it only answers when asked.
-  const ori = document.querySelector<HTMLElement>('#ori');
-  if (ori) {
-    const asks = [...ori.querySelectorAll<HTMLButtonElement>('.tn-asks button')];
-    const scenes = [...ori.querySelectorAll<HTMLElement>('.tn-scene')];
-    const said = ori.querySelector<HTMLElement>('#ori-said')!;
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let typing = 0;
-    const ask = (n: number) => {
-      clearInterval(typing);
-      asks.forEach((b, i) => b.setAttribute('aria-pressed', String(i === n)));
-      scenes.forEach((s, i) => { s.classList.toggle('is-on', i === n); s.classList.remove('is-typing'); const q = s.querySelector<HTMLElement>('.ou-ask')!; q.textContent = q.dataset.q!; });
-      if (still) return;
-      const scene = scenes[n], q = scene.querySelector<HTMLElement>('.ou-ask')!, text = q.dataset.q!;
-      // by the clock, not by ticks, so it takes the same time on a slow computer (about a second and a half at most)
-      const from = performance.now(), each = Math.min(28, 1500 / text.length);
-      q.textContent = ''; scene.classList.add('is-typing');
-      typing = window.setInterval(() => { const c = Math.ceil((performance.now() - from) / each); q.textContent = text.slice(0, c); if (c >= text.length) { clearInterval(typing); scene.classList.remove('is-typing'); } }, 26);
-    };
-    asks.forEach((b, i) => b.addEventListener('click', () => { io.disconnect(); ask(i); said.textContent = scenes[i].dataset.said!; }));
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); ask(0); } }, { threshold: 0.5 });
-    io.observe(ori.querySelector('.dv-laptop')!);
-  }
-
-  // The SLN app: choosing a part changes the phone's screen. It moves on every 5 seconds while on screen, and stops for
-  // good as soon as someone points at it, focuses it or chooses (and never starts if reduced motion is asked for).
-  const app = document.querySelector<HTMLElement>('.tn-app');
-  if (app) {
-    const tabs = [...app.querySelectorAll<HTMLElement>('.tn-tab')];
-    const views = [...app.querySelectorAll<HTMLElement>('.tn-view')];
-    const bar = [...app.querySelectorAll<HTMLElement>('.tn-phone__tabs span')];
-    let at = 0, timer = 0, mine = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const show = (n: number) => {
-      at = n;
-      tabs.forEach((t, i) => { t.classList.toggle('is-on', i === n); t.querySelector('button')!.setAttribute('aria-expanded', String(i === n)); });
-      [views, bar].forEach((set) => set.forEach((e, i) => e.classList.toggle('is-on', i === n)));
-    };
-    const stop = () => { clearInterval(timer); timer = 0; };
-    const takeOver = () => { mine = true; stop(); app.classList.remove('is-auto'); };
-    tabs.forEach((t, i) => t.querySelector('button')!.addEventListener('click', () => { takeOver(); show(i); }));
-    const list = app.querySelector('.tn-tabs')!;
-    list.addEventListener('pointerenter', takeOver); list.addEventListener('focusin', takeOver);
-    new IntersectionObserver((es) => {
-      stop();
-      const on = es[0].isIntersecting && !mine;
-      app.classList.toggle('is-auto', on);
-      if (on) timer = window.setInterval(() => show((at + 1) % tabs.length), 5000);
-    }, { threshold: 0.4 }).observe(app.querySelector('.tn-stage')!);
-  }
-</script>
 
 <script>
   /* Fibre ribbon in real 3D (three.js): a band of fine glowing tubes following a looping path through space around
@@ -658,7 +642,7 @@ const native = [
   .iph__top i { margin-left: auto; width: 28px; height: 28px; border-radius: 50%; background: #2b2d8c; color: #fff; font: 600 0.6875rem/28px var(--font); text-align: center; font-style: normal; }
   .iph__feed { position: absolute; inset: 0 12px; overflow: hidden; }
   .iph__roll { padding-top: 92px; animation: tq-feed 20s linear infinite; }
-  .iph__tabs { position: absolute; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-between; padding: 10px 14px 18px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.4375rem; font-weight: 600; color: #5e6380; }
+  .iph__tabs { position: absolute; z-index: 3; inset: auto 0 0; display: flex; justify-content: space-around; padding: 10px 6px 18px; background: rgb(244 244 252 / 0.94); backdrop-filter: blur(8px); border-top: 1px solid #e2e2ee; font-size: 0.5625rem; font-weight: 600; color: #5e6380; }
   .iph__tabs span:first-child { color: var(--blue); }
   @media (prefers-reduced-motion: reduce) { .iph__roll { animation: none; } }
 
@@ -775,7 +759,6 @@ const native = [
 
   /* Oriolis on black, Apple style: centred, a glowing line filled with fibre */
   .tq-black { background: #000; color: var(--on-night); }
-  @media (min-width: 701px) { .tq-black.rf-sec { padding-bottom: 24px !important; } } /* the glow under the devices is already most of the gap */
   .tq-black .rf-lead { color: #a1a1aa; }
   .tq-orihead { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(16px, 2vw, 28px); }
   .tq-orihead .tq-orb { margin: 0 0 10px; width: clamp(56px, 5vw, 76px); }
@@ -830,7 +813,6 @@ const native = [
   .tq-chapter { font-size: clamp(2.125rem, 1.2rem + 2.8vw, 3.75rem); }
   .tq-orihead__name { font-size: clamp(1.375rem, 1rem + 1vw, 2rem) !important; }
   .tq-devices { max-width: 1120px; margin-inline: auto; }
-  @media (max-width: 700px) { .tq-home__film { height: auto; aspect-ratio: 4 / 5; } }
   .tq-devices { max-width: 900px !important; }
   .tq-orihead .tq-orb { width: 52px !important; margin-bottom: 6px !important; }
   .tq-orihead .rf-lead { max-width: 52rem !important; }
@@ -846,7 +828,7 @@ const native = [
   .dv-stage .dv-tablet .dv-screen--tablet { font-size: 0.8cqw; }
   .dv-stage .dv-phone .dv-screen--phone { font-size: 0.7cqw; }
   /* the tech film is shown whole: 4:5, never cropped */
-  @media (max-width: 700px) { .tq-home { grid-template-columns: 1fr !important; } .tq-home__film { width: 100% !important; height: auto !important; } .dv-stage { width: 96%; } .tq-devices { aspect-ratio: 4 / 2.6 !important; } }
+  @media (max-width: 700px) { .dv-stage { width: 96%; } .tq-devices { aspect-ratio: 4 / 2.6 !important; } }
 
   /* "But you can call me Ori.": Apple Intelligence style, bright gradient letters with a soft coloured glow behind */
   .tq-glow { position: relative; isolation: isolate; filter: none !important; animation: none !important;
@@ -907,64 +889,12 @@ const native = [
   /* Stronger at home: each card jumps to its section (Alex 2026-12-13) */
   #app, #ori, #agents { scroll-margin-top: 68px; }
 
-  /* ---------- The SLN app (2026-12-15): three shapes, not four thin columns. The phone stands tall on the left, SimplyMeet
-     runs wide beside it, Messages and Spaces sit under that. ---------- */
-  .iph { width: min(290px, 82%); }
-  .iph__tabs { padding-inline: 8px; gap: 4px; font-size: 0.5rem; letter-spacing: -0.01em; }
-  .tq-space { min-height: 104px; }
-  .tq-space__foot small { white-space: nowrap; }
-  @media (min-width: 860px) and (max-width: 1099px) { .tq-part--discover { grid-row: auto; } }
-
   /* ---------- OrgVisorAI (2026-12-15): one idea at a time, each the full width ---------- */
   @media (max-width: 959px) { .tq-ovai__pts { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 599px) {
-    .tq-space .tq-faces :global(picture:nth-child(3)) { display: none; }
-  }
 
   /* ==================== 2026-12-15 redesign (tn-): show it, do not explain it ==================== */
   .tn-big { margin: 0; font-size: clamp(2.5rem, 1.3rem + 4vw, 5rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; text-wrap: balance; }
 
-  /* The app */
-  .tn-app { background: #fff; }
-  .tq-chapter.tn-chapter { color: var(--ink); margin: 4px 0 clamp(28px, 3.4vw, 52px); }
-  .tn-app__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: stretch; }
-  .tn-app__words { padding-block: clamp(0px, 1.5vw, 24px); }
-  .tn-app__id { display: flex; align-items: center; gap: 16px; }
-  .tn-app__id .rf-eyebrow { margin: 0; }
-  .tn-icon { width: 64px; margin: 0; }
-  .tn-app__title { margin: 22px 0 0; font-size: clamp(2.5rem, 1.4rem + 3vw, 4.25rem); font-weight: 600; line-height: 1; letter-spacing: -0.05em; }
-  .tn-tabs { list-style: none; margin: clamp(24px, 2.6vw, 40px) 0 0; padding: 0; }
-  .tn-tab { position: relative; border-top: 1px solid #d2d2d7; }
-  .tn-tab:last-child { border-bottom: 1px solid #d2d2d7; }
-  .tn-tab button { display: block; width: 100%; padding: 15px 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: clamp(1.375rem, 1rem + 0.9vw, 1.75rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.15; text-align: left; cursor: pointer; transition: color 0.25s var(--ease); }
-  .tn-tab button:hover, .tn-tab.is-on button { color: var(--ink); }
-  .tn-tab::before { content: ''; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--blue); transform: scaleX(0); transform-origin: 0 50%; }
-  .tn-tab.is-on::before { transform: scaleX(1); }
-  .is-auto .tn-tab.is-on::before { animation: tn-fill 5s linear; }
-  @keyframes tn-fill { from { transform: scaleX(0); } }
-  .tn-tab__more { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 0.45s var(--ease-out), visibility 0.45s; }
-  .tn-tab__more > div { overflow: hidden; min-height: 0; }
-  .tn-tab.is-on .tn-tab__more { grid-template-rows: 1fr; visibility: visible; }
-  .tn-tab__more p { margin: 0; padding-bottom: 16px; max-width: 30rem; font-size: 1.0625rem; line-height: 1.5; color: var(--ink-2); }
-  .tn-was { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9375rem !important; }
-  .tn-was s { color: var(--muted); }
-
-  .tn-stage { position: relative; display: grid; place-items: center; min-height: clamp(640px, 56vw, 780px); padding: 36px 0; border-radius: var(--r-card); overflow: hidden;
-    background: radial-gradient(60% 50% at 78% 12%, rgb(140 160 255 / 0.95), transparent 70%), radial-gradient(70% 60% at 10% 95%, rgb(86 60 255 / 0.9), transparent 70%), linear-gradient(160deg, #2b2ff2, #1414bd); }
-  .tn-phone { width: min(330px, 80%); }
-  .tn-view { position: absolute; inset: 0; opacity: 0; transform: translateY(14px) scale(0.985); visibility: hidden; transition: opacity 0.4s var(--ease), transform 0.5s var(--ease-out), visibility 0.4s; }
-  .tn-view.is-on { opacity: 1; transform: none; visibility: visible; }
-  .tn-view__body { position: absolute; inset: 96px 0 64px; overflow: hidden; }
-  .tn-view__body .tq-chat-row { margin: 0; padding: 15px 16px; background: #fff; }
-  .tn-view__body--meet { display: grid; align-items: center; padding: 0 16px 40px; background: radial-gradient(60% 45% at 50% 45%, #dfe6ff, transparent); }
-  .tn-view__body--meet :global(.smv) { max-width: 270px; transform: scale(1.04); }
-  .tn-view__body--meet :global(.smv__card) { width: 50%; right: -5%; padding: 10px 12px; }
-  .tn-view__body--spaces { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 10px; padding: 8px 12px 10px; }
-  .tn-phone .iph__tabs { font-size: 0.625rem; padding: 12px 10px 20px; }
-  .tn-phone .iph__tabs span { color: #5e6380; transition: color 0.25s; }
-  .tn-phone .iph__tabs span.is-on { color: var(--blue); }
-
-  #ori { overflow: clip; } /* the devices' shadows stay on the black */
 
   /* The agents */
   .tn-agents { background: linear-gradient(180deg, #fff 0%, #eef0ff 46%, #dde2ff 100%); }
@@ -1026,28 +956,13 @@ const native = [
   .tn-close__title { margin: 0; font-size: clamp(3rem, 1.4rem + 5vw, 6rem); font-weight: 600; line-height: 0.96; letter-spacing: -0.055em; color: #f5f5f7; }
 
   @media (max-width: 999px) {
-    .tn-app__grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-    /* narrow screens: the four parts become a row of buttons directly above the phone; the words keep a fixed height, so
-       nothing below them moves when the screen changes */
-    .tn-app__words { padding-block: 0; }
-    .tn-tabs { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 5px; min-height: 152px; }
-    .tn-tab { display: contents; }
-    .tn-tab::before { display: none; }
-    .tn-tab button { order: 1; width: auto; min-height: 44px; padding: 0 clamp(8px, 2.4vw, 16px); border-radius: 999px; background: var(--paper); font-size: 0.8125rem; letter-spacing: -0.01em; color: var(--ink-2); }
-    .tn-tab.is-on button { background: var(--blue); color: #fff; }
-    .tn-tab__more { order: 2; flex: 0 0 100%; display: none; padding-top: 8px; transition: none; }
-    .tn-tab.is-on .tn-tab__more { display: block; }
-    .tn-tab__more p { padding-bottom: 8px; }
-    .tn-line { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 12px var(--gutter) 0; scroll-padding-inline: var(--gutter); }
-    .tn-line::-webkit-scrollbar { display: none; }
-    .tn-line li { flex: 0 0 min(62vw, 250px); scroll-snap-align: start; }
-    .tn-line__pic { height: 230px; }
+    /* all six agents shown at once: three to a row, then two on a phone; nothing slides (Alex 2026-12-19) */
+    .tn-line { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px 12px; }
+    .tn-line__pic { height: clamp(170px, 27vw, 250px); }
     .tn-ov__pts { grid-template-columns: 1fr 1fr; }
     .tn-ov__say { max-width: 19rem; }
   }
   @media (max-width: 700px) {
-    .tn-stage { min-height: 0; padding: 32px 0; }
-    .tn-phone { width: min(290px, 82%); }
     .tn-ov__pic { inset: 96px 0 auto; height: 92vw; -webkit-mask-image: linear-gradient(0deg, transparent, #000 45%, #000 80%, transparent); mask-image: linear-gradient(0deg, transparent, #000 45%, #000 80%, transparent); }
     .tn-ov__pic :global(img) { object-position: 48% 20%; }
     .tn-ov__in { padding-top: 24px; justify-content: flex-start; }
@@ -1061,22 +976,8 @@ const native = [
     .tn-close { grid-template-columns: 1fr; }
     .tn-film { height: auto; width: 100%; }
   }
-  @media (prefers-reduced-motion: reduce) { .tn-line__float :global(img), .tn-tab::before { animation: none !important; } .tn-view, .tn-tab__more, .tn-line__pic { transition: none; } }
-
-  /* Ori, answering */
-  .tn-asks { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 26px; }
-  .tn-asks button { min-height: 46px; padding: 0 20px; border: 1px solid #34343d; border-radius: 999px; background: #141418; color: #d6d6dc; font: 600 1rem/1 var(--font); letter-spacing: -0.01em; cursor: pointer; transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease); }
-  .tn-asks button:hover { border-color: #6d6d78; color: #fff; }
-  .tn-asks button[aria-pressed='true'] { background: #fff; border-color: #fff; color: var(--ink); }
-  .tn-scenes { display: grid; min-height: 0; }
-  .tn-scene { grid-area: 1 / 1; display: grid; align-content: start; gap: 0.7cqw; visibility: hidden; }
-  .tn-scene.is-on { visibility: visible; }
-  .tn-scene .ou-ask { min-height: 1.3em; box-sizing: content-box; }
-  .tn-scene .ou-card, .tn-scene .ou-go { opacity: 0; transform: translateY(0.8cqw); }
-  .tn-scene.is-on:not(.is-typing) .ou-card, .tn-scene.is-on:not(.is-typing) .ou-go { opacity: 1; transform: none; transition: opacity 0.45s var(--ease) 0.25s, transform 0.55s var(--ease-out) 0.25s; }
-  .tn-scene.is-on:not(.is-typing) .ou-card:nth-of-type(2) { transition-delay: 0.45s; }
-  .tn-scene.is-on:not(.is-typing) .ou-card:nth-of-type(3) { transition-delay: 0.65s; }
-  .tn-scene.is-on:not(.is-typing) .ou-go { transition-delay: 0.9s; }
+  @media (max-width: 599px) { .tn-line { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 10px; } .tn-line__pic { height: clamp(150px, 42vw, 220px); } .tn-line h3 { margin-top: 18px; } }
+  @media (prefers-reduced-motion: reduce) { .tn-line__float :global(img) { animation: none !important; } .tn-line__pic { transition: none; } }
 
   /* The policies: one large card, two beside it */
   .tn-pol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap-card); }
@@ -1095,38 +996,97 @@ const native = [
     .tn-pol > li:first-child, .tn-pol > li:not(:first-child) { grid-template: auto auto / minmax(0, 1fr); }
     .tn-pol > li .tn-pol__pic { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
 
-    /* Ori on a phone: one upright screen, large enough to read */
-    .tn-asks { gap: 6px; margin-top: 20px; }
-    .tn-asks button { min-height: 44px; padding: 0 14px; font-size: 0.875rem; }
-    .tq-devices { aspect-ratio: auto !important; height: 530px; }
-    .dv-stage { width: 100% !important; height: 100%; aspect-ratio: auto !important; }
-    .dv-stage .dv-tablet, .dv-stage .dv-phone, .dv-stage .dv-laptop__base, .dv-laptop .ou-side { display: none; }
-    .dv-stage .dv-laptop { left: 4% !important; top: 0 !important; width: 92% !important; }
-    .dv-laptop .dv-laptop__lid { padding: 9px; border-radius: 26px; }
-    .dv-stage .dv-screen--laptop { display: block; height: 500px; aspect-ratio: auto; border-radius: 18px; }
-    .dv-laptop .ou-main { padding: 18px 14px; gap: 14px; grid-template-rows: auto 1fr auto; align-content: stretch; }
-    .dv-laptop .ou-name { font-size: 17px; gap: 8px; } .dv-laptop .ou-orb { width: 20px; height: 20px; }
-    .tn-scene { gap: 10px; }
-    .dv-laptop .ou-ask { padding: 10px 14px; border-radius: 16px 16px 5px 16px; font-size: 14px; max-width: 88%; }
-    .dv-laptop .ou-card { gap: 12px; padding: 8px; border-radius: 13px; }
-    .dv-laptop .ou-card :global(picture) { width: 62px; border-radius: 8px; }
-    .dv-laptop .ou-card--person :global(picture) { width: 42px; margin: 0 4px; border-radius: 50%; }
-    .dv-laptop .ou-card strong { font-size: 14px; } .dv-laptop .ou-card span { margin-top: 2px; font-size: 12px; }
-    .dv-laptop .ou-go { margin: 2px 0 0; padding: 10px 18px; font-size: 13px; }
-    .dv-laptop .ou-input { padding: 10px 14px; font-size: 13px; } .dv-laptop .ou-input span { width: 20px; height: 20px; }
   }
-  @media (prefers-reduced-motion: reduce) { .tn-scene .ou-card, .tn-scene .ou-go { transition: none !important; } }
 
   /* ---------- Calm (2026-12-15): one thing per screen, and room around it ---------- */
   .rf-sec { padding-block: clamp(64px, 9vw, 144px) !important; }
-  #ori.rf-sec { padding-bottom: 40px !important; }
-  .tn-app__words { align-self: center; }
   .tn-agents__head { margin-bottom: clamp(40px, 5.5vw, 88px); }
   .tn-ov__in { justify-content: center; }
   .tn-ov__more { background: #0b0b0f; color: #f5f5f7; padding-block: clamp(32px, 4vw, 64px) clamp(64px, 8vw, 128px); }
   .tn-ov__more .tn-ov__pts { gap: 36px clamp(24px, 3.4vw, 56px); }
   .tn-ov__more .tn-ov__pts h3 { font-size: 1.1875rem; } .tn-ov__more .tn-ov__pts p { margin-top: 6px; font-size: 1rem; line-height: 1.5; }
-  .tn-asks { margin-bottom: clamp(16px, 2.4vw, 40px); }
-  @media (min-width: 701px) { .dv-stage .dv-laptop { left: 13% !important; top: 0 !important; width: 74% !important; } .dv-laptop .ou-main, .dv-laptop .ou-side { zoom: 1.28; } }
   @media (max-width: 700px) { .tn-ov { min-height: 0; } .tn-ov__pic { inset: 0 0 auto; } .tn-ov__in { justify-content: flex-start; padding-block: 0 32px; } .tn-ov__words { margin-top: 80vw; } }
+
+  /* ==================== Stronger at home, the SLN app and Oriolis, as before the 2026-12-15 redesign (brought back 2026-12-19).
+     The rules are the old ones, in their old order. ==================== */
+  .rf-sec.tq-tight { padding-block: clamp(44px, 4.6vw, 76px) !important; }
+  .tq-home__film { border-radius: 24px; }
+  .tq-chapterhead { margin-bottom: clamp(24px, 2.5vw, 40px); }
+  .tq-chapterhead .tq-chapter { max-width: 24ch; }
+  .tq-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px clamp(40px, 5vw, 88px); align-items: end; margin-bottom: clamp(22px, 2.4vw, 36px); }
+  .tq-headrow .rf-lead { margin: 0 0 0.4em; }
+  .tq-home { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(24px, 3vw, 48px); align-items: stretch; }
+  .tq-home__film { aspect-ratio: 4 / 5; width: 100%; }
+  .tq-home__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(3, 1fr); gap: 16px; }
+  .tq-home__list a { height: 100%; display: flex; align-items: center; gap: clamp(20px, 2.4vw, 36px); padding: clamp(20px, 2.4vw, 36px); border-radius: 24px; background: #141418; border: 1px solid #24242b; color: var(--on-night); text-decoration: none; transition: background 0.3s var(--ease), border-color 0.3s var(--ease); }
+  .tq-home__list a:hover { background: #1a1a24; border-color: #3a3a8a; }
+  .tq-home__pic { flex: none; width: clamp(72px, 7vw, 104px); aspect-ratio: 1; overflow: hidden; display: block; }
+  .tq-home__pic :global(picture) { display: block; width: 100%; height: 100%; }
+  .tq-home__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tq-home__pic--app { border-radius: 23%; }
+  .tq-home__pic--ori { border-radius: 50%; }
+  .tq-home__pic--agent { border-radius: 22%; background: linear-gradient(160deg, #e6e9ff, #f6f6fb); padding: 10px; box-sizing: border-box; }
+  .tq-home__pic--agent :global(img) { object-fit: contain; }
+  .tq-home__words { display: grid; gap: 6px; }
+  .tq-home__words small { font-size: 0.8125rem; font-weight: 600; color: #a9a9ff; }
+  .tq-home__words strong { font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.05; }
+  .tq-home__words > span { color: var(--on-night-2); line-height: 1.45; }
+  .tq-part__stage--discover { place-items: center; padding: 36px 0; }
+  .tq-part__stage--discover { position: relative; background: radial-gradient(70% 60% at 50% 40%, #fff 0%, #eef0fb 60%, #e4e7f6 100%); padding: 24px 0 !important; }
+  .tq-mx { flex: 1; display: flex; flex-direction: column; gap: 12px; margin: 14px; padding: 14px; border-radius: 20px; background: radial-gradient(80% 70% at 50% 100%, #e9ecfb, #f5f5f8 70%); }
+  .tq-was { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tq-was li { padding: 4px 10px; border-radius: 99px; background: rgb(255 255 255 / 0.7); font-size: 0.8125rem; color: #9a9aa3; }
+  .tq-was s { text-decoration-thickness: 1.5px; text-decoration-color: #b4b4bc; }
+  .tq-inbox { border-radius: 18px; background: #fff; box-shadow: 0 18px 40px -12px rgb(20 24 60 / 0.22); padding: 6px 0; }
+  .tq-inbox__head { margin: 0; display: flex; align-items: center; gap: 8px; padding: 10px 16px 8px; font-weight: 600; letter-spacing: -0.02em; }
+  .tq-inbox__head .tq-mark { width: 16px; height: 16px; }
+  .tq-spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .tq-appgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tq-part { display: flex; flex-direction: column; border-radius: 28px; background: #fff; overflow: hidden; color: var(--ink); text-decoration: none; }
+  .tq-part header { padding: clamp(18px, 1.8vw, 26px) clamp(20px, 2vw, 28px) 0; }
+  .tq-part h3 { margin: 0; font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); font-weight: 600; letter-spacing: -0.035em; }
+  .tq-part header p { margin: 6px 0 0; max-width: 26rem; color: var(--ink-2); line-height: 1.45; }
+  .tq-part--discover { grid-row: span 2; }
+  .tq-part--meet { grid-column: span 2; }
+  .tq-part__stage { flex: 1; display: grid; place-items: center; margin: 14px; border-radius: 18px; min-height: 0; overflow: hidden; }
+  .tq-part--discover .tq-part__stage { min-height: 0; }
+  .tq-part__stage--soft { background: linear-gradient(160deg, #f1f3ff, #fafaff); padding: 8px; }
+  .tq-part--meet .tq-part__stage { padding: 8px 8px 56px; overflow: visible; }
+  .tq-part--meet .tq-part__stage :global(.smv) { max-width: 340px; }
+  .tq-icon-sm { width: 88px; margin-bottom: 24px; }
+  @media (max-width: 1099px) {
+    .tq-appgrid { grid-template-columns: 1fr 1fr; }
+    .tq-part--meet { grid-column: span 1; }
+  }
+  @media (max-width: 859px) {
+    .tq-appgrid { grid-template-columns: 1fr; }
+    .tq-part--discover, .tq-part--meet { grid-column: auto; grid-row: auto; }
+    .tq-part--discover .tq-part__stage { min-height: 0; }
+    .tq-home { grid-template-columns: 1fr; }
+    .tq-headrow { grid-template-columns: 1fr; }
+    .tq-headrow .rf-lead { margin: 0; }
+  }
+  .tq-headrow { margin-bottom: clamp(18px, 2vw, 28px) !important; }
+  .tq-home__film { aspect-ratio: auto; height: 100%; max-height: 560px; }
+  .tq-home__list { gap: 12px; }
+  .tq-home__list a { padding: clamp(16px, 1.6vw, 24px); }
+  .tq-home__pic { width: clamp(60px, 5vw, 80px); }
+  .tq-home__words strong { font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem); }
+  .tq-appgrid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .tq-part--discover { grid-row: auto !important; }
+  .tq-part--meet { grid-column: auto !important; }
+  .tq-part h3 { font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem) !important; }
+  .tq-part header p { font-size: 0.9375rem; }
+  .tq-part__stage--discover { padding: 14px 0 !important; }
+  .iph { width: min(220px, 80%) !important; }
+  .tq-part--meet .tq-part__stage { padding: 0 0 40px !important; }
+  .tq-part--meet .tq-part__stage :global(.smv) { max-width: 290px !important; }
+  @media (max-width: 1100px) { .tq-appgrid { grid-template-columns: 1fr 1fr !important; } }
+  @media (max-width: 700px) { .tq-appgrid { grid-template-columns: 1fr !important; } .tq-home__film { height: auto; aspect-ratio: 4 / 5; } }
+  .tq-home__film { max-height: 440px !important; }
+  .tq-home { grid-template-columns: auto 1fr !important; align-items: center !important; }
+  .tq-home__film { aspect-ratio: 4 / 5 !important; height: clamp(360px, 34vw, 480px) !important; max-height: none !important; width: auto !important; }
+  @media (max-width: 700px) { .tq-home { grid-template-columns: 1fr !important; } .tq-home__film { width: 100% !important; height: auto !important; } }
+  .tq-home__go { margin-left: auto; flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #24242b; color: #fff; font-size: 1.375rem; line-height: 1; transition: background 0.3s var(--ease), transform 0.3s var(--ease); }
+  .tq-home__list a:hover .tq-home__go, .tq-home__list a:focus-visible .tq-home__go { background: var(--blue); transform: translateX(3px); }
 </style>
