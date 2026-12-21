@@ -15,7 +15,6 @@ import alex from '../assets/photos/team-real/alex-wreford.webp';
 import tyler from '../assets/photos/team-real/tyler-davies.webp';
 import connie from '../assets/photos/team-real/connie-kemmish.webp';
 import thomas from '../assets/photos/team-real/thomas-ansell.jpg';
-import curtis from '../assets/photos/team-real/curtis-reat.webp';
 import moveeka from '../assets/photos/team-real/moveeka-kaleeswaran.webp';
 import lovena from '../assets/photos/team-real/lovena-olasunbo.webp';
 import tegan from '../assets/photos/team-real/tegan-wreford.webp';
@@ -36,7 +35,6 @@ const team = [
   ] },
   { name: 'Connie Kemmish', role: 'Chief of Staff & Director of Community', photo: connie },
   { name: 'Thomas Ansell', role: 'Chief Technology Officer', photo: thomas },
-  { name: 'Curtis Reat', role: 'Chief Marketing Officer', photo: curtis },
   { name: 'Moveeka Kaleeswaran', role: 'Executive Director, India', photo: moveeka },
   { name: 'Lovena Olasunbo', role: 'Director of Communications', photo: lovena },
   { name: 'Tegan Wreford', role: 'Director of People (interim)', photo: tegan },
@@ -55,7 +53,7 @@ const team = [
        join the team. Same rules as Technology and Community: compact, one heading style, no scroll effects. -->
   <div class="rf-compact">
 
-  <!-- 2. The Leadership Team: ten portraits, five to a row (Alex 2026-12-13: one team, no separate Branch Directors); Alex and Tyler open a short bio -->
+  <!-- 2. The Leadership Team: nine portraits, five then four centred beneath (Alex 2026-12-13: one team, no separate Branch Directors); Alex and Tyler open a short bio -->
   <section id="team" class="rf-sec g-white" aria-labelledby="l-team">
     <div class="wrap">
       <div class="ld-teamhead">
@@ -234,11 +232,14 @@ const team = [
   @media (max-width: 1100px) { .ld-people--eight { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (max-width: 700px) { .ld-people--eight { grid-template-columns: 1fr 1fr; } }
 
-  .ld-people--ten { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(24px, 2.4vw, 36px) var(--gap-card); }
+  .ld-people--ten { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: clamp(24px, 2.4vw, 36px) var(--gap-card); }
+  /* Nine people: five on the first row, four centred on the second (each tile spans two of ten tracks) */
+  .ld-people--ten > li { grid-column: span 2; }
+  .ld-people--ten > li:nth-child(6) { grid-column: 2 / span 2; }
   .ld-people--ten .ld-pic { aspect-ratio: 1; border-radius: var(--r-card); }
   .ld-people--ten h3 { font-size: clamp(1rem, 0.85rem + 0.35vw, 1.1875rem); line-height: 1.15; }
   .ld-people--ten p { font-size: 0.9375rem; }
-  @media (max-width: 1100px) { .ld-people--ten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 1100px) { .ld-people--ten { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ld-people--ten > li, .ld-people--ten > li:nth-child(6) { grid-column: auto; } }
   @media (max-width: 700px) { .ld-people--ten { grid-template-columns: 1fr 1fr; } }
   .ld-teamhead { text-align: center; margin-bottom: clamp(24px, 2.6vw, 36px); }
   .ld-teamhead .rf-lead { margin: 8px auto 0; }

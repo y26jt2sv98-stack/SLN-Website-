@@ -212,6 +212,7 @@ The Technology tile is marked 'In development' (developing initiative, brief 01)
   - New Campaigns section, marked Coming soon: the stage photo, plus four steps (Listen, Build the evidence, Make it public, Take it to decision-makers) taken from the brief 02 advocacy approach. No campaign is named.
   - How we make the case is now "Listen. Research. Make the case." with four wide tiles.
 - 2026-12-13 Leadership (Alex): the Leadership Team is ten people, five to a row, centred: Alex, Tyler, Connie, Thomas, Curtis, Moveeka, Lovena, Tegan, Sophie (Director of Legal Affairs) and Sandy (Director of Partnerships). The Branch Directors section is removed.
+- 2026-12-21 Leadership (Alex): Curtis Reat removed from the site (tile, photo and placeholder). The Leadership Team is nine people: five on the first row, four centred beneath.
 - 2026-12-13 Advocacy (Alex): "Make your case where it counts" is back as the fifth way of making the case (Decision-makers tile). Campaigns is now "Five ways. One campaign.": the five ways combined, with "Our first campaigns" marked Coming soon.
 - 2026-12-13 Audit and speed fixes: see docs/audit-2026-12-13.md.
   - Full-width photos capped at 2,000 px.
