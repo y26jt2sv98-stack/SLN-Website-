@@ -23,7 +23,7 @@ import sophie from '../assets/photos/team-real/sophie-holmes.webp';
 import sandy from '../assets/photos/team-real/sandy-mao.webp';
 import ollie from '../assets/photos/technology/agents/ollie.webp';
 
-// The Leadership Team (Alex 2026-12-13: "just have Leadership Team"); Alex and Tyler have short bios that open on click.
+// The Leadership Team (Alex 2026-12-13: "just have Leadership Team"); Alex, Tyler, Connie and Thomas have short bios that open on click.
 const team = [
   { id: 'alex', name: 'Alex Wreford', role: 'Founder & CEO', photo: alex, bio: [
     'Alex Wreford founded SLN as the youth-led organisation where young people run the network themselves. Alex studies LLB Law & Business at the University of Edinburgh.',
@@ -34,8 +34,15 @@ const team = [
     'Tyler Davies is President & COO of SLN and Alex Wreford’s long-term partner in building it. Tyler has worked alongside Alex throughout: first as Chief of Staff, then as Deputy, then as Director of Operations, and now as President & COO.',
     'Tyler is also SLN’s Designated Safeguarding Lead, and co-founded Save School Humanities UK alongside Anna Harcourt-Smith.',
   ] },
-  { name: 'Connie Kemmish', role: 'Chief of Staff & Director of Community', photo: connie },
-  { name: 'Thomas Ansell', role: 'Chief Technology Officer', photo: thomas },
+  { id: 'connie', name: 'Connie Kemmish', role: 'Chief of Staff & Director of Community', photo: connie, bio: [
+    'Connie Kemmish is Chief of Staff to the CEO at SLN. She was previously Chief of Staff to Alex Wreford during his time as Head of Pupil Voice at Exeter School.',
+    'Connie is currently Head Girl and Head of Pupil Voice at Exeter School.',
+  ] },
+  { id: 'thomas', name: 'Thomas Ansell', role: 'Chief Technology Officer', photo: thomas, bio: [
+    'Thomas Ansell is Chief Technology Officer of SLN. Tom studies Mathematics & Statistics at the University of Edinburgh.',
+    'Alongside SLN, Tom is a co-founder of Cortexodus, which is building a digital immune system for the brain to guard against cognitive decline caused by AI, and the founder of Floe, which builds micro-scale underwater turbines for Arctic and remote regions.',
+    'Tom previously worked on Autonomerce, building AI agents that automate supply-side commerce, and on OrgVisor, building native AI that companies can own.',
+  ] },
   { name: 'Chiara Divers', role: 'Chief Marketing Officer', photo: chiara },
   { name: 'Moveeka Kaleeswaran', role: 'Executive Director, India', photo: moveeka },
   { name: 'Lovena Olasunbo', role: 'Director of Communications', photo: lovena },
@@ -51,11 +58,11 @@ const team = [
   <!-- 1. Opening (the standard) -->
   <Opener id="l-title" title="Run by young people." line="Most organisations let young people take part. SLN lets them run it. Every role here is held by a young person." photo={chamber} alt="An ornate council chamber with curved rows of wooden benches beneath a glass ceiling and chandeliers." position="50% 55%" actions={[{ label: 'Meet the team', href: '#team' }, { label: 'Join the team', href: '#join' }]} />
 
-  <!-- Running order (2026-12-13): Leadership Team (bios for Alex and Tyler); the SLN Agents;
+  <!-- Running order (2026-12-13): Leadership Team (bios for Alex, Tyler, Connie and Thomas); the SLN Agents;
        join the team. Same rules as Technology and Community: compact, one heading style, no scroll effects. -->
   <div class="rf-compact">
 
-  <!-- 2. The Leadership Team: ten portraits, five to a row (Alex 2026-12-13: one team, no separate Branch Directors); Alex and Tyler open a short bio -->
+  <!-- 2. The Leadership Team: ten portraits, five to a row (Alex 2026-12-13: one team, no separate Branch Directors); Alex, Tyler, Connie and Thomas open a short bio -->
   <section id="team" class="rf-sec g-white" aria-labelledby="l-team">
     <div class="wrap">
       <div class="ld-teamhead">

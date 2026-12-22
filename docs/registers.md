@@ -214,6 +214,7 @@ The Technology tile is marked 'In development' (developing initiative, brief 01)
 - 2026-12-13 Leadership (Alex): the Leadership Team is ten people, five to a row, centred: Alex, Tyler, Connie, Thomas, Curtis, Moveeka, Lovena, Tegan, Sophie (Director of Legal Affairs) and Sandy (Director of Partnerships). The Branch Directors section is removed.
 - 2026-12-21 Leadership (Alex): Curtis Reat removed from the site (tile, photo and placeholder). The Leadership Team is nine people: five on the first row, four centred beneath.
 - 2026-12-21 Leadership (Alex): Chiara Divers added as Chief Marketing Officer in the place Curtis held (photo supplied by Alex, unedited). The Leadership Team is ten people again, five to a row.
+- 2026-12-21 Leadership (Alex): bios added for Connie Kemmish and Thomas Ansell (words from Alex; Tom's wording tidied at his request). Four people now have a Read bio button: Alex, Tyler, Connie, Thomas.
 - 2026-12-13 Advocacy (Alex): "Make your case where it counts" is back as the fifth way of making the case (Decision-makers tile). Campaigns is now "Five ways. One campaign.": the five ways combined, with "Our first campaigns" marked Coming soon.
 - 2026-12-13 Audit and speed fixes: see docs/audit-2026-12-13.md.
   - Full-width photos capped at 2,000 px.
