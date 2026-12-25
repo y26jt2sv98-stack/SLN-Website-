@@ -1,0 +1,84 @@
+---
+// Events: where SLN publishes what is on. Entries live in src/data/events.ts.
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageOpener from '../components/PageOpener.astro';
+import { img } from '../data/img';
+import { events, eventKinds } from '../data/events';
+import hall from '../assets/photos/community/hall.webp';
+import fire from '../assets/photos/community/coffee.webp';
+import crowd from '../assets/photos/community/crowd.webp';
+import mingle from '../assets/photos/community/mingle.webp';
+import online from '../assets/photos/community/online.webp';
+import screen from '../assets/photos/community/screen.webp';
+
+const photos = { branch: fire, flagship: crowd, networking: mingle, global: online, partner: screen };
+const today = new Date().toISOString().slice(0, 10);
+const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const kindTitle = (k: string) => eventKinds.find((x) => x.id === k)?.title ?? '';
+---
+<Base title="Events | Student Leadership Network" description="What is on across the Student Leadership Network: branch events, flagship events, networking evenings, the global meeting and partner events.">
+  <PageOpener crumb="Events" title="Something always on." src={hall} alt="A full conference hall, seen from the back, facing a stage and screens." pos="50% 45%">
+    <p>Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
+    <div class="se-btns"><a class="se-btn" href="#whats-on">What’s on</a><a class="se-btn se-btn--line" href="/get-involved?route=Submit+an+event#form">Submit an event</a></div>
+  </PageOpener>
+
+  <section class="se" id="whats-on" aria-labelledby="ev-on">
+    <div class="se-wrap">
+      <div class="se-head"><h2 id="ev-on">What’s <em>on.</em></h2><p>Every event open to members, soonest first.</p></div>
+      {upcoming.length > 0 ? (
+        <ul role="list" class="se-grid">
+          {upcoming.map((e) => (
+            <li class="se-pan">
+              <span class="se-num">{kindTitle(e.kind)}</span>
+              <h3>{e.title}</h3>
+              <p><strong>{fmt(e.date)}{e.time && `, ${e.time}`}</strong><br />{e.place}{e.organiser && ` · ${e.organiser}`}</p>
+              <p>{e.text}</p>
+              {e.href && <a class="se-link" href={e.href}>Details and sign-up</a>}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="se-pan pg-events__none">
+          <h3>No events are listed yet.</h3>
+          <p>Events appear here as branches and the central team publish them. If you are organising something for young people, send it to us and we will list it.</p>
+          <a class="se-btn" href="/get-involved?route=Submit+an+event#form">Submit an event</a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="se se--paper" aria-labelledby="ev-kinds">
+    <div class="se-wrap">
+      <div class="se-head"><h2 id="ev-kinds">Five kinds <em>of event.</em></h2><p>Each event on this page is one of these.</p></div>
+      <ul role="list" class="se-join pg-events__kinds">
+        {eventKinds.map((k) => {
+          const mine = upcoming.filter((e) => e.kind === k.id);
+          return (
+            <li id={k.id}>
+              <Picture src={photos[k.id]} {...img} widths={[400, 600, 800]} sizes="(min-width: 1000px) 384px, 100vw" alt="" />
+              <div class="se-pan">
+                <span class="se-num">{k.meta}</span>
+                <h3>{k.title}</h3>
+                <p>{k.text}</p>
+                {mine.length > 0
+                  ? <ul>{mine.map((e) => <li><strong>{e.title}</strong>, {fmt(e.date)}, {e.place}</li>)}</ul>
+                  : <p class="pg-events__soon">Nothing listed yet.</p>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style is:global>
+  .pg-events__none { padding: 34px; display: grid; gap: 12px; justify-items: start; max-width: 792px; }
+  .pg-events__none h3 { font-size: 22px; line-height: 30px; font-weight: 800; }
+  .pg-events__kinds li { scroll-margin-top: 100px; }
+  .pg-events__kinds .se-pan { grid-template-rows: none; align-content: start; }
+  .pg-events__kinds .se-pan ul { margin: 0; padding-left: 18px; color: #55555c; }
+  .pg-events__soon { font-size: 15px; color: #6e6e75; }
+</style>

@@ -7,15 +7,15 @@ interface Props { title: string; heading: string; eyebrow: string; intro: string
 const { title, heading, eyebrow, intro, description, meta, contents, body } = Astro.props;
 ---
 <Base title={title} description={description}>
-  <section class="pol-head g-paper">
-    <div class="wrap pol-wrap">
-      <p class="rf-eyebrow">{eyebrow}</p>
+  <nav class="se-crumb" aria-label="Breadcrumb"><div class="se-wrap"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{eyebrow}</span></div></nav>
+  <section class="pol-head">
+    <div class="se-wrap">
       <h1 class="pol-title">{heading}</h1>
       <p class="pol-intro">{intro}</p>
       <ul role="list" class="pol-meta">{meta.map((m) => <li set:html={m} />)}</ul>
     </div>
   </section>
-  <div class="wrap pol-wrap pol-grid">
+  <div class="se-wrap pol-grid">
     <nav class="pol-toc" aria-label="Contents">
       <p class="pol-toc__h">Contents</p>
       <ol role="list">{contents.map((c) => <li><a href={`#${c.id}`}><span>{c.n}</span>{c.label}</a></li>)}</ol>
@@ -48,4 +48,11 @@ const { title, heading, eyebrow, intro, description, meta, contents, body } = As
   .pol-body :global(strong) { color: var(--ink); font-weight: 600; }
   .pol-body :global(a) { color: var(--blue); text-underline-offset: 3px; overflow-wrap: anywhere; }
   @media (max-width: 860px) { .pol-grid { grid-template-columns: 1fr; } .pol-toc { position: static; } }
+  /* Social Enterprise UK style pass */
+  .pol-head { padding-block: 56px 40px; background: #f5f5f7; border-bottom: 3px solid var(--se-blue); }
+  .pol-title { margin: 0; font-size: 54px; line-height: 64px; font-weight: 900; letter-spacing: 0; color: var(--se-ink); }
+  .pol-toc { top: 100px; } .pol-toc a { border-radius: 0; } .pol-toc span { color: var(--se-blue); font-weight: 700; }
+  .pol-body :global(h2) { font-weight: 800; letter-spacing: 0; color: var(--se-ink); } .pol-body :global(h2 span) { color: var(--se-blue); }
+  .pol-body :global(a) { color: var(--se-blue); }
+  @media (max-width: 1000px) { .pol-title { font-size: 32px; line-height: 40px; } .pol-head { padding-block: 36px 28px; } }
 </style>

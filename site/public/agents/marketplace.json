@@ -1,0 +1,18 @@
+{
+  "name": "sln",
+  "owner": {
+    "name": "Student Leadership Network"
+  },
+  "plugins": [
+    {
+      "name": "sln-agents",
+      "source": {
+        "source": "archive",
+        "url": "https://studentleadershipnetwork.co.uk/agents/sln-agents.zip",
+        "sha256": "379601e1cf0c1b9dd859259178a77349ec44d898224ebdb7a9bde2ada55a1eb0"
+      },
+      "description": "SLN Agents: Ada, Scout, Pip, Kit and Milo check and direct Claude's work before you see it, and Ollie sets you up.",
+      "version": "1.0.0"
+    }
+  ]
+}

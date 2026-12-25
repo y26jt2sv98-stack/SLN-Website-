@@ -1,0 +1,16 @@
+---
+// Inner-page opener as on socialenterprise.org.uk: breadcrumb, a full-width photo, and a centred white panel
+// over its foot holding the page title and a short centred introduction (slot).
+import { Picture } from 'astro:assets';
+import { img } from '../data/img';
+interface Props { crumb: string; title: string; src: ImageMetadata; alt: string; pos?: string }
+const { crumb, title, src, alt, pos = '50% 40%' } = Astro.props;
+---
+<nav class="se-crumb" aria-label="Breadcrumb"><div class="se-wrap"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">{crumb}</span></div></nav>
+<section class="se-op" aria-labelledby="page-title">
+  <Picture src={src} {...img} widths={[800, 1200, 1600, 2000, 2880]} sizes="100vw" alt={alt} style={`object-position:${pos}`} loading="eager" fetchpriority="high" />
+  <div class="se-op__pan">
+    <h1 id="page-title">{title}</h1>
+    <slot />
+  </div>
+</section>

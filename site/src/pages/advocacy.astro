@@ -5,11 +5,12 @@
 // priorities, approach), brief 02 (culture is the change, advocacy the mechanism; non-partisan), the live Advocacy
 // page, the Term 1 event formats and STRATEGY-2026-27 (research from 2027). No paper, article, motion or campaign is
 // named as published.
-import Opener from '../components/Opener.astro';
+import PageOpener from '../components/PageOpener.astro';
+import Duo from '../components/Duo.astro';
 import { Picture } from 'astro:assets';
+import eduTeach from '../assets/photos/edu-teach.jpg';
 import Base from '../layouts/Base.astro';
 import { img } from '../data/img';
-import '../styles/reference.css';
 
 // Photos: Unsplash licence (free to use, credit appreciated), downloaded 2026-12-12 with Alex's approval.
 // speaker: Dámaris Azócar, unsplash.com/photos/NK02ShlfWDM
@@ -61,265 +62,154 @@ const ways = [
   title="Advocacy | Student Leadership Network"
   description="Changing the culture around youth leadership. Youth leadership should be the norm. SLN's advocacy brings together research papers, our editorial, Rising Voices, live debates and campaigns to change the culture surrounding youth leadership."
 >
-  <!-- 1. Opening (the standard) -->
-  <Opener id="a-title" title="Changing the culture around youth leadership." line="Culture is the change we work for. Advocacy is how we make the case for it." photo={speaker} alt="A young woman laughing as she speaks into a microphone, a hall of young people listening behind her." position="50% 8%" high actions={[{ label: 'How we make the case', href: '#case' }, { label: 'Add your voice', href: '#voice' }]} />
+  <div class="pg-advocacy">
 
-  <!-- Running order (2026-12-13): what we believe; the four priorities; how we make the case; campaigns (coming soon);
-       add your voice. Same rules as Technology and Community: compact, one heading style, no scroll effects. -->
-  <div class="rf-compact">
+  <PageOpener crumb="Advocacy" title="Changing the culture around youth leadership." src={speaker} alt="A young woman laughing as she speaks into a microphone, a hall of young people listening behind her." pos="50% 50%">
+    <p>Culture is the change we work for. Advocacy is how we make the case for it.</p>
+    <div class="se-btns"><a class="se-btn" href="#case">How we make the case</a><a class="se-btn se-btn--line" href="#voice">Add your voice</a></div>
+  </PageOpener>
 
-  <!-- 2. What we believe, on black: what young people are told, struck through, and the answer -->
-  <section class="rf-sec rf-dark" aria-labelledby="a-belief">
-    <div class="wrap">
-      <div class="av-value">
-        <p class="rf-eyebrow rf-eyebrow--dark">What we believe</p>
-        <h2 id="a-belief" class="av-value__title">Youth leadership should be the&nbsp;norm.</h2>
-        <p class="rf-lead">Young people’s capacity to lead should be recognised in everyday life, not celebrated as an exception.</p>
+  <section class="se se--ink" aria-labelledby="a-belief">
+    <div class="se-wrap">
+      <div class="se-head se-head--stack">
+        <p class="se-num">What we believe</p>
+        <h2 id="a-belief">Youth leadership should be the&nbsp;<em>norm.</em></h2>
+        <p class="pg-advocacy-oneline">Young people’s capacity to lead should be recognised in everyday life, not celebrated as an exception.</p>
       </div>
-      <div class="av-told">
-        <p class="av-told__head" aria-hidden="true"><span>What young people are told</span><span>What we say</span></p>
-        <ul role="list">
-          {reframes.map((r) => <li><s>{r.from}</s><b>{r.to}</b></li>)}
-        </ul>
-      </div>
-      <p class="av-expect"><strong>Expect more. Trust more.</strong></p>
+      <ul role="list" class="se-rows pg-advocacy-told">
+        <li class="pg-advocacy-told__head" aria-hidden="true"><span>What young people are told</span><span>What we say</span></li>
+        {reframes.map((r) => <li><s>{r.from}</s><b>{r.to}</b></li>)}
+      </ul>
+      <p class="pg-advocacy-expect"><strong>Expect more. Trust more.</strong></p>
     </div>
   </section>
 
-  <!-- 3. The four priorities: numbered columns, one case -->
-  <section id="priorities" class="rf-sec g-white" aria-labelledby="a-pri">
-    <div class="wrap">
-      <div class="av-headrow">
-        <div>
-          <p class="rf-eyebrow">Our priorities</p>
-          <h2 id="a-pri" class="rf-statement av-left">Four priorities. <span class="rf-grey">One&nbsp;case.</span></h2>
-        </div>
-        <p class="rf-lead av-left">We never take a priority on its own. Every question about young people’s leadership touches all four.</p>
+  <section id="priorities" class="se se--paper" aria-labelledby="a-pri">
+    <div class="se-wrap">
+      <div class="se-head se-head--stack">
+        <p class="se-num">Our priorities</p>
+        <h2 id="a-pri">Four priorities. <em>One&nbsp;case.</em></h2>
+        <p class="pg-advocacy-oneline">We never take a priority on its own. Every question about young people’s leadership touches all four.</p>
       </div>
-      <ol role="list" class="av-pri">
-        {priorities.map((p, i) => <li><span>{String(i + 1).padStart(2, '0')}</span><h3>{p.name}</h3><p>{p.line}</p></li>)}
-      </ol>
+      <ul role="list" class="se-grid se-grid--4">
+        {priorities.map((p, i) => <li class="se-pan"><span class="se-num">{String(i + 1).padStart(2, '0')}</span><h3>{p.name}</h3><p>{p.line}</p></li>)}
+      </ul>
     </div>
   </section>
 
-  <!-- 4. How we make the case: research, editorial, Rising Voices and debates, each with its own photograph, on one screen -->
-  <section id="case" class="rf-sec g-paper" aria-labelledby="a-case">
-    <div class="wrap">
-      <div class="av-headrow">
-        <div>
-          <p class="rf-eyebrow">How we make the case</p>
-          <h2 id="a-case" class="rf-statement av-left">Listen. Research. <span class="rf-grey">Make the&nbsp;case.</span></h2>
-        </div>
-        <p class="rf-lead av-left">Every case starts by listening to young people across our branches and community.</p>
+  <Duo id="campaigns" flip ground="ink" src={stage} alt="A young woman speaking into a microphone from a lectern on a dark stage." pos="30% 22%">
+    <p class="se-num">Campaigns</p>
+    <h2 id="a-camp">Five ways. <em>One&nbsp;campaign.</em></h2>
+    <p>Campaigns are the centre of our advocacy. Each takes one question about young people’s leadership and works on it from every side at once: what young people say, what the evidence shows, how the argument stands up in public and who has the power to act on it.</p>
+    <p>Our big campaigns bring all five of our ways of working together.</p>
+    <ul>
+      {campaignParts.map((c) => <li><a class="se-link" href={c.href}>{c.name}</a> <strong>{c.adds}</strong></li>)}
+    </ul>
+    <p><strong>Our campaign for 2027: Education For Everyone</strong></p>
+  </Duo>
+
+  <Duo id="education" flip ground="paper" src={eduTeach} alt="A teacher and a pupil working together at a desk.">
+    <h2>SLN27: Education For&nbsp;Everyone</h2>
+    <p>Education For Everyone is a free place to learn, from a child’s first lessons to degree level, planned by the Student Leadership Network for 2027.</p>
+    <p>It belongs in our advocacy because it rests on the same idea: what you can learn should not depend on luck. The platform will also set out the issues people argue about, such as homelessness, climate change and youth unemployment, and every statement will say what kind of statement it is: fact, evidence, interpretation, uncertainty or opinion.</p>
+    <a class="se-btn" href="/project-2030#education">Read about the project</a>
+  </Duo>
+
+  <section id="case" class="se pg-advocacy-case" aria-labelledby="a-case">
+    <div class="se-wrap">
+      <div class="se-head se-head--stack">
+        <h2 id="a-case">Listen. Research. Make the&nbsp;case.</h2>
+        <p class="pg-advocacy-oneline">Every case starts by listening to young people across our branches and community. These are the five ways we make it.</p>
       </div>
-      <div class="av-case">
-        <article id="debates" class="av-tile av-tile--photo av-tile--lead">
-          <div class="av-tile__pic">
-            <Picture src={debate} {...img} quality={85} widths={[600, 1000, 1600, 2000]} sizes="(min-width: 960px) 64vw, 100vw" alt="Students in a lecture hall arguing a point across the benches, smiling." />
-            <span class="av-versus av-versus--for" aria-hidden="true">For.</span><span class="av-versus av-versus--against" aria-hidden="true">Against.</span>
-          </div>
-          <div class="av-tile__words">
-            <p class="av-kicker">Live Debate Forum</p>
+      <ul role="list" class="se-mcards se-mcards--3 pg-advocacy-ways">
+        <li id="debates">
+          <Picture src={debate} {...img} widths={[500, 800, 1200]} sizes="(min-width: 1000px) 400px, 100vw" alt="Students in a lecture hall arguing a point across the benches, smiling." style="object-position:50% 50%" />
+          <div class="se-mcards__p">
+            <p class="se-num">Live Debate Forum</p>
             <h3>Two sides. One question that matters.</h3>
-            <p>Argued live and in good faith, so everyone learns from the disagreement. Every debate is recorded and replayed.</p>
+            <p>The Live Debate Forum takes one question about young people’s place in society and puts it to two sides. Each is argued live and in good faith, so everyone learns from the disagreement.</p>
+            <p>Every debate is recorded and replayed, so the argument reaches people who were not in the room.</p>
           </div>
-        </article>
-        <article id="voices" class="av-tile av-tile--photo">
-          <div class="av-tile__pic"><Picture src={podcast} {...img} quality={85} widths={[500, 800, 1100]} sizes="(min-width: 960px) 30vw, 100vw" alt="A young woman in headphones laughing as she speaks into a podcast microphone." style="object-position:78% 30%" /></div>
-          <div class="av-tile__words">
-            <p class="av-kicker">Rising Voices</p>
+        </li>
+        <li id="voices">
+          <Picture src={podcast} {...img} widths={[500, 800, 1200]} sizes="(min-width: 1000px) 400px, 100vw" alt="A young woman in headphones laughing as she speaks into a podcast microphone." style="object-position:78% 30%" />
+          <div class="se-mcards__p">
+            <p class="se-num">Rising Voices</p>
             <h3>Young people, in their own words.</h3>
-            <p>Articles and interviews made by our branches, each about a young person from their own network who has started something.</p>
+            <p>Rising Voices is a series of articles and interviews made by our branches, each about a young person from their own network who has started something.</p>
+            <p>The stories are told by the people closest to them. Together they show what youth leadership looks like in ordinary life.</p>
           </div>
-        </article>
-        <article id="research" class="av-tile">
-          <div class="av-tile__pic"><Picture src={library} {...img} quality={85} widths={[600, 900, 1300]} sizes="(min-width: 960px) 34vw, 100vw" alt="A student working at a long desk in a grand library, shelves of books behind." /></div>
-          <div class="av-tile__words">
-            <p class="av-kicker">Research papers</p>
+        </li>
+        <li id="research">
+          <Picture src={library} {...img} widths={[500, 800, 1200]} sizes="(min-width: 1000px) 400px, 100vw" alt="A student working at a long desk in a grand library, shelves of books behind." style="object-position:50% 40%" />
+          <div class="se-mcards__p">
+            <p class="se-num">Research papers</p>
             <h3>The evidence behind the case.</h3>
-            <p>What young people tell us becomes research that schools, universities and public bodies can use.</p>
-            <p class="av-status">Our research programme begins in 2027</p>
+            <p>What young people tell us, through our branches and our community, becomes research that schools, universities and public bodies can use.</p>
+            <p>The aim is work that is clear about its methods, honest about its limits and useful to the people who make decisions about young people’s lives. Our research programme begins in 2027.</p>
           </div>
-        </article>
-        <article id="editorial" class="av-tile">
-          <div class="av-tile__pic"><Picture src={writing} {...img} quality={85} widths={[600, 900, 1300]} sizes="(min-width: 960px) 34vw, 100vw" alt="A hand writing in a notebook at a desk." style="object-position:50% 45%" /></div>
-          <div class="av-tile__words">
-            <p class="av-kicker">Our editorial</p>
+        </li>
+        <li id="editorial">
+          <Picture src={writing} {...img} widths={[500, 800, 1200]} sizes="(min-width: 1000px) 400px, 100vw" alt="A hand writing in a notebook at a desk." style="object-position:50% 45%" />
+          <div class="se-mcards__p">
+            <p class="se-num">Our editorial</p>
             <h3>The argument, made in public.</h3>
-            <p>Essays, opinion and commentary on youth leadership, without party politics.</p>
-            <p class="av-pull">“Leadership is not something young people should have to wait for.”</p>
+            <p>Essays, opinion and commentary on youth leadership, written without party politics.</p>
+            <p>Our argument is that society should encourage initiative, trust young people with meaningful responsibility and recognise the contribution they are capable of making today.</p>
           </div>
-        </article>
-        <article id="decision-makers" class="av-tile">
-          <div class="av-tile__pic"><Picture src={chamber} {...img} quality={85} widths={[500, 800, 1100]} sizes="(min-width: 960px) 30vw, 100vw" alt="An empty debating chamber, its wooden benches in curved rows under chandeliers." /></div>
-          <div class="av-tile__words">
-            <p class="av-kicker">Decision-makers</p>
+        </li>
+        <li id="decision-makers">
+          <Picture src={chamber} {...img} widths={[500, 800, 1200]} sizes="(min-width: 1000px) 400px, 100vw" alt="An empty debating chamber, its wooden benches in curved rows under chandeliers." style="object-position:50% 50%" />
+          <div class="se-mcards__p">
+            <p class="se-num">Decision-makers</p>
             <h3>Make your case where it counts.</h3>
             <p>We take the evidence, and your experience, to the people who can make youth leadership the norm.</p>
+            <p>SLN is collaborative and non-partisan. The question we bring is a practical one: where could young people be trusted with more responsibility?</p>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4b. Campaigns: all five ways of making the case, combined on one question. Coming soon. (Alex 2026-12-13) -->
-  <section id="campaigns" class="av-camp" aria-labelledby="a-camp">
-    <Picture src={stage} {...img} quality={85} widths={[900, 1400, 2000, 2560]} sizes="100vw" alt="A young woman speaking into a microphone from a lectern on a dark stage." />
-    <div class="wrap av-camp__in">
-      <div class="av-camp__words">
-        <p class="rf-eyebrow rf-eyebrow--dark">Campaigns</p>
-        <h2 id="a-camp" class="av-camp__title">Five ways.<br /> One&nbsp;campaign.</h2>
-        <p class="av-camp__lead">Our big campaigns bring all five together. Each takes one question about young people’s leadership and works on it from every side at once.</p>
-        <p class="av-camp__soon">Our first campaigns are coming soon</p>
-      </div>
-      <ol role="list" class="av-five">
-        {campaignParts.map((c) => <li><a href={c.href}><span>{c.name}</span><strong>{c.adds}</strong></a></li>)}
-      </ol>
-    </div>
-  </section>
-
-  <!-- 5. Add your voice, on black: four ways in, and where SLN stands -->
-  <section id="voice" class="rf-sec g-paper" aria-labelledby="a-voice">
-    <div class="wrap av-voice">
-      <div class="av-voice__words">
-        <h2 id="a-voice" class="av-voice__title">Add your voice.</h2>
-        <p class="rf-lead av-left">The case is stronger with it.</p>
-        <div class="av-actions">
-          <a class="btn btn--lg" href="/get-involved">Get involved</a>
-          <a class="rf-more" href="/branches">Find your branch</a>
-        </div>
-        <p class="av-note">SLN is non-partisan. We advocate for youth leadership; we do not claim to represent the political views of an entire generation.</p>
-      </div>
-      <ul role="list" class="av-ways">
-        {ways.map((w) => <li><h3>{w.title}</h3><p>{w.text}</p></li>)}
+        </li>
       </ul>
+    </div>
+  </section>
+
+  <section id="voice" class="se se--paper" aria-labelledby="a-voice">
+    <div class="se-wrap">
+      <div class="se-head se-head--stack">
+        <h2 id="a-voice">Add your <em>voice.</em></h2>
+        <p>The case is stronger with it.</p>
+      </div>
+      <ul role="list" class="se-grid se-grid--4">
+        {ways.map((w) => <li class="se-pan"><h3>{w.title}</h3><p>{w.text}</p></li>)}
+      </ul>
+      <div class="se-btns pg-advocacy-act"><a class="se-btn" href="/get-involved">Get involved</a><a class="se-link" href="/branches">Find your branch</a></div>
+      <p class="pg-advocacy-note">SLN is non-partisan. We advocate for youth leadership; we do not claim to represent the political views of an entire generation.</p>
     </div>
   </section>
 
   </div>
 </Base>
 
-<style>
-  /* Advocacy: tightly packed, each section one screen (the Technology standard, Alex 2026-12-13) */
-  .rf-sec { padding-block: clamp(64px, 8vw, 128px) !important; }
-  .rf-statement { font-size: clamp(2.125rem, 1.3rem + 2.4vw, 3.5rem) !important; }
-  .rf-lead { font-size: clamp(1.0625rem, 0.95rem + 0.35vw, 1.25rem) !important; margin-top: 14px !important; }
-  .av-left { text-align: left; margin-inline: 0; max-width: none; text-wrap: balance; }
-  .rf-lead.av-left { max-width: 36rem; }
-  .av-headrow { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px clamp(40px, 5vw, 88px); align-items: last baseline; margin-bottom: clamp(22px, 2.4vw, 36px); }
-
-  /* What young people are told */
-
-  /* Four priorities */
-  .av-pri { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 36px); }
-  .av-pri li { padding-top: 18px; border-top: 2px solid var(--ink); }
-  .av-pri span { font-size: 0.875rem; font-weight: 600; color: var(--blue); }
-  .av-pri h3 { margin: 8px 0 0; font-size: clamp(1.375rem, 1rem + 0.9vw, 1.875rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.08; }
-  .av-pri p { margin: 10px 0 0; color: var(--ink-2); line-height: 1.5; }
-
-  /* How we make the case: two wide tiles over three */
-  .av-case { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
-  .av-tile { grid-column: span 2; display: flex; flex-direction: column; border-radius: var(--r-card); background: #fff; overflow: hidden; }
-  .av-tile__pic { position: relative; aspect-ratio: 2 / 1; overflow: hidden; }
-  .av-tile__pic :global(picture), .av-tile__pic :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .av-tile__words { display: flex; flex-direction: column; padding: clamp(18px, 1.8vw, 26px); }
-  .av-kicker { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--blue); }
-  .av-tile h3 { margin: 6px 0 0; font-size: clamp(1.25rem, 1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; }
-  .av-tile__words > p:not(.av-kicker):not(.av-status):not(.av-pull) { margin: 10px 0 0; color: var(--ink-2); line-height: 1.5; font-size: 0.9375rem; }
-  .av-status { margin: auto 0 0; padding-top: 14px; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
-  .av-status::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--blue); vertical-align: 1px; }
-  .av-pull { margin: auto 0 0; padding-top: 14px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
-
-  /* Add your voice */
-
-  /* The value headline, centred */
-  .av-value { text-align: center; display: grid; justify-items: center; margin-bottom: clamp(24px, 2.8vw, 40px); }
-  .av-value .rf-eyebrow { justify-content: center; }
-  .av-value__title { margin: 4px 0 0; max-width: 18ch; font-size: clamp(2.5rem, 1.4rem + 3.6vw, 4.75rem); font-weight: 600; line-height: 1.02; letter-spacing: -0.045em; color: #f5f5f7; text-wrap: balance; }
-  .av-value .rf-lead { max-width: 40rem; text-align: center; color: #a1a1a6; }
-  .av-expect { margin: clamp(22px, 2.4vw, 32px) auto 0; max-width: 52rem; text-align: center; color: #a1a1a6; line-height: 1.55; }
-  .av-expect strong { color: #f5f5f7; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.75rem); font-weight: 600; letter-spacing: -0.03em; }
-
-  /* Campaigns */
-
-  /* ---------- 2026-12-15: each section its own shape, so the page is not rows of boxes ---------- */
-  /* Opening: two lines rather than three, so the words no longer cover the speaker's face */
-  @media (min-width: 900px) {
-    :global(#a-title) { max-width: none; font-size: clamp(3rem, min(6.4vw, 11vh), 7rem); }
-  }
-  @media (max-width: 899px) { :global(#a-title) { max-width: none; font-size: min(10.4vw, 4.5rem); } }
-  :global(.op__in:has(#a-title)) { padding-bottom: clamp(28px, 6vh, 64px); }
-  :global(.op__in:has(#a-title) .op__actions) { margin-top: auto; } /* buttons at the foot of the photo, below her face */
-
-  /* What we believe: what is said, and the answer, in large type */
-  .av-told { max-width: 1120px; margin-inline: auto; }
-  .av-told ul { list-style: none; margin: 0; padding: 0; }
-  .av-told__head, .av-told li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 4vw, 64px); align-items: baseline; }
-  .av-told__head { margin: 0 0 12px; font-size: 0.875rem; font-weight: 600; color: #86868b; }
-  .av-told li { padding-block: clamp(14px, 1.5vw, 22px); border-top: 1px solid #2c2c33; }
-  .av-told s { font-size: clamp(1.125rem, 0.9rem + 0.8vw, 1.5rem); letter-spacing: -0.015em; color: #86868b; text-decoration-thickness: 1.5px; }
-  .av-told b { font-size: clamp(1.75rem, 1.1rem + 2.1vw, 3rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1.05; color: #f5f5f7; }
-
-  /* The case: the debate leads, Rising Voices stands beside it, three under */
-  .av-tile--photo { position: relative; justify-content: flex-end; min-height: clamp(380px, 33vw, 500px); color: #fff; background: #111; isolation: isolate; }
-  .av-tile--lead { grid-column: span 4; }
-  .av-tile--photo .av-tile__pic { position: absolute; inset: 0; aspect-ratio: auto; z-index: -1; }
-  .av-tile--photo .av-tile__pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / 0.1) 30%, rgb(0 0 0 / 0.86)); }
-  .av-tile--photo .av-kicker { color: #fff; }
-  .av-tile--photo .av-tile__words > p:not(.av-kicker) { color: rgb(255 255 255 / 0.9); max-width: 34rem; }
-  .av-tile--lead h3 { font-size: clamp(1.75rem, 1.1rem + 2vw, 2.875rem); max-width: 13em; }
-  .av-tile--lead .av-tile__words > p:not(.av-kicker) { font-size: 1.0625rem; }
-  .av-versus { position: absolute; z-index: 1; top: clamp(18px, 2vw, 28px); font-size: clamp(1.5rem, 1rem + 1.6vw, 2.5rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / 0.5); }
-  .av-versus--for { left: clamp(18px, 1.8vw, 26px); } .av-versus--against { right: clamp(18px, 1.8vw, 26px); }
-
-  /* Campaigns: one large moment, the five ways along its foot */
-  .av-camp { position: relative; isolation: isolate; overflow: hidden; background: #0d0a08; color: #fff; min-height: min(calc(100svh - var(--nav-h)), 900px); display: grid; }
-  .av-camp > :global(picture) { position: absolute; inset: 0; z-index: -2; }
-  .av-camp > :global(picture) :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
-  .av-camp::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(8 6 5 / 0.88) 0%, rgb(8 6 5 / 0.6) 36%, rgb(8 6 5 / 0) 62%), linear-gradient(180deg, rgb(8 6 5 / 0) 55%, rgb(8 6 5 / 0.92) 88%); }
-  .av-camp__in { display: flex; flex-direction: column; justify-content: space-between; gap: clamp(40px, 6vh, 80px); padding-block: clamp(44px, 4.6vw, 76px); }
-  .av-camp__title { margin: 4px 0 0; font-size: clamp(2.75rem, min(1.2rem + 4.6vw, 12vh), 6rem); font-weight: 600; line-height: 0.98; letter-spacing: -0.05em; }
-  .av-camp__lead { margin: 20px 0 0; max-width: 27rem; font-size: clamp(1.0625rem, 0.95rem + 0.4vw, 1.3125rem); line-height: 1.45; color: rgb(255 255 255 / 0.9); }
-  .av-camp__soon { display: inline-block; margin: 24px 0 0; padding: 9px 16px; border-radius: 999px; background: rgb(255 255 255 / 0.16); font-size: 0.9375rem; font-weight: 600; }
-  .av-five { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 28px); }
-  .av-five a { display: block; padding-top: 16px; border-top: 1px solid rgb(255 255 255 / 0.4); color: inherit; text-decoration: none; transition: border-color 0.2s var(--ease); }
-  .av-five a:hover { border-top-color: #fff; }
-  .av-five span { display: block; font-size: 0.9375rem; color: rgb(255 255 255 / 0.75); }
-  .av-five strong { display: block; margin-top: 2px; font-size: clamp(1.25rem, 1rem + 0.8vw, 1.875rem); font-weight: 600; letter-spacing: -0.03em; }
-
-  /* Add your voice: the invitation on the left, the four ways as a list on the right */
-  .av-voice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 6vw, 104px); align-items: center; }
-  .av-voice__title { font-size: clamp(2.75rem, 1.4rem + 4vw, 5.25rem); font-weight: 600; letter-spacing: -0.05em; line-height: 0.98; }
-  .av-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: clamp(24px, 2.6vw, 36px); }
-  .av-voice .rf-more { color: var(--blue); }
-  .av-note { margin: clamp(28px, 3vw, 44px) 0 0; max-width: 30rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
-  .av-ways { list-style: none; margin: 0; padding: 0; }
-  .av-ways li { padding-block: clamp(18px, 1.8vw, 26px); border-top: 1px solid #d2d2d7; }
-  .av-ways li:last-child { border-bottom: 1px solid #d2d2d7; }
-  .av-ways h3 { margin: 0; font-size: clamp(1.375rem, 1rem + 1vw, 2rem); font-weight: 600; letter-spacing: -0.035em; line-height: 1.1; }
-  .av-ways p { margin: 6px 0 0; font-size: 1.0625rem; line-height: 1.45; color: var(--ink-2); }
-
+<style is:global>
+  .pg-advocacy .se .se-num { color: var(--se-blue); }
+  .pg-advocacy .se--ink .se-num { color: var(--se-light); }
+  .pg-advocacy-case { padding-bottom: 0; }
+  .pg-advocacy-case .se-head { margin-bottom: 0; }
+  .pg-advocacy-told li { grid-template-columns: 384px 1fr; align-items: baseline; }
+  .pg-advocacy-told__head { font-size: 14px; font-weight: 700; color: var(--se-light); }
+  .pg-advocacy-told s { color: #dcdce1; font-size: 18px; }
+  .pg-advocacy-told b { font-size: 26px; line-height: 34px; font-weight: 900; }
+  .pg-advocacy .pg-advocacy-expect { margin: 30px 0 0; font-size: 22px; line-height: 32px; }
+  .pg-advocacy-vs { position: relative; }
+  .pg-advocacy-vs span { position: absolute; top: 20px; font-size: 32px; font-weight: 900; color: #fff; text-shadow: 0 2px 18px rgb(0 0 0 / .5); }
+  .pg-advocacy-vs__for { left: 20px; }
+  .pg-advocacy-vs__against { right: 20px; }
+  .pg-advocacy-act { margin-top: 34px; }
+  .pg-advocacy .pg-advocacy-note { margin: 28px 0 0; max-width: 560px; font-size: 15px; line-height: 23px; }
   @media (max-width: 1000px) {
-    .av-pri { grid-template-columns: 1fr 1fr; }
-    .av-tile--lead { grid-column: span 6; }
-    .av-tile { grid-column: span 3; }
-    .av-tile.av-tile--lead { grid-column: span 6; }
-    .av-tile:last-child { grid-column: span 3; }
-    .av-voice { grid-template-columns: 1fr; }
-    .av-camp > :global(picture) :global(img) { object-position: 6% 22%; }
-    .av-camp__lead { max-width: 21rem; }
-    .av-five strong { font-size: 1.125rem; }
+    .pg-advocacy-case { padding-bottom: 0; }
+    .pg-advocacy-told li { grid-template-columns: 1fr; }
+    .pg-advocacy-told .pg-advocacy-told__head { display: none; }
   }
-  @media (max-width: 700px) {
-    .av-headrow, .av-pri { grid-template-columns: 1fr; }
-    .av-told__head { display: none; }
-    .av-told li { grid-template-columns: 1fr; gap: 4px; }
-    .av-tile, .av-tile.av-tile--lead, .av-tile:last-child { grid-column: span 6; }
-    .av-camp { min-height: 0; }
-    .av-camp > :global(picture) { bottom: auto; height: 108vw; }
-    .av-camp > :global(picture) :global(img) { object-position: 46% 20%; }
-    .av-camp::before { background: linear-gradient(180deg, rgb(13 10 8 / 0.1) 0, rgb(13 10 8 / 0.35) 52vw, #0d0a08 104vw); }
-    .av-camp__in { padding-top: 74vw; }
-    .av-five { grid-template-columns: 1fr 1fr; gap: 20px 16px; }
-  }
+  .pg-advocacy-ways .se-mcards__p { text-align: left; justify-items: start; }
+  .pg-advocacy-ways li { scroll-margin-top: 100px; }
+  @media (min-width: 1001px) { .se-head p.pg-advocacy-oneline { max-width: none; white-space: nowrap; } }
 </style>

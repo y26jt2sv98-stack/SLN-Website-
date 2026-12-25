@@ -1,142 +1,27 @@
 ---
-import { primaryNav, getInvolved } from '../data/site';
+// Header in the style of socialenterprise.org.uk: a grey strip, then a white bar with the logo, the pages and one button.
+import { primaryNav, getInvolved, org } from '../data/site';
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const current = (href: string) => path === href || path.startsWith(href + '/');
 ---
-<header class="hdr" id="hdr">
-  <div class="wrap hdr__in">
-    <a class="hdr__logo" href="/" aria-label="Student Leadership Network, home">
-      <img src="/brand/sln-logo.svg" alt="" width="102" height="45" />
-    </a>
-
-    <nav class="hdr__nav" aria-label="Primary">
+<header class="sh" id="hdr">
+  <div class="se-wrap sh__bar">
+    <a href="/" aria-label="Student Leadership Network, home"><img src="/brand/sln-logo.svg" alt="" width="102" height="45" /></a>
+    <nav id="nav" aria-label="Primary">
       <ul role="list">
-        {primaryNav.map((item) => (
-          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
-        ))}
+        {primaryNav.map((item) => <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>)}
+        <li class="sh__join"><a href={getInvolved.href}>{getInvolved.label}</a></li>
       </ul>
     </nav>
-
-    <a class="btn btn--sm hdr__cta" href={getInvolved.href}>{getInvolved.label}</a>
-
-    <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="menu" id="menubtn">
-      <span class="hdr__bars" aria-hidden="true"><i></i><i></i></span>
-      <span class="vh">Menu</span>
-    </button>
-  </div>
-
-  <div class="menu" id="menu" hidden>
-    <nav class="wrap" aria-label="Primary">
-      <ul role="list">
-        {primaryNav.map((item) => (
-          <li><a href={item.href} aria-current={current(item.href) ? 'page' : undefined}>{item.label}</a></li>
-        ))}
-      </ul>
-      <a class="btn menu__cta" href={getInvolved.href}>{getInvolved.label}</a>
-    </nav>
+    <button class="sh__menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
 </header>
-
-<script>
-  const hdr = document.getElementById('hdr')!;
-  const btn = document.getElementById('menubtn')!;
-  const menu = document.getElementById('menu')!;
-
-  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 4);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  const setOpen = (open: boolean) => {
-    btn.setAttribute('aria-expanded', String(open));
-    document.documentElement.classList.toggle('menu-open', open);
-    if (open) {
-      menu.hidden = false;
-      requestAnimationFrame(() => menu.classList.add('is-open'));
-      (menu.querySelector('a') as HTMLElement | null)?.focus({ preventScroll: true });
-    } else {
-      menu.classList.remove('is-open');
-      setTimeout(() => { if (btn.getAttribute('aria-expanded') === 'false') menu.hidden = true; }, 260);
-    }
-  };
-  btn.addEventListener('click', () => setOpen(btn.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
-  });
-  window.matchMedia('(min-width: 1000px)').addEventListener('change', (m) => { if (m.matches) setOpen(false); });
-  // Never leave the page locked: close the menu when a link in it is used, when the page is left, and when it comes
-  // back from the browser's back/forward cache (which would otherwise restore it open, with scrolling switched off).
-  menu.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
-  const reset = () => { btn.setAttribute('aria-expanded', 'false'); document.documentElement.classList.remove('menu-open'); menu.classList.remove('is-open'); menu.hidden = true; };
-  window.addEventListener('pagehide', reset);
-  window.addEventListener('pageshow', reset);
-</script>
-
-<style>
-  .hdr {
-    position: sticky; top: 0; z-index: 50;
-    /* A near-solid bar on every screen. Live blur behind a sticky bar is recomputed on every scrolled frame, which
-       is what made desktop Chrome stutter over photos and films (2026-12-14). At 97% white it reads the same. */
-    background: rgb(255 255 255 / 0.97);
-    border-bottom: 1px solid transparent;
-    transition: border-color 0.2s var(--ease);
-  }
-  :global(.hdr.is-scrolled), :global(.menu-open) .hdr { border-bottom-color: var(--line); }
-  .hdr__in { display: flex; align-items: center; gap: 40px; height: var(--nav-h); }
-  .hdr__logo { flex: none; display: block; border-radius: 6px; }
-  .hdr__logo img { width: 102px; height: auto; }
-
-  .hdr__nav { margin-left: auto; }
-  .hdr__nav ul { display: flex; gap: 34px; margin: 0; }
-  .hdr__nav a {
-    font-size: 0.9375rem; font-weight: 500; letter-spacing: -0.006em;
-    text-decoration: none; color: var(--ink-2);
-    padding-block: 8px; transition: color 0.15s var(--ease); white-space: nowrap;
-  }
-  .hdr__nav a:hover, .hdr__nav a[aria-current='page'] { color: var(--ink); }
-  .hdr__cta { flex: none; }
-  /* The header's button is a squircle (the app-icon curve); buttons on the page itself stay pills. Browsers that cannot
-     draw the curve yet (Safari, Firefox) get an ordinary rounded corner of about the same visible size. */
-  .hdr__cta { border-radius: 9px; }
-  .menu__cta { border-radius: 12px; }
-  @supports (corner-shape: squircle) {
-    .hdr__cta { border-radius: 16px; corner-shape: squircle; }
-    .menu__cta { border-radius: 21px; corner-shape: squircle; }
-  }
-
-  .hdr__menu { display: none; }
-
-  .menu { display: none; }
-
-  @media (max-width: 999px) {
-    .hdr__nav, .hdr__cta { display: none; }
-    .hdr__menu {
-      display: grid; place-items: center; margin-left: auto;
-      width: 44px; height: 44px; margin-right: -10px;
-      background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); border-radius: 8px;
-    }
-    .hdr__bars { display: grid; gap: 6px; width: 20px; }
-    .hdr__bars i { display: block; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform 0.25s var(--ease); }
-    .hdr__menu[aria-expanded='true'] .hdr__bars i:first-child { transform: translateY(3.75px) rotate(45deg); }
-    .hdr__menu[aria-expanded='true'] .hdr__bars i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
-
-    .menu {
-      display: block; position: fixed; inset: var(--nav-h) 0 0 0; z-index: 49;
-      background: var(--white); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-      opacity: 0; transform: translateY(-8px);
-      transition: opacity 0.25s var(--ease), transform 0.25s var(--ease);
-    }
-    .menu[hidden] { display: none; }
-    /* while it fades out, a closing menu must not catch taps or swipes meant for the page */
-    .menu { pointer-events: none; }
-    :global(.menu.is-open) { opacity: 1; transform: none; pointer-events: auto; }
-    .menu ul { margin: 0; padding-top: 12px; }
-    .menu li { border-bottom: 1px solid var(--line); }
-    .menu li a {
-      display: block; padding: 18px 0; text-decoration: none;
-      font-size: 1.75rem; font-weight: 600; letter-spacing: -0.025em;
-    }
-    .menu li a[aria-current='page'] { color: var(--blue); }
-    .menu__cta { margin-top: 32px; width: 100%; }
-    :global(html.menu-open) { overflow: hidden; }
-  }
+<style is:global>
+  .sh nav .sh__join a { color: var(--se-blue); font-weight: 700; }
 </style>
+<script>
+  const h = document.querySelector('.sh')!, b = document.querySelector<HTMLButtonElement>('.sh__menu')!;
+  const set = (open: boolean) => { h.classList.toggle('open', open); b.setAttribute('aria-expanded', String(open)); b.textContent = open ? 'Close' : 'Menu'; };
+  b.addEventListener('click', () => set(!h.classList.contains('open')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && h.classList.contains('open')) { set(false); b.focus(); } });
+</script>

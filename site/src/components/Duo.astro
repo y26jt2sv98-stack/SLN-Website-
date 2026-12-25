@@ -1,0 +1,15 @@
+---
+// Text beside a photo (or a film / anything in the "media" slot), as the reference's inner pages alternate them.
+// flip puts the media on the left. ground: 'white' | 'paper' | 'ink'.
+import { Picture } from 'astro:assets';
+import { img } from '../data/img';
+interface Props { id?: string; flip?: boolean; ground?: 'white' | 'paper' | 'ink'; src?: ImageMetadata; alt?: string; pos?: string }
+const { id, flip = false, ground = 'white', src, alt = '', pos = '50% 40%' } = Astro.props;
+---
+<section class:list={['se', ground === 'paper' && 'se--paper', ground === 'ink' && 'se--ink']} id={id}>
+  <div class:list={['se-wrap', 'se-duo', flip && 'se-duo--flip']}>
+    {flip && <div class="se-duo__m">{src ? <Picture src={src} {...img} widths={[600, 900, 1400, 2000]} sizes="(min-width: 1000px) 700px, 100vw" alt={alt} style={`object-position:${pos}`} /> : <slot name="media" />}</div>}
+    <div class="se-duo__t"><slot /></div>
+    {!flip && <div class="se-duo__m">{src ? <Picture src={src} {...img} widths={[600, 900, 1400, 2000]} sizes="(min-width: 1000px) 700px, 100vw" alt={alt} style={`object-position:${pos}`} /> : <slot name="media" />}</div>}
+  </div>
+</section>
