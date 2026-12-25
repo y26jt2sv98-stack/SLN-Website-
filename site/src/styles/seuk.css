@@ -537,3 +537,9 @@ details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease);
   footer li { margin-block: 0; }
   .smv__pill, .smv p { font-size: 12px; }
 }
+
+/* Phone (Alex 25 Dec 2026): text runs to the right-hand margin. Headings were being "balanced" into even lines, which
+   on a narrow screen left up to a third of each line empty. */
+@media (max-width: 700px) {
+  main h1, main h2, main h3, main h4, main p, main li, main blockquote, footer p, footer h2 { text-wrap: wrap !important; }
+}

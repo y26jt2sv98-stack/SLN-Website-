@@ -56,6 +56,7 @@ const pills = [
   /* Its own name: the Technology page has a "smv-drift" that overrode this one and pushed the labels off centre. */
   @keyframes smv-float { 0%, 100% { margin-top: 0; } 50% { margin-top: -6px; } }
   .smv__card { position: absolute; right: 0; top: 80%; z-index: 1; width: 44%; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid rgb(11 11 16 / 0.08); box-shadow: 0 16px 40px rgb(11 11 16 / 0.12); animation: smv-float 6s ease-in-out 2s infinite; }
+  .smv__who strong { line-height: 1.25; }
   .smv__who { display: flex; align-items: center; gap: 8px; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); }
   .smv__who :global(picture), .smv__who :global(img) { flex: none; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; display: block; }
   .smv__card p { margin: 6px 0 0; font-size: clamp(0.6875rem, 0.6rem + 0.25vw, 0.8125rem); line-height: 1.35; color: var(--ink-2); }
