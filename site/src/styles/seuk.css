@@ -441,3 +441,43 @@
 
 /* Pale blue ground, to break up long pages */
 .se--tint { background: var(--se-tint); }
+
+/* ── Motion (25 Dec 2026): everything that responds to the visitor eases instead of snapping. Nothing here is driven by
+   scrolling. All of it stops under "reduce motion" (global.css already cuts transition and animation time to nothing). */
+:root { --se-ease: cubic-bezier(.22, .61, .36, 1); --se-fast: .18s; --se-med: .32s; }
+
+/* Moving between pages: a short cross-fade instead of a white flash (Chrome, Edge, Safari; others load as before). */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; animation-timing-function: var(--se-ease); }
+.sh { view-transition-name: se-header; }
+::view-transition-old(se-header), ::view-transition-new(se-header) { animation: none; }
+
+/* In-page links glide to their section and stop clear of the fixed header. */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+[id] { scroll-margin-top: 96px; }
+
+/* Buttons, links and menu items. */
+.se-btn, .se-link, .se-next, .se-more, .sh a, .sh__menu, .se-mcards__p summary, footer a {
+  transition: background-color var(--se-fast) var(--se-ease), color var(--se-fast) var(--se-ease),
+    border-color var(--se-fast) var(--se-ease), box-shadow var(--se-med) var(--se-ease), transform var(--se-fast) var(--se-ease);
+}
+.se-btn:active, .se-mcards__p summary:active { transform: scale(.98); }
+.se-link svg, .se-cards h3 svg, .se-next svg, .se-more svg { transition: transform var(--se-med) var(--se-ease); }
+a:hover > .se-link svg, .se-link:hover svg, .se-cards a:hover h3 svg, .se-next:hover svg, a:hover .se-more svg { transform: translateX(4px); }
+
+/* Cards that are links: the photo eases in a touch and the heading changes colour smoothly. */
+.se-cards h3, .se-rail h3, .se-feat h3, .pg-community__ev h3 { transition: color var(--se-fast) var(--se-ease); }
+.se-cards a, .se-rail a, .se-feat a, .se-join a { overflow: hidden; }
+.se-cards a img, .se-rail a img, .se-feat a img, .se-join a img { transition: transform .6s var(--se-ease); }
+.se-cards a:hover img, .se-rail a:hover img, .se-feat a:hover img, .se-join a:hover img { transform: scale(1.03); }
+
+/* "What that means" and bios open with a short fade rather than a jump. */
+details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease); }
+@keyframes se-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Photos fade in as they arrive instead of painting in strips (JS marks them; without JS they simply show). */
+.js-reveal img.se-fade { opacity: 0; }
+.js-reveal img.se-fade.is-in { opacity: 1; transition: opacity .35s var(--se-ease); }
+
+/* Keyboard focus is always visible. */
+:focus-visible { outline: 3px solid var(--se-light); outline-offset: 3px; }

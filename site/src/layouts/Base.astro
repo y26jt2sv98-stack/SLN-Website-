@@ -56,6 +56,16 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
+    <script is:inline>
+      // Photos below the first screen fade in as they arrive. Ones already loaded (cached) are left alone.
+      for (const im of document.querySelectorAll('img[loading="lazy"]')) {
+        if (im.complete) continue;
+        im.classList.add('se-fade');
+        const done = () => im.classList.add('is-in');
+        im.addEventListener('load', done, { once: true });
+        im.addEventListener('error', done, { once: true });
+      }
+    </script>
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {
