@@ -7,7 +7,7 @@ import { org } from '../data/site';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url';
 
 interface Props { title: string; description: string; image?: string; noindex?: boolean }
-const { title, description, image = '/brand/sln-share.jpg', noindex = false } = Astro.props;
+const { title, description, image = '/brand/sln-share-2027.jpg', noindex = false } = Astro.props;
 // Clean addresses are canonical (/advocacy); the build writes advocacy.html, which the Worker serves at /advocacy.
 const canonical = new URL(Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/'), org.url).href;
 const jsonLd = {
@@ -56,16 +56,6 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
-    <script is:inline>
-      // Photos below the first screen fade in as they arrive. Ones already loaded (cached) are left alone.
-      for (const im of document.querySelectorAll('img[loading="lazy"]')) {
-        if (im.complete) continue;
-        im.classList.add('se-fade');
-        const done = () => im.classList.add('is-in');
-        im.addEventListener('load', done, { once: true });
-        im.addEventListener('error', done, { once: true });
-      }
-    </script>
     <script>
       const els = document.querySelectorAll('[data-reveal]');
       if ('IntersectionObserver' in window) {

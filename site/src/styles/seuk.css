@@ -475,9 +475,7 @@ a:hover > .se-link svg, .se-link:hover svg, .se-cards a:hover h3 svg, .se-next:h
 details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease); }
 @keyframes se-open { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 
-/* Photos fade in as they arrive instead of painting in strips (JS marks them; without JS they simply show). */
-.js-reveal img.se-fade { opacity: 0; }
-.js-reveal img.se-fade.is-in { opacity: 1; transition: opacity .35s var(--se-ease); }
+/* (A photo fade-in was removed 25 Dec 2026: photos must never start hidden. Do not hide images pending a script.) */
 
 /* Keyboard focus is always visible. */
 :focus-visible { outline: 3px solid var(--se-light); outline-offset: 3px; }
