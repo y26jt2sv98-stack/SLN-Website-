@@ -541,3 +541,24 @@ details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease);
 @media (max-width: 700px) {
   main h1, main h2, main h3, main h4, main p, main li, main blockquote, footer p, footer h2 { text-wrap: wrap !important; }
 }
+
+/* Phone (Alex 25 Dec 2026): text is centred. Forms, bulleted lists and the two policy pages stay left-aligned,
+   because centred fields, bullets and long legal text are hard to read. */
+@media (max-width: 700px) {
+  main, footer { text-align: center; }
+  main .se-btns, main .se-head, main .se-facts { justify-content: center; justify-items: center; }
+  main .se-btns { display: flex; flex-wrap: wrap; }
+  main .se-head p, main p, main h2, main h3 { margin-inline: auto; }
+  main blockquote { border-left: 0; padding-left: 0; }
+  main form, main form *, main ul:not([role="list"]), main ol:not([role="list"]), main pre, main details ul { text-align: left; }
+  main:has(.pol-title), main:has(.pol-title) * { text-align: left; }
+  .pg-advocacy-ways .se-mcards__p, .se-rows li, .se-rows li * { text-align: center; justify-items: center; }
+  .se-rows li { grid-template-columns: 1fr; gap: 6px; }
+  .se-facts li { border-left: 0; padding-left: 0; }
+  .se-cards h3, .se-rail h3, .se-feat h3 { justify-content: center; }
+  .se-duo__t, .se-centre .se-head { justify-items: center; }
+  .se-duo__t > ul:not([role="list"]), .se-duo__t > ol { justify-self: stretch; }
+  .se-quote { border-left: 0; padding: 4px 0; }
+  .se-pan { justify-items: center; } .se-pan > * { text-align: center; }
+  footer ul { justify-items: center; } footer .sf__top, footer .sf__base { justify-items: center; justify-content: center; }
+}
