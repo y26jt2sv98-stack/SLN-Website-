@@ -481,3 +481,59 @@ details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease);
 
 /* Keyboard focus is always visible. */
 :focus-visible { outline: 3px solid var(--se-light); outline-offset: 3px; }
+
+/* Phone (Alex 25 Dec 2026): the home opener's photo fills the whole screen under the header. svh = the screen with the
+   browser's bars showing, so nothing is hidden behind them. */
+@media (max-width: 700px) {
+  .se-hero { height: calc(100svh - var(--sh-h, 67px)); min-height: 460px; }
+  .se-hero h1 { font-size: 40px; line-height: 44px; }
+}
+
+/* Phone (Alex 25 Dec 2026): every inner page opens like the home page. The photo fills the screen under the header and
+   the title, line and buttons sit over it. The breadcrumb is dropped at this size so the photo starts at the header. */
+@media (max-width: 700px) {
+  .se-crumb { display: none; }
+  .se-op { height: calc(100svh - var(--sh-h, 67px)); min-height: 480px; padding: 0; display: flex; align-items: center; background: #2a2a30; overflow: hidden; }
+  .se-op > picture, .se-op > picture img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .se-op::after { content: ''; position: absolute; inset: 0; background: linear-gradient(rgb(11 11 16 / .45), rgb(11 11 16 / .68)); }
+  .se-op__pan { z-index: 1; width: 100%; margin: 0; padding: 24px; background: none; box-shadow: none; border: 0; color: #fff; }
+  .se-op__pan h1 { font-size: 40px; line-height: 44px; margin-bottom: 14px; color: #fff; text-shadow: 0 2px 24px rgb(0 0 0 / .45); }
+  .se-op__pan h1 em { color: inherit; }
+  .se-op__pan p { color: #fff; font-size: 17px; line-height: 27px; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+  .se-op__pan .se-btns { margin-top: 22px; }
+  .se-op__pan .se-btn { background: #fff; color: var(--se-ink); border-color: #fff; }
+  .se-op__pan .se-btn--line, .se-op__pan .se-btn--ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px #fff; }
+  .se-op .se-op__pan p a, .se-op .se-op__pan p a:visited { color: #fff !important; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* Phone (Alex 25 Dec 2026): rows of cards swipe sideways instead of stacking, so a row costs one card of height, not
+   five. The next card peeks in at the right edge to show there is more. Plain touch scrolling with snap: no script. */
+@media (max-width: 700px) {
+  .se-cards, .se-join, .se-mcards, .se-grid--4, .se-feat__items, .se-places {
+    display: flex !important; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    margin-inline: calc(-1 * clamp(20px, 8.33vw, 120px)); padding: 0 clamp(20px, 8.33vw, 120px) 6px !important; scroll-padding-inline: clamp(20px, 8.33vw, 120px);
+  }
+  .se-cards::-webkit-scrollbar, .se-join::-webkit-scrollbar, .se-mcards::-webkit-scrollbar, .se-grid--4::-webkit-scrollbar,
+  .se-feat__items::-webkit-scrollbar, .se-places::-webkit-scrollbar { display: none; }
+  .se-cards > li, .se-join > li, .se-mcards > li, .se-grid--4 > li, .se-feat__items > li, .se-places > li {
+    flex: 0 0 82%; min-width: 0; scroll-snap-align: start; grid-column: auto !important; margin: 0 !important;
+  }
+  .se-places > li { flex-basis: 88%; } .se-places picture { width: 150px; }
+}
+
+/* Phone: spare space trimmed. Sections sit closer, and the last thing in a section adds no extra gap under it. */
+@media (max-width: 700px) {
+  .se, .se-stats, .se-news, .se-where, .se-belief, .se-feat, .se-funnels { padding-block: 36px; }
+  .se-wrap > :last-child, .se-duo__t > :last-child, .se-head > :last-child { margin-bottom: 0; }
+  .se-head { margin-bottom: 20px; }
+  .pg-advocacy-ways, .se-feat__items { margin-top: 22px; }
+  .se-duo, .se-duo--flip { gap: 22px; }
+}
+
+/* Phone: links that were under 40px tall get a thumb-sized touch area. Their look is unchanged. */
+@media (max-width: 700px) {
+  footer a, .se-link, .se-more, .se-next, .ld-biobtn, main p > a:only-child { display: inline-flex; align-items: center; min-height: 44px; }
+  footer li { margin-block: 0; }
+  .smv__pill, .smv p { font-size: 12px; }
+}
