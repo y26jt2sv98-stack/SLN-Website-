@@ -14,8 +14,9 @@ const MAX_FIELD = 4000;
 const MOVED = {
   "/about": "/",
   "/team": "/leadership",
-  "/agents": "/technology#agents",
-  "/app": "/technology#app",
+  "/technology": "/",
+  "/agents": "/",
+  "/app": "/",
   "/join": "/get-involved",
   "/strategy-2027": "/project-2030",
   "/ecosystem": "/",
@@ -64,6 +65,14 @@ async function handle(request, env, ctx) {
     const url = new URL(request.url);
     if (!["GET", "HEAD", "POST"].includes(request.method)) {
       return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD, POST" } });
+    }
+
+    // Always the secure address: a plain http request is sent to https (1 Jan 2027).
+    // Both signs must say http, so a local test server (which reports http) can never be caught in a loop.
+    if (url.protocol === "http:" && request.headers.get("x-forwarded-proto") === "http" && (url.hostname === APEX || url.hostname === "www." + APEX)) {
+      url.protocol = "https:";
+      url.hostname = APEX;
+      return Response.redirect(url.toString(), 301);
     }
 
     // www is an alias: send it to the main address.

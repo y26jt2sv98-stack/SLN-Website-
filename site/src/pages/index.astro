@@ -12,8 +12,8 @@ import heroImg from '../assets/photos/crowd-day-2800.webp';
 import impactImg from '../assets/photos/br-how-1600.webp';
 import communityImg from '../assets/photos/cm-join-1600.webp';
 import advocacyImg from '../assets/photos/ad-wait-1600.webp';
-import techImg from '../assets/photos/developer-blue.webp';
 import earthImg from '../assets/photos/blue-marble-3000.webp';
+import leadImg from '../assets/photos/cm-build-1800.webp';
 import joinImg from '../assets/photos/tm-join-1600.webp';
 import youngImg from '../assets/photos/cm-go-1800.webp';
 import proImg from '../assets/photos/ad-listen-1800.webp';
@@ -21,7 +21,6 @@ import orgImg from '../assets/photos/rt-org-1600.webp';
 import n1 from '../assets/photos/advocacy/speaker.jpg';
 import n2 from '../assets/photos/advocacy/podcast.webp';
 import n3 from '../assets/photos/advocacy/library.webp';
-import n4 from '../assets/photos/technology/hands-code.webp';
 import n5 from '../assets/photos/earth-limb-2800.webp';
 import n6 from '../assets/photos/cm-circle-1100.webp';
 import n7 from '../assets/photos/community/wall.webp';
@@ -30,26 +29,32 @@ const cityImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/
 const cityImg = (key: string) => cityImgs[`../assets/photos/cities/${key === 'chennai' ? 'india' : key}.webp`]?.default;
 
 const funnels = [
-  { title: 'Branches', text: 'Young people leading projects that serve their communities.', href: '/branches', img: impactImg, pos: '50% 30%', alt: 'Seen from above, a team of young people working around a table covered in notes, laptops and colour swatches.' },
-  { title: 'Community', text: 'Meaningful relationships, shared experiences and a real sense of belonging.', href: '/community', img: communityImg, pos: '50% 10%', alt: 'Five young friends laughing and posing together for a photo in a park.' },
-  { title: 'Advocacy', text: 'Changing how society understands and encourages youth leadership.', href: '/advocacy', img: advocacyImg, pos: '30% 30%', alt: 'A young woman sitting on a bench in a long, sunlit corridor of an old building.' },
-  { title: 'Technology', text: 'Digital products intended to be free for charities and nonprofits.', href: '/technology', img: techImg, pos: '50% 30%', alt: 'A developer at work, lit by a blue screen.' },
+  { title: 'Branches', text: 'Teams of young people working on social issues where they live.', href: '/branches', img: impactImg, pos: '50% 30%', alt: 'Seen from above, a team of young people working around a table covered in notes, laptops and colour swatches.' },
+  { title: 'Community', text: 'Each year, our community selects one social issue to get behind and work towards solving.', href: '/community', img: communityImg, pos: '50% 10%', alt: 'Five young friends laughing and posing together for a photo in a park.' },
+  { title: 'Advocacy', text: 'Making the case for young people engaging and leading on social issues.', href: '/advocacy', img: advocacyImg, pos: '30% 30%', alt: 'A young woman sitting on a bench in a long, sunlit corridor of an old building.' },
   { title: 'Project 2030', text: 'Building for generations to come.', href: '/project-2030', img: earthImg, pos: '50% 30%', alt: 'The Earth seen from space.' },
+  { title: 'Leadership', text: 'Run by young people. Meet the team.', href: '/leadership', img: leadImg, pos: '60% 20%', alt: 'A young woman standing at a table, leading a group of young people through their work.' },
   { title: 'Get involved', text: 'There is more than one way to be part of SLN. Find yours.', href: '/get-involved', img: joinImg, pos: '50% 25%', alt: 'Young people working together.' },
 ];
 
 // Order is left column, middle column, right column, then the second row: the layout steps up from left to right.
 const features = [
-  { tag: 'Young people', c: 'a', title: 'I’m a young person', text: 'Join the community, volunteer on projects, lead a branch or help build the organisation itself.', cta: 'Find your way in', href: '/get-involved#young-people', img: youngImg, pos: '70% 20%', alt: 'A young man leading a session, speaking to a room of young people.' },
+  { tag: 'Young people', c: 'a', title: 'I’m a young person', text: 'Join a branch, work on a social issue, be part of our community or help run SLN itself.', cta: 'Find your way in', href: '/get-involved#young-people', img: youngImg, pos: '70% 20%', alt: 'A young man leading a session, speaking to a room of young people.' },
   { tag: 'Professionals', c: 'b', title: 'I’m a professional', text: 'Mentor, advise or open a door. Share what you have learned and help young people go further.', cta: 'Support young leaders', href: '/get-involved#professionals', img: proImg, pos: '40% 20%', alt: 'A professional woman in conversation with a young man, taking notes.' },
-  { tag: 'Organisations', c: 'c', title: 'I’m an organisation', text: 'Schools, universities, charities, businesses and public bodies. Partner with us to create real opportunities.', cta: 'Partner with SLN', href: '/get-involved#organisations', img: orgImg, pos: '50% 30%', alt: 'A team meeting around a long table in an office.' },
+  { tag: 'Organisations', c: 'c', title: 'I’m an organisation', text: 'Charities, schools, universities, businesses and public bodies. If you’re working on a social issue, a team of young people can help.', cta: 'Partner with SLN', href: '/get-involved#organisations', img: orgImg, pos: '50% 30%', alt: 'A team meeting around a long table in an office.' },
 ];
+// What SLN is, step by step, and the issues it names (agreed with Alex, 1 Jan 2027). Say "social issues", never "causes".
+const steps = [
+  { title: 'Join a branch', text: 'Find the people near you who care about the same things you do.' },
+  { title: 'Work on a social issue', text: 'Spend three, six or twelve months in a team, helping a group already working on it or running a project of our own.' },
+  { title: 'Stay part of it', text: 'When your project ends, or you leave your branch, you’re still in our community. Anyone can join it, with or without a branch.' },
+];
+const issues = ['Suicide prevention', 'Climate change', 'Education', 'Loneliness', 'Mental health', 'Homelessness', 'Youth unemployment', 'Online safety'];
 // News and views: until SLN publishes articles, each card is a real heading from one of the site's own pages.
 const news = [
   { title: 'Youth leadership should be the norm.', where: 'Advocacy', href: '/advocacy', img: n1, pos: '50% 25%' },
   { title: 'Young people, in their own words.', where: 'Advocacy', href: '/advocacy', img: n2, pos: '70% 20%' },
   { title: 'The evidence behind the case.', where: 'Advocacy', href: '/advocacy', img: n3, pos: '50% 50%' },
-  { title: 'Meet the SLN Agents.', where: 'Technology', href: '/technology', img: n4, pos: '50% 50%' },
   { title: 'Our plan to 2030, on one page.', where: 'Project 2030', href: '/project-2030', img: n5, pos: '50% 50%' },
   { title: 'What one branch learns, every branch uses.', where: 'Branches', href: '/branches', img: n6, pos: '50% 40%' },
   { title: 'Life is richer when we share it.', where: 'Community', href: '/community', img: n7, pos: '50% 40%' },
@@ -58,7 +63,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
 ---
 <Base
   title="Student Leadership Network | A generation of change"
-  description="An international movement of young people shaping the society they live in. Entirely youth-led, with branches in the United Kingdom, India, Pakistan and China."
+  description="SLN gets young people working on social issues, from climate change to loneliness. Entirely youth-led, with branches in the United Kingdom, India, Pakistan and China."
 >
   <section class="se-hero" aria-labelledby="hero-title">
     <Picture src={heroImg} {...img} quality={66} widths={[800, 1200, 1600, 2000, 2800]} sizes="100vw" alt="A huge crowd of people outdoors on a sunny day, many with their hands raised." loading="eager" fetchpriority="high" />
@@ -70,7 +75,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
 
   <section class="se-stats" id="mission" aria-labelledby="stats-title">
     <div class="se-wrap">
-      <h2 id="stats-title">An international movement of young people <em>shaping the society they live in</em></h2>
+      <h2 id="stats-title">SLN gets young people working on <em>social issues.</em></h2>
       <ul role="list" class="se-facts">{targets2030.map((t) => <li><strong>{t.value}</strong>{t.label} by 2030</li>)}</ul>
     </div>
   </section>
@@ -85,6 +90,35 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
           </a></li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section class="se se--paper" id="how" aria-labelledby="how-title">
+    <div class="se-wrap hm-two">
+      <div class="hm-how">
+        <h2 id="how-title">How it <em>works</em></h2>
+        <ol role="list" class="hm-steps">
+          {steps.map((s, i) => <li><span aria-hidden="true">{i + 1}</span><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}
+        </ol>
+        <a class="se-btn" href="/get-involved?route=Join+or+start+a+branch#form">Join a branch</a>
+      </div>
+      <div class="se-pan hm-issues" id="issues">
+        <h2>Issues you could <em>work on</em></h2>
+        <ul role="list">{issues.map((x) => <li>{x}</li>)}</ul>
+        <p>Every branch chooses its own, from this list or beyond it.</p>
+      </div>
+    </div>
+    <div class="se-wrap hm-foot">
+      <div>
+        <h3>Do you run a group working on a social issue?</h3>
+        <p>Tell us what you need, and a team of young people can help.</p>
+        <a class="se-link" href="/get-involved?route=Partner+with+SLN#form">Tell us what you need <Fragment set:html={arrow} /></a>
+      </div>
+      <div>
+        <h3>Need to talk to someone now?</h3>
+        <p>In the UK and Ireland, call Samaritans free at any time on <a href="tel:116123">116 123</a>. In an emergency, call 999 or your local emergency number. <a href="/safeguarding#s4">More places to get help</a></p>
+        <p>Our teams help suicide prevention organisations with things like awareness and fundraising. They do not support people in crisis.</p>
+      </div>
     </div>
   </section>
 
@@ -107,7 +141,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
     <div class="se-wrap">
       <div class="se-where__top">
         <h2 id="branches-title">Locally led. <em>Globally coordinated.</em></h2>
-        <div><p>Every community is different. Our branches are run by young people who decide what their own community needs, backed by an international network.</p><a class="se-more" href="/branches">Discover our branches <Fragment set:html={arrow} /></a></div>
+        <div><p>Every community is different. Our branches are run by young people who choose the social issues that matter where they live, backed by an international network.</p><a class="se-more" href="/branches">Discover our branches <Fragment set:html={arrow} /></a></div>
       </div>
       <ul role="list" class="se-places">
         {branches.map((b) => {
@@ -120,7 +154,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
 
   <Duo id="education" flip ground="paper" src={eduLearn} alt="A student wearing headphones works on a laptop at a long wooden table in a library lined with books.">
     <h2>SLN27: Education For&nbsp;Everyone</h2>
-    <p>Education For Everyone is a free place to learn, from a child’s first lessons to degree level, planned by the Student Leadership Network for 2027.</p>
+    <p>Education For Everyone is our community’s project for 2027: a free place to learn, from a child’s first lessons to degree level.</p>
     <p>What you can learn should not depend on luck. The plan is one place with complete lessons, practice questions and an AI tutor, open to anyone with a device.</p>
     <a class="se-btn" href="/project-2030#education">Read about the project</a>
   </Duo>
@@ -130,7 +164,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
       <div class="se-belief__t">
         <h2 id="belief-title">Don&rsquo;t wait until you&rsquo;re ready. <em>Start now.</em></h2>
         <p>The Student Leadership Network is an entirely youth-led international nonprofit, founded on the belief that age should not be an unnecessary barrier to ambition, responsibility or contribution.</p>
-        <p>Our mission is to engage young people in meaningful community action, build genuine communities and change the culture surrounding youth leadership.</p>
+        <p>Our mission is to get young people working on social issues, build a community that lasts, and make the case for young people leading the way.</p>
         <a class="se-btn se-btn--ghost" href="/advocacy">Our advocacy</a>
       </div>
       <div class="se-film">
@@ -143,7 +177,7 @@ const arrow = '<svg viewBox="0 0 16 12" width="16" height="12" aria-hidden="true
   <section class="se-feat" aria-labelledby="feat-title">
     <div class="se-wrap">
       <h2 id="feat-title">Be part of the <em>movement</em></h2>
-      <p class="se-feat__lead">There is more than one way to be part of SLN. Find yours.</p>
+      <p class="se-feat__lead">There is more than one way to work on social issues with SLN. Find yours.</p>
       <ul role="list" class="se-feat__items">
         {features.map((f) => (
           <li><a href={f.href}>

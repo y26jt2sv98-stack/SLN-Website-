@@ -60,12 +60,12 @@ const ways = [
 ---
 <Base
   title="Advocacy | Student Leadership Network"
-  description="Changing the culture around youth leadership. Youth leadership should be the norm. SLN's advocacy brings together research papers, our editorial, Rising Voices, live debates and campaigns to change the culture surrounding youth leadership."
+  description="SLN's advocacy makes the case for young people engaging with social issues and leading on them, through research papers, our editorial, Rising Voices, live debates and campaigns."
 >
   <div class="pg-advocacy">
 
-  <PageOpener crumb="Advocacy" title="Changing the culture around youth leadership." src={speaker} alt="A young woman laughing as she speaks into a microphone, a hall of young people listening behind her." pos="50% 50%">
-    <p>Culture is the change we work for. Advocacy is how we make the case for it.</p>
+  <PageOpener crumb="Advocacy" title="Getting more young people involved in social issues." src={speaker} alt="A young woman laughing as she speaks into a microphone, a hall of young people listening behind her." pos="50% 50%">
+    <p>We make the case for young people engaging with social issues and leading on them. It’s good for them, and good for the issue.</p>
     <div class="se-btns"><a class="se-btn" href="#case">How we make the case</a><a class="se-btn se-btn--line" href="#voice">Add your voice</a></div>
   </PageOpener>
 
@@ -74,7 +74,7 @@ const ways = [
       <div class="se-head se-head--stack">
         <p class="se-num">What we believe</p>
         <h2 id="a-belief">Youth leadership should be the&nbsp;<em>norm.</em></h2>
-        <p class="pg-advocacy-oneline">Young people’s capacity to lead should be recognised in everyday life, not celebrated as an exception.</p>
+        <p class="pg-advocacy-oneline">Young people can lead on social issues now. That should be a normal part of life, not an exception.</p>
       </div>
       <ul role="list" class="se-rows pg-advocacy-told">
         <li class="pg-advocacy-told__head" aria-hidden="true"><span>What young people are told</span><span>What we say</span></li>
@@ -89,7 +89,7 @@ const ways = [
       <div class="se-head se-head--stack">
         <p class="se-num">Our priorities</p>
         <h2 id="a-pri">Four priorities. <em>One&nbsp;case.</em></h2>
-        <p class="pg-advocacy-oneline">We never take a priority on its own. Every question about young people’s leadership touches all four.</p>
+        <p class="pg-advocacy-oneline">We never take a priority on its own. Every question about young people and social issues touches all four.</p>
       </div>
       <ul role="list" class="se-grid se-grid--4">
         {priorities.map((p, i) => <li class="se-pan"><span class="se-num">{String(i + 1).padStart(2, '0')}</span><h3>{p.name}</h3><p>{p.line}</p></li>)}
@@ -100,7 +100,7 @@ const ways = [
   <Duo id="campaigns" flip ground="ink" src={stage} alt="A young woman speaking into a microphone from a lectern on a dark stage." pos="30% 22%">
     <p class="se-num">Campaigns</p>
     <h2 id="a-camp">Five ways. <em>One&nbsp;campaign.</em></h2>
-    <p>Campaigns are the centre of our advocacy. Each takes one question about young people’s leadership and works on it from every side at once: what young people say, what the evidence shows, how the argument stands up in public and who has the power to act on it.</p>
+    <p>Campaigns are the centre of our advocacy. Each takes one question about young people and social issues and works on it from every side at once: what young people say, what the evidence shows, how the argument stands up in public and who has the power to act on it.</p>
     <p>Our big campaigns bring all five of our ways of working together.</p>
     <ul>
       {campaignParts.map((c) => <li><a class="se-link" href={c.href}>{c.name}</a> <strong>{c.adds}</strong></li>)}
@@ -110,7 +110,7 @@ const ways = [
 
   <Duo id="education" flip ground="paper" src={eduTeach} alt="A teacher and a pupil working together at a desk.">
     <h2>SLN27: Education For&nbsp;Everyone</h2>
-    <p>Education For Everyone is a free place to learn, from a child’s first lessons to degree level, planned by the Student Leadership Network for 2027.</p>
+    <p>Education For Everyone is our community’s project for 2027: a free place to learn, from a child’s first lessons to degree level.</p>
     <p>It belongs in our advocacy because it rests on the same idea: what you can learn should not depend on luck. The platform will also set out the issues people argue about, such as homelessness, climate change and youth unemployment, and every statement will say what kind of statement it is: fact, evidence, interpretation, uncertainty or opinion.</p>
     <a class="se-btn" href="/project-2030#education">Read about the project</a>
   </Duo>
@@ -127,7 +127,7 @@ const ways = [
           <div class="se-mcards__p">
             <p class="se-num">Live Debate Forum</p>
             <h3>Two sides. One question that matters.</h3>
-            <p>The Live Debate Forum takes one question about young people’s place in society and puts it to two sides. Each is argued live and in good faith, so everyone learns from the disagreement.</p>
+            <p>The Live Debate Forum takes one question about young people and social issues and puts it to two sides. Each is argued live and in good faith, so everyone learns from the disagreement.</p>
             <p>Every debate is recorded and replayed, so the argument reaches people who were not in the room.</p>
           </div>
         </li>
@@ -136,7 +136,7 @@ const ways = [
           <div class="se-mcards__p">
             <p class="se-num">Rising Voices</p>
             <h3>Young people, in their own words.</h3>
-            <p>Rising Voices is a series of articles and interviews made by our branches, each about a young person from their own network who has started something.</p>
+            <p>Rising Voices is a series of articles and interviews made by our branches, each about a young person from their own network who is doing something about a social issue.</p>
             <p>The stories are told by the people closest to them. Together they show what youth leadership looks like in ordinary life.</p>
           </div>
         </li>
@@ -154,7 +154,7 @@ const ways = [
           <div class="se-mcards__p">
             <p class="se-num">Our editorial</p>
             <h3>The argument, made in public.</h3>
-            <p>Essays, opinion and commentary on youth leadership, written without party politics.</p>
+            <p>Essays, opinion and commentary on young people and social issues, written without party politics.</p>
             <p>Our argument is that society should encourage initiative, trust young people with meaningful responsibility and recognise the contribution they are capable of making today.</p>
           </div>
         </li>
@@ -163,7 +163,7 @@ const ways = [
           <div class="se-mcards__p">
             <p class="se-num">Decision-makers</p>
             <h3>Make your case where it counts.</h3>
-            <p>We take the evidence, and your experience, to the people who can make youth leadership the norm.</p>
+            <p>We take the evidence, and your experience, to the people who can bring more young people into work on social issues.</p>
             <p>SLN is collaborative and non-partisan. The question we bring is a practical one: where could young people be trusted with more responsibility?</p>
           </div>
         </li>
@@ -181,7 +181,7 @@ const ways = [
         {ways.map((w) => <li class="se-pan"><h3>{w.title}</h3><p>{w.text}</p></li>)}
       </ul>
       <div class="se-btns pg-advocacy-act"><a class="se-btn" href="/get-involved">Get involved</a><a class="se-link" href="/branches">Find your branch</a></div>
-      <p class="pg-advocacy-note">SLN is non-partisan. We advocate for youth leadership; we do not claim to represent the political views of an entire generation.</p>
+      <p class="pg-advocacy-note">SLN is non-partisan. We advocate for young people engaging with social issues and leading on them; we do not claim to represent the political views of an entire generation.</p>
     </div>
   </section>
 

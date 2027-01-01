@@ -48,6 +48,8 @@
      h2 = Home's "Don't wait…" and "Technology for the public good." (≈65 / 36); h3 = Home's pillar titles (≈35 / 24);
      num = P2030 numerals (120 in a row; --t-num-xl for a single numeral, as P2030's goals, 201); lead = 24 / 19. */
   --font: 'Inter Variable', 'Inter Fallback', 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  /* Titles in San Francisco (Alex, 26 Dec 2026). Apple does not license it for serving from a website, so it shows on Apple devices, which carry it; everywhere else titles stay in Inter. */
+  --font-title: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter Variable', 'Inter Fallback', 'Helvetica Neue', Arial, sans-serif;
   --t-hero: clamp(3.25rem, min(8.1vw, 13vh), 8.5rem);                 /* 52 → 117 at 1440×900 */
   --t-h1: clamp(2.625rem, min(1.2rem + 4.6vw, 9.6vh), 6rem);          /* 42 → 85 */
   --t-h2: clamp(2.25rem, min(1rem + 3.4vw, 7.4vh), 4.25rem);          /* 36 → 65 */
@@ -96,6 +98,7 @@ a { color: inherit; }
 h1, h2, h3, h4, p, ul, ol, figure, dl, dd { margin: 0; }
 ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 
+h1, h2, h3, h4 { font-family: var(--font-title); }
 h1, h2, h3 { font-weight: 600; letter-spacing: -0.028em; line-height: 1.04; text-wrap: balance; }
 p { text-wrap: pretty; }
 

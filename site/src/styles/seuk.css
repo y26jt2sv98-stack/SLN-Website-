@@ -559,6 +559,49 @@ details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease);
   .se-duo__t, .se-centre .se-head { justify-items: center; }
   .se-duo__t > ul:not([role="list"]), .se-duo__t > ol { justify-self: stretch; }
   .se-quote { border-left: 0; padding: 4px 0; }
-  .se-pan { justify-items: center; } .se-pan > * { text-align: center; }
+  .se-pan { justify-items: center; text-align: center; } .se-pan > * { text-align: center; } .se-pan > .se-num { display: block; }
   footer ul { justify-items: center; } footer .sf__top, footer .sf__base { justify-items: center; justify-content: center; }
 }
+
+/* Home: how it works beside the social issues (1 Jan 2027). Columns as the site's text-and-photo blocks. */
+.hm-two { display: grid; grid-template-columns: 1fr 1fr; gap: 76px; align-items: stretch; }
+.hm-how { display: flex; flex-direction: column; align-items: flex-start; }
+.hm-steps { list-style: none; margin: 30px 0; padding: 0; width: 100%; display: grid; gap: 26px; flex: 1; align-content: space-between; }
+.hm-steps li { display: grid; grid-template-columns: 44px 1fr; gap: 20px; }
+.hm-steps li > span { width: 44px; height: 44px; display: grid; place-items: center; background: var(--se-blue); color: #fff; font-size: 20px; font-weight: 800; }
+.hm-steps h3 { font-size: 20px; line-height: 28px; font-weight: 800; } .hm-steps p { margin-top: 4px; font-size: 18px; line-height: 28px; }
+.hm-how > .se-btn { margin-top: auto; }
+.hm-issues { padding: 34px 36px; display: flex; flex-direction: column; }
+.hm-issues h2 { font-size: 28px; line-height: 36px; }
+.hm-issues ul { list-style: none; margin: 18px 0 20px; padding: 0; }
+.hm-issues li { padding: 11px 0; border-top: 1px solid #dcdce1; font-size: 18px; line-height: 26px; font-weight: 700; color: var(--se-ink); }
+.hm-issues li:last-child { border-bottom: 1px solid #dcdce1; }
+.hm-issues p { margin-top: auto; font-size: 15px; line-height: 23px; }
+.hm-foot { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 76px; }
+.hm-foot > div { border-top: 3px solid var(--se-light); padding-top: 20px; display: grid; gap: 8px; align-content: start; justify-items: start; }
+.hm-foot h3 { font-size: 18px; line-height: 26px; font-weight: 800; } .hm-foot p { font-size: 15px; line-height: 24px; } .hm-foot p a { color: var(--se-blue); }
+.hm-foot .se-link { margin-top: 6px; }
+@media (max-width: 1000px) {
+  .hm-two, .hm-foot { grid-template-columns: 1fr; gap: 36px; } .hm-foot { margin-top: 36px; }
+  .hm-issues { padding: 26px 24px; } .hm-issues h2 { font-size: 24px; line-height: 32px; text-wrap: balance; }
+}
+/* Phone: the steps and the issue list stay left-aligned, as numbered and ruled lists read better that way. */
+@media (max-width: 700px) {
+  .hm-two, .hm-foot, .hm-two *, .hm-foot * { text-align: left !important; }
+  .hm-two h2, .hm-two h3, .hm-two p, .hm-foot h3, .hm-foot p { margin-inline: 0 !important; }
+  .hm-steps li > span { text-align: center !important; } .hm-how > .se-btn { margin-top: 0; }
+}
+.hm-issues h2 em { white-space: nowrap; }
+
+/* Home: the six page cards are their own section, on navy between the white figures and the grey steps (Alex, 1 Jan 2027). */
+.se-funnels { background: var(--se-ink); padding-block: 64px; }
+.se-funnels .se-cards { padding-bottom: 0; }
+.se-funnels .se-cards .se-pan { background: #fff; }
+.se-stats { padding-bottom: 56px; }
+@media (max-width: 1000px) { .se-funnels { padding-block: 40px; } .se-stats { padding-bottom: 40px; } }
+
+/* Branches: the two kinds of project, side by side (1 Jan 2027) */
+.se-join.pg-branches__projects { grid-template-columns: 1fr 1fr !important; }
+.pg-branches__projects img { aspect-ratio: 16 / 9; }
+.pg-branches__projects h3 { font-size: 22px; line-height: 30px; }
+@media (max-width: 1000px) { .se-join.pg-branches__projects { grid-template-columns: 1fr !important; } }

@@ -9,8 +9,6 @@ import { img } from '../data/img';
 import { branches, branchCountries, targets2030 } from '../data/site';
 
 import projectsImg from '../assets/photos/jn-org-1100.webp';
-import webinarImg from '../assets/photos/jn-pro-1100.webp';
-import meetupImg from '../assets/photos/cm-crowd-2400.webp';
 import clinicImg from '../assets/photos/jn-young-1100.webp';
 import communityImg from '../assets/photos/cm-build-1800.webp';
 import sophieImg from '../assets/photos/leaders/sophie-holmes.webp';
@@ -48,9 +46,9 @@ const route = [...branches].sort((a, b) => order.indexOf(a.key) - order.indexOf(
 
 const standards = [
   { title: 'An active team', text: 'A Branch Director and a team of young people, each with a real role.' },
-  { title: 'A local focus', text: 'Real challenges and opportunities in its own community, chosen by the branch.' },
-  { title: 'Projects that deliver', text: 'Initiatives designed and led by the team, from first idea to finished work.' },
-  { title: 'Local partners', text: 'Relationships with schools, universities, charities and organisations nearby.' },
+  { title: 'A local focus', text: 'Social issues that matter in its own community, chosen by the branch.' },
+  { title: 'Projects that deliver', text: 'Work on a social issue, led by the team from first idea to finished project.' },
+  { title: 'Local partners', text: 'Charities, community groups, schools and universities already working on the issue.' },
   { title: 'Clear records', text: 'What was done and what changed, recorded and reported to the network.' },
   { title: 'Sharing back', text: 'What one branch learns goes back to the network, so the next starts further ahead.' },
 ];
@@ -64,15 +62,14 @@ const team = [
   { role: 'Marketing', text: 'Tells the branch’s story locally and gets people to what it runs.' },
 ];
 
-const activities = [
-  { img: projectsImg, alt: 'Several pairs of hands planting seedlings in small pots of soil.', short: 'Projects', title: 'Community projects', text: 'Branch-led volunteering, school visits and community projects that members can join.' },
-  { img: webinarImg, alt: 'Two young men looking at a laptop together and smiling.', short: 'Webinars', title: 'Webinars', text: 'Online talks on practical topics, hosted by different branches for the whole network.' },
-  { img: meetupImg, alt: 'A large group of young people sitting close together, smiling.', short: 'Meetups', title: 'Local meetups', text: 'Informal get-togethers for members in the same city.' },
-  { img: clinicImg, alt: 'A young woman pointing to sticky notes on a wall during a workshop.', short: 'Clinics', title: 'Skill clinics and panels', text: 'Hands-on sessions that build one skill, and experienced speakers answering young people’s questions.' },
+// The work is projects, nothing else (Alex, 1 Jan 2027: "the work is projects in branches not the other things").
+const projects = [
+  { img: clinicImg, pos: '50% 30%', alt: 'A young woman pointing to sticky notes on a wall during a workshop.', title: 'With a local group', text: 'A charity or community group is already working on the issue and needs help. They tell us what they need, and a team from the branch works on it with them.' },
+  { img: projectsImg, pos: '50% 50%', alt: 'Several pairs of hands planting seedlings in small pots of soil.', title: 'A project of our own', text: 'The branch sees something nobody local is working on yet. The team plans a project, runs it and finishes it.' },
 ];
 
 const start = [
-  { title: 'Talk to us', text: 'Tell us where you are and what young people there need.' },
+  { title: 'Talk to us', text: 'Tell us where you are and which social issues matter there.' },
   { title: 'Lead it', text: 'Become the Branch Director and recruit a founding team.' },
   { title: 'Get set up', text: 'Onboarding, training and a local plan for the branch.' },
   { title: 'Deliver', text: 'Run a first project, then keep going with the network behind you.' },
@@ -80,11 +77,11 @@ const start = [
 ---
 <Base
   title="Branches | Student Leadership Network"
-  description="Local priorities, global backing. SLN's branches are run by young people who work out what their community needs and build the response."
+  description="Local priorities, global backing. SLN's branches are run by young people who choose the social issues that matter where they live and work on them together."
 >
   <div class="pg-branches">
   <PageOpener crumb="Branches" title="Local Priorities. Global Backing." src={branchesOpen} alt="Four young people with laptops on the steps of a city square, one taking a photo of the group." pos="50% 40%">
-    <p>Each branch is run by young people who work out what their own community needs, then build the response, with the whole network behind them.</p>
+    <p>Each branch is run by young people who choose the social issues that matter where they live and work on them together, with the whole network behind them.</p>
     <div class="se-btns"><a class="se-btn" href="#b-city-0">Find a branch</a><a class="se-btn se-btn--line" href="/get-involved?route=Join+or+start+a+branch#form">Start a branch</a></div>
   </PageOpener>
 
@@ -126,7 +123,7 @@ const start = [
 
   <Duo flip src={communityImg} alt="A group of young people working together around a table with laptops and notes.">
     <h2 id="b-close-title">Close to the community</h2>
-    <p>Branches bring young people into the heart of where they live: working out what it needs, and leading the response themselves.</p>
+    <p>Branches bring young people together where they live, to choose the social issues that matter there and do something about them.</p>
     <p>Every community is different, so each branch chooses its own work. Local teams bring the leadership and the local knowledge. The network behind them brings shared standards, resources and connections, so that no branch has to start from nothing.</p>
     <p>Inside every branch there is a team, each person with a real role: {[director, ...team].map((t) => t.role).join(', ')}.</p>
     <a class="se-btn" href="/get-involved?route=Join+or+start+a+branch#form">Start a branch</a>
@@ -135,13 +132,13 @@ const start = [
   <section class="se se--tint" aria-labelledby="b-work-title">
     <div class="se-wrap">
       <div class="se-head">
-        <h2 id="b-work-title">The work</h2>
-        <p>{activities.map((a) => a.short).join('. ')}.</p>
+        <h2 id="b-work-title">The work is <em>projects.</em></h2>
+        <p>Each one takes on a social issue the branch has chosen, and lasts three, six or twelve months.</p>
       </div>
-      <ul role="list" class="se-join">
-        {activities.map((a) => (
+      <ul role="list" class="se-join pg-branches__projects">
+        {projects.map((a) => (
           <li>
-            <Picture src={a.img} {...img} widths={[500, 900]} sizes="(min-width: 1000px) 25vw, 100vw" alt={a.alt} />
+            <Picture src={a.img} {...img} widths={[500, 900]} sizes="(min-width: 1000px) 50vw, 100vw" alt={a.alt} style={`object-position:${a.pos}`} />
             <div class="se-pan"><h3>{a.title}</h3><p>{a.text}</p></div>
           </li>
         ))}
@@ -158,8 +155,8 @@ const start = [
   <section class="se se--ink" aria-labelledby="b-cta-title">
     <div class="se-wrap">
       <div class="se-head se-head--stack">
-        <h2 id="b-cta-title">Build something <em>where you are.</em></h2>
-        <p>No branch where you are? That is the opening. Starting one means being the person who decides what SLN does in your community.</p>
+        <h2 id="b-cta-title">Start a branch <em>where you are.</em></h2>
+        <p>No branch where you are? That is the opening. Starting one means choosing, with your team, which social issues SLN works on where you live.</p>
       </div>
       <ol role="list" class="se-grid se-grid--4">
         {start.map((s, i) => <li class="se-pan"><span class="se-num">{i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}

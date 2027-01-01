@@ -13,7 +13,7 @@ export interface SlnEvent {
 }
 export const eventKinds: { id: EventKind; title: string; text: string; meta: string }[] = [
   { id: 'branch', title: 'Branch events', text: 'Socials and sessions run by your local branch.', meta: 'Local' },
-  { id: 'flagship', title: 'Flagship events', text: 'SLN’s biggest events, open to members across the network.', meta: 'In person' },
+  { id: 'flagship', title: 'Summits', text: 'Our biggest gatherings, open to members across the network. The 2027 summit hasn’t been announced yet.', meta: 'In person' },
   { id: 'networking', title: 'Networking evenings', text: 'Meet young leaders and the people who back them.', meta: 'In person' },
   { id: 'global', title: 'Global meeting', text: 'An online working session on how SLN is built. Open to anyone.', meta: 'Online' },
   { id: 'partner', title: 'Partner events', text: 'Events from other organisers for young people, listed alongside ours.', meta: 'Listing' },

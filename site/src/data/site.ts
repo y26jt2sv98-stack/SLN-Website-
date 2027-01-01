@@ -19,7 +19,6 @@ export const primaryNav = [
   { label: 'Community', href: '/community' },
   { label: 'Advocacy', href: '/advocacy' },
   { label: 'Project 2030', href: '/project-2030' },
-  { label: 'Technology', href: '/technology' },
   { label: 'Leadership', href: '/leadership' },
 ];
 export const getInvolved = { label: 'Get involved', href: '/get-involved' };
@@ -34,15 +33,15 @@ export type Branch = { key: string; name: string; country: string; region: strin
 // region and detail: from the live site's build.py (BRANCHES), live on 2026-12-11.
 export const branches: Branch[] = [
   { key: 'edinburgh', flagship: 'Scotland', lead: 'Sophie Holmes, Branch Director', name: 'Edinburgh', country: 'United Kingdom', region: 'Scotland',
-    detail: 'One of three Scottish branches, run by young people for their city.' },
+    detail: 'One of three Scottish branches, run by young people working on social issues in their city.' },
   { key: 'glasgow', name: 'Glasgow', country: 'United Kingdom', region: 'Scotland',
-    detail: 'One of three Scottish branches, run by young people for their city.' },
+    detail: 'One of three Scottish branches, run by young people working on social issues in their city.' },
   { key: 'aberdeen', name: 'Aberdeen', country: 'United Kingdom', region: 'Scotland',
-    detail: 'One of three Scottish branches, run by young people for their city.' },
+    detail: 'One of three Scottish branches, run by young people working on social issues in their city.' },
   { key: 'oxford', lead: 'Srilakshmi Sen, Branch Director', name: 'Oxford', country: 'United Kingdom', region: 'England',
-    detail: 'Led by its own Branch Director, who works out what young people in Oxford need.' },
+    detail: 'Led by its own Branch Director, with a team working on the social issues that matter in Oxford.' },
   { key: 'exeter', lead: 'Isabelle Bartlett, Branch Director', name: 'Exeter', country: 'United Kingdom', region: 'England',
-    detail: 'Led by its own Branch Director, who works out what young people in Exeter need.' },
+    detail: 'Led by its own Branch Director, with a team working on the social issues that matter in Exeter.' },
   { key: 'london', flagship: 'England', lead: 'Sydney Eleana, Branch Director', name: 'London', country: 'United Kingdom', region: 'England',
     detail: 'Run by young people in London, backed by the rest of the network.' },
   { key: 'chennai', lead: 'Moveeka Kaleeswaran, Executive Director, India', name: 'Chennai', country: 'India', region: 'Tamil Nadu, India',

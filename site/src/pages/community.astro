@@ -8,40 +8,32 @@ import { img } from '../data/img';
 
 // Earth from orbit: NASA (public domain), registers D71. Other stills: Mixkit / Pexels (~/sln-promo/CREDITS.md).
 import earthImg from '../assets/photos-graded/earth-day-2800.webp';
-import bench from '../assets/photos/community/bench.webp';
 import wall from '../assets/photos/community/wall.webp';
 import hall from '../assets/photos/community/hall.webp';
 import laptop from '../assets/photos/community/laptop.webp';
-import shared from '../assets/photos/community/snow.webp';
 import online from '../assets/photos/community/online.webp';
-import mingle from '../assets/photos/community/mingle.webp';
-import screen from '../assets/photos/community/screen.webp';
-import SimplyMeetVisual from '../components/SimplyMeetVisual.astro';
 import fire from '../assets/photos/community/coffee.webp';
-import crowd from '../assets/photos/community/crowd.webp';
 import connieImg from '../assets/photos/leaders/connie-kemmish.webp';
 import hug from '../assets/photos/community/hug-sky.webp';
 import hands from '../assets/photos/community/handshake.webp';
 import faces from '../assets/photos/community/talk-window.webp';
 import tower from '../assets/photos/community/lake.webp';
 
-// Brief 01: the ways to come together, each with the photograph that shows it.
-// Blue and grey photos to sit with the site's colours (Alex 2026-12-13: "get photos that match colour scheme", "blues and greys"). Unsplash, free licence: credits in ~/sln-promo/CREDITS.md.
-const ways = [
-  { title: 'People and connections', text: 'Young people who share your interests, in your city and around the world.', photo: bench, pos: '55% 50%', alt: 'Four friends sitting together on a stone balustrade, looking out over the sea.' },
-  { title: 'Local gatherings', text: 'Meetups and socials run by your branch, close to home.', photo: wall, pos: '50% 60%', alt: 'A row of friends sitting arm in arm on a wall, looking out at the hills.' },
-  { title: 'Events, online and in person', text: 'From networking evenings to the online global meeting.', photo: hall, pos: '50% 50%', alt: 'A full hall of people seated for a talk, seen from the back of the room.' },
-  { title: 'Collaboration', text: 'People to build with, from a single idea to a long-term project.', photo: laptop, pos: '50% 50%', alt: 'Four young people gathered round a laptop at a table, smiling.' },
+// What Community is (agreed with Alex, 1 Jan 2027): one social issue a year with one big project (2027: building Education For Everyone), with the newsletter,
+// member events and summits around it. Members vote online on the next issue and are emailed about it; the 2027 summit is not announced yet (Alex, 1 Jan 2027).
+// Blue and grey photos to sit with the site's colours (Alex 2026-12-13). Unsplash, free licence: ~/sln-promo/CREDITS.md.
+const parts = [
+  { title: 'One issue a year', text: 'The whole community gets behind the same social issue, with one big project to work on together.', photo: wall, pos: '50% 60%', alt: 'A row of friends sitting arm in arm on a wall, looking out at the hills.' },
+  { title: 'Our newsletter', text: 'What members have been doing, what’s coming up and which projects need people.', photo: online, pos: '40% 50%', alt: 'A laptop on a desk showing a video call with many people on screen.' },
+  { title: 'Member events', text: 'Socials run by branches, networking evenings, and online sessions you can join from anywhere.', photo: fire, pos: '50% 35%', alt: 'Friends laughing and high-fiving over coffee in a bright room.', events: true },
+  { title: 'Summits', text: 'Our biggest gatherings, for members, branches and groups working on the issue. The 2027 summit hasn’t been announced yet.', photo: hall, pos: '50% 50%', alt: 'A full hall of people seated for a talk, seen from the back of the room.' },
 ];
-
-// Event formats from the live Community page.
-// The first two are photo tiles (apple.com mixes photo tiles with plain ones).
-const events = [
-  { id: 'branch', title: 'Branch events', text: 'Socials and sessions run by your local branch.', meta: 'Local', photo: fire, pos: '50% 35%', alt: 'Friends laughing and high-fiving over coffee in a bright room.' },
-  { id: 'flagship', title: 'Flagship events', text: 'SLN’s biggest events, open to members across the network.', meta: 'In person', photo: crowd, pos: '50% 40%', alt: 'A crowd of young people with their hands raised at a lit-up event.' },
-  { id: 'networking', title: 'Networking evenings', text: 'Meet young leaders and the people who back them.', meta: 'In person', photo: mingle, pos: '50% 40%', alt: 'Young people talking in small groups at an evening event in a bright room.' },
-  { id: 'global', title: 'Global meeting', text: 'An online working session on how SLN is built. Open to anyone.', meta: 'Online', photo: online, pos: '40% 50%', alt: 'A laptop on a desk showing a video call with many people on screen.' },
-  { id: 'partner', title: 'Partner events', text: 'Events from other organisers for young people, listed alongside ours.', meta: 'Listing', photo: screen, pos: '50% 50%', alt: 'An audience in a blue-lit hall facing a large screen.' },
+const year = [
+  { title: 'We launch it', text: 'We name the issue and what we’re going to do about it.' },
+  { title: 'We work on it', text: 'Members help with the project. Events and the newsletter keep everyone up to date.' },
+  { title: 'We share it', text: 'We put what we’ve made in front of the people it’s for.' },
+  { title: 'We meet at the summit', text: 'We look at what we did and what comes next.' },
+  { title: 'You choose the next one', text: 'Every member can vote online for next year’s issue. We’ll send you an email when voting opens.' },
 ];
 
 // Brief 01's "Life is richer" line, one phrase per photograph.
@@ -49,7 +41,7 @@ const moments = [
   { text: 'New friendships.', photo: hug, pos: '50% 50%', alt: 'Two friends hugging under a pale sky.' },
   { text: 'Unexpected opportunities.', photo: hands, pos: '50% 50%', alt: 'Two people shaking hands across a table.' },
   { text: 'Different perspectives.', photo: faces, pos: '45% 50%', alt: 'Two young women talking at a small table by a window.' },
-  { text: 'Experiences we would never have discovered alone.', photo: tower, pos: '50% 60%', alt: 'Two friends sitting on a stone wall, looking across a lake to a snow-capped mountain.' },
+  { text: 'Shared experiences.', photo: tower, pos: '50% 60%', alt: 'Two friends sitting on a stone wall, looking across a lake to a snow-capped mountain.' },
 ];
 
 // Words supplied by Alex, 2026-12-12, verbatim.
@@ -63,22 +55,24 @@ const hasEvents = published.length > 0; // link to the Events page only once it 
 ---
 <Base
   title="Community | Student Leadership Network"
-  description="One Global Community. SLN brings young people together beyond the boundaries of institutions, interests and geography, online through SimplyMeet and in person."
+  description="Join the SLN community. Each year, our community selects one social issue to get behind and work towards solving, with member events, summits and a newsletter. Open to every young person."
 >
   <div class="pg-community">
   <PageOpener crumb="Community" title="One Global Community." src={earthImg} pos="50% 70%" alt="The Earth from orbit: cloud over the ocean and the curve of the horizon.">
-    <p aria-label="Bringing young people together beyond the boundaries of institutions, interests and geography.">Beyond institutions. Beyond interests. Beyond geography.</p>
+    <p>Each year, our community selects one social issue to get behind and work towards solving.</p>
     <div class="se-btns">
-      <a class="se-btn" href="/get-involved?route=Join+the+SLN+Community#form">Become a member</a>
+      <a class="se-btn" href="/get-involved?route=Join+the+SLN+Community#form">Join our community</a>
       <a class="se-btn se-btn--line" href="#what">What it is</a>
     </div>
   </PageOpener>
 
-  <Duo id="c-share" ground="paper" src={shared} pos="50% 35%" alt="Friends laughing together in falling snow.">
-    <h2 id="rf-share">Life is richer when we <em>share&nbsp;it.</em></h2>
-    <p>New friendships, unexpected opportunities, different perspectives and experiences we would never have discovered alone. That is what SLN Community is for: bringing young people together beyond the boundaries of institutions, interests and geography.</p>
-    <p>You do not need a leadership title or a formal role to belong. You can take part whatever your role, or without one.</p>
-    <a class="se-btn" href="/get-involved?route=Join+the+SLN+Community#form">Become a member</a>
+  <Duo id="c-share" ground="paper" src={laptop} pos="50% 50%" alt="Four young people gathered round a laptop at a table, smiling.">
+    <h2 id="rf-share">In 2027, it’s <em>education.</em></h2>
+    <p>What you can learn shouldn’t depend on luck. So this year we’re building <a href="/project-2030#education">Education For Everyone</a>: one free place to learn, from a child’s first lessons to degree level.</p>
+    <p>The plan is complete lessons, practice questions and exams, with an AI tutor to explain things when you’re stuck. When you join our community, you can help us build it.</p>
+    <p>Any young person can join. You don’t need any experience, and you don’t need to be in a branch.</p>
+    <p>If you are in a branch, you’re already part of the community, and you stay part of it after you leave.</p>
+    <div class="se-btns"><a class="se-btn" href="/get-involved?route=Join+the+SLN+Community#form">Join our community</a><a class="se-link" href="/branches">Find a branch</a></div>
   </Duo>
 
   <Duo flip ground="ink" src={connieImg} pos="50% 20%" alt="Connie Kemmish, Chief of Staff and Director of Community.">
@@ -91,58 +85,36 @@ const hasEvents = published.length > 0; // link to the Events page only once it 
     </blockquote>
   </Duo>
 
-  <section class="se" id="what" aria-labelledby="rf-together">
+  <section class="se" id="what" aria-labelledby="rf-what">
     <div class="se-wrap">
       <div class="se-head">
-        <h2 id="rf-together">Come <em>together.</em></h2>
-        <p>We bring young people together, so they can find each other, learn from each other and do more together.</p>
+        <h2 id="rf-what">What you’re <em>joining.</em></h2>
+        <p>Something to do, people to do it with, and a way to keep up with it all.</p>
       </div>
       <ul class="se-join pg-community__ways" role="list">
-        {ways.map((w) => (
+        {parts.map((w) => (
           <li>
             <Picture src={w.photo} {...img} widths={[400, 600, 800]} sizes="(min-width: 1000px) 25vw, 100vw" alt={w.alt} style={`object-position:${w.pos}`} />
-            <div class="se-pan"><h3>{w.title}</h3><p>{w.text}</p></div>
+            <div class="se-pan"><h3>{w.title}</h3><p>{w.text}</p>{w.events && hasEvents && <a class="se-link" href="/events">See events</a>}</div>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <Duo ground="paper">
-    <p class="se-num">SimplyMeet</p>
-    <h2 id="rf-sm">All of the people.<br /><em>None of the noise.</em></h2>
-    <p>SimplyMeet is a professional social network. SLN’s community lives on it, free for every member. Discover people, find common ground and make meaningful connections, then meet in person. No posts, no followers, no likes.</p>
-    <p>SimplyMeet is there to help people meet. What matters is what happens once they have found each other: the conversations, the gatherings and the friendships that follow.</p>
-    <p><strong>Opens to members in January 2027</strong></p>
-    <div slot="media"><SimplyMeetVisual /></div>
-  </Duo>
-
-  <section class="se" aria-labelledby="rf-on">
+  <section class="se se--ink" id="year" aria-labelledby="rf-year">
     <div class="se-wrap">
-      <div class="se-head">
-        <h2 id="rf-on">Something <em>always on.</em></h2>
-        <div style="display:grid;gap:12px;justify-items:start"><p>Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>{hasEvents && <a class="se-link" href="/events">All events</a>}</div>
-      </div>
-      <ul class="se-join pg-community__on" role="list">
-        {events.map((e) => (
-          <li>{hasEvents
-            ? <a class="pg-community__ev" href={`/events#${e.id}`}>
-            <Picture src={e.photo} {...img} widths={[400, 600, 800, 1080]} sizes="(min-width: 1000px) 50vw, 100vw" alt={e.alt} style={`object-position:${e.pos}`} />
-            <div class="se-pan"><span class="se-num">{e.meta}</span><h3>{e.title}</h3><p>{e.text}</p><span class="se-link">See events</span></div>
-          </a>
-            : <div class="pg-community__ev">
-            <Picture src={e.photo} {...img} widths={[400, 600, 800, 1080]} sizes="(min-width: 1000px) 50vw, 100vw" alt={e.alt} style={`object-position:${e.pos}`} />
-            <div class="se-pan"><span class="se-num">{e.meta}</span><h3>{e.title}</h3><p>{e.text}</p></div>
-          </div>}</li>
-        ))}
-      </ul>
+      <div class="se-head"><h2 id="rf-year">How the year <em>runs.</em></h2></div>
+      <ol class="pg-community__year" role="list">
+        {year.map((y, i) => <li><span aria-hidden="true">{i + 1}</span><h3>{y.title}</h3><p>{y.text}</p></li>)}
+      </ol>
     </div>
   </section>
 
   <Duo flip ground="paper">
     <p>Project 2030</p>
     <h2 id="rf-gen">Every generation <em>gets a&nbsp;turn.</em></h2>
-    <p>Project 2030 is our commitment to establishing an enduring international foundation for youth leadership and community action: more branches in more countries, more projects each year and more young people taking part.</p>
+    <p>Project 2030 is our commitment to building an international network of young people working on social issues that lasts: more branches in more countries, more projects each year and more young people taking part.</p>
     <p>The people who lead SLN today will move on, and others will take their place. Project 2030 is how we make sure that each new group of young people inherits something worth building on.</p>
     <a class="se-btn" href="/project-2030">Explore Project 2030</a>
     <div slot="media" class="se-film">
@@ -152,9 +124,10 @@ const hasEvents = published.length > 0; // link to the Events page only once it 
   </Duo>
 
 
-  <section class="se se--paper" aria-label="What community brings">
+  <section class="se" aria-label="What community brings">
     <div class="se-wrap">
-      <ul class="se-join pg-community__moments" role="list" aria-label="New friendships, unexpected opportunities, different perspectives and experiences we would never have discovered alone.">
+      <div class="se-head"><h2>Life is richer when we <em>share&nbsp;it.</em></h2></div>
+      <ul class="se-join pg-community__moments" role="list" aria-label="New friendships, unexpected opportunities, different perspectives and shared experiences.">
         {moments.map((m) => (
           <li>
             <Picture src={m.photo} {...img} widths={[400, 600, 800]} sizes="(min-width: 1000px) 25vw, 100vw" alt={m.alt} style={`object-position:${m.pos}`} />
@@ -169,9 +142,9 @@ const hasEvents = published.length > 0; // link to the Events page only once it 
     <div class="se-wrap">
       <div class="se-head">
         <h2 id="rf-join">Free, open and <em>yours.</em></h2>
-        <p>Our community is built around people, not positions.</p>
+        <p>It costs nothing to join, and there is room for everyone.</p>
         <div class="se-btns">
-          <a class="se-btn se-btn--white" href="/get-involved?route=Join+the+SLN+Community#form">Become a member</a>
+          <a class="se-btn se-btn--white" href="/get-involved?route=Join+the+SLN+Community#form">Join our community</a>
           <a class="se-link" href="/branches">Find your branch</a>
         </div>
       </div>
@@ -194,15 +167,16 @@ const hasEvents = published.length > 0; // link to the Events page only once it 
 <style is:global>
   .pg-community .se-quote .pg-community__rest { font-size: 16px; line-height: 26px; font-weight: 400; margin-top: 14px; }
   .pg-community__ways, .pg-community__moments { grid-template-columns: repeat(4, 1fr); }
-  .pg-community__on { grid-template-columns: repeat(6, 1fr); }
-  .pg-community__on li { grid-column: span 2; }
-  .pg-community__on li:nth-child(-n+2) { grid-column: span 3; }
-  .pg-community__on .se-pan { grid-template-rows: none; align-content: start; }
+  .pg-community__year { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px 24px; }
+  .pg-community__year li { border-top: 3px solid var(--se-light); padding-top: 20px; }
+  .pg-community__year span { font-size: 28px; line-height: 36px; font-weight: 900; color: var(--se-light); }
+  .pg-community__year h3 { margin: 6px 0; font-size: 20px; line-height: 28px; font-weight: 800; color: #fff; }
+  .pg-community__year p { font-size: 16px; line-height: 26px; color: #dcdce1; }
+  .pg-community .se-duo__t p a { color: var(--se-blue); }
   .pg-community__moments p { margin: 0; font-weight: 800; color: var(--se-ink); }
   .pg-community .se-duo__m video { aspect-ratio: 4 / 5; }
   .pg-community__globe { aspect-ratio: 1; }
   @media (max-width: 1000px) {
-    .pg-community__ways, .pg-community__moments, .pg-community__on { grid-template-columns: 1fr; }
-    .pg-community__on li, .pg-community__on li:nth-child(-n+2) { grid-column: auto; }
+    .pg-community__ways, .pg-community__moments, .pg-community__year { grid-template-columns: 1fr; }
   }
 </style>

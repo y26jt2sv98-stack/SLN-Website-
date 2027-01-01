@@ -27,16 +27,16 @@ const nCountries = words[branchCountries.length] ?? String(branchCountries.lengt
 // Year by year. No strategy pages yet, so 'Read our [year] strategy' is not linked (Alex 2026-12-14).
 const years = [
   { y: 2026, h: `${nBranches} branches. ${cap(nCountries)} countries.`, p: 'All of it built by young people, in the year SLN began. This is where we start.' },
-  { y: 2027, h: 'Real responsibility, from day one.', p: 'Every branch with a real team, local leadership and work to show for it.' },
+  { y: 2027, h: 'Real responsibility, from day one.', p: 'Every branch with a real team, working on social issues where it is. Our whole community building Education For Everyone.' },
   { y: 2028, h: 'Growing with every project.', p: 'More branches, deeper partnerships and a growing community.' },
   { y: 2029, h: 'What one branch learns, every branch uses.', p: 'A network that shares what works, in more countries.' },
   { y: 2030, h: 'The next generation, already leading.', p: 'Four goals for the network we\u2019re building.' },
 ];
 const goals = [
-  { label: 'branches', p: `Every one run by young people, for their own community. We have ${words[branches.length] ?? branches.length} today.` },
+  { label: 'branches', p: `Every one run by young people, working on the social issues that matter there. We have ${words[branches.length] ?? branches.length} today.` },
   { label: 'countries', p: `Wide enough that what one branch learns helps another on the other side of the world. We\u2019re in ${nCountries} today.` },
   { label: 'active volunteers', p: 'Young people with real roles and real responsibility, doing the work in every branch.' },
-  { label: 'projects a year', p: 'Proposed and run by the young people in the network, all year round.' },
+  { label: 'projects a year', p: 'Young people working on social issues, all year round.' },
 ];
 ---
 <Base
@@ -51,7 +51,7 @@ const goals = [
 <Duo id="glance">
   <p class="se-num">Project 2030 at a glance</p>
   <h2 id="t-sum">Our plan to 2030, <em>on one page.</em></h2>
-  <p>Project 2030 is SLN&rsquo;s plan to build a youth-led network that lasts for generations to come: four goals, and how we&rsquo;ll reach them.</p>
+  <p>Project 2030 is SLN&rsquo;s plan to build a network of young people working on social issues that lasts for generations to come: four goals, and how we&rsquo;ll reach them.</p>
   <p>The goals are set for 2030, and the work is planned year by year. Each year&rsquo;s strategy will set out what SLN intends to do in that year, and it will be published here.</p>
   <div class="se-btns">
     <a class="se-btn" href="/get-involved?route=Join+or+start+a+branch#form">Establish a branch</a>
@@ -62,7 +62,7 @@ const goals = [
 
   <Duo id="education" flip ground="ink" src={eduLearn} alt="A student wearing headphones works on a laptop at a long wooden table in a library lined with books.">
     <h2>SLN27: Education For&nbsp;Everyone</h2>
-    <p>Education For Everyone is a free place to learn, from a child’s first lessons to degree level, planned by the Student Leadership Network for 2027.</p>
+    <p>Education For Everyone is our community’s project for 2027: a free place to learn, from a child’s first lessons to degree level.</p>
     <p>What you can learn should not depend on luck. Much good material is already free online, but it is spread across many sites and hard to turn into a complete course. The plan is one place with complete lessons, practice questions and exams, and an AI tutor to explain when you are stuck. When the platform is complete, we plan to offer it to government for public ownership, so that it belongs to the people who use it.</p>
 
   </Duo>

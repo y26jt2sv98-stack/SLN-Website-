@@ -18,9 +18,9 @@ const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.loc
 const fmt = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const kindTitle = (k: string) => eventKinds.find((x) => x.id === k)?.title ?? '';
 ---
-<Base title="Events | Student Leadership Network" description="What is on across the Student Leadership Network: branch events, flagship events, networking evenings, the global meeting and partner events.">
-  <PageOpener crumb="Events" title="Something always on." src={hall} alt="A full conference hall, seen from the back, facing a stage and screens." pos="50% 45%">
-    <p>Close to home and in other countries, online and in person. Take part as much or as little as you like.</p>
+<Base title="Events | Student Leadership Network" description="What is on across the Student Leadership Network: branch events, summits, networking evenings, the global meeting and partner events.">
+  <PageOpener crumb="Events" title="Events." src={hall} alt="A full conference hall, seen from the back, facing a stage and screens." pos="50% 45%">
+    <p>Socials, sessions and summits for our community, online and in person.</p>
     <div class="se-btns"><a class="se-btn" href="#whats-on">What’s on</a><a class="se-btn se-btn--line" href="/get-involved?route=Submit+an+event#form">Submit an event</a></div>
   </PageOpener>
 

@@ -17,27 +17,27 @@ const email = 'alexwreford.slnuk@gmail.com'; // the contact address published on
 
 // The three routes in (live Join page). `route` preselects the form's first question.
 const routes: { id: string; img: ImageMetadata; alt: string; pre: string; key: string; text: string; more: string; cta: string; route: string; ground: 'white' | 'paper'; flip: boolean; pos: string }[] = [
-  { id: 'young-people', img: youngImg, alt: 'A young man leading a session, speaking to a room of young people.', pre: 'I’m a', key: 'young leader', text: 'Join SLN Community, join a branch team or start something of your own.', more: 'You do not need experience or a title to begin. Start by becoming a member and meeting people. From there you can volunteer on a project near you, or help build the organisation itself as part of the central team.', cta: 'Start building', route: 'Build something', ground: 'white', flip: false, pos: '50% 30%' },
+  { id: 'young-people', img: youngImg, alt: 'A young man leading a session, speaking to a room of young people.', pre: 'I’m a', key: 'young person', text: 'Join a branch, join our community or start something of your own.', more: 'You do not need experience or a title to begin. In a branch, you work on a social issue with a team for three, six or twelve months. In our community, you get behind the one issue we take on each year. You can also help run SLN itself, as part of the central team.', cta: 'Get started', route: 'Work on a social issue', ground: 'white', flip: false, pos: '50% 30%' },
   { id: 'professionals', img: proImg, alt: 'A professional woman in conversation with a young man, taking notes.', pre: 'I’m a', key: 'professional', text: 'Mentor, advise or open a door for young people in SLN.', more: 'Share what you have learned and help young people go further. Tell us what you could offer, whether that is mentoring, advice or an introduction, and we will put you in touch with the branch or team it would help most.', cta: 'Back a young leader', route: 'Mentor or advise', ground: 'paper', flip: true, pos: '50% 30%' },
-  { id: 'organisations-route', img: orgImg, alt: 'A team meeting around a long table in an office.', pre: 'I’m an', key: 'organisation', text: 'Schools, universities, charities, businesses and public bodies can partner with SLN.', more: 'We work with partners on community projects, education, research, advocacy and technology. Each partnership starts from what both sides want to achieve and what each can bring, so that it creates real opportunities for young people.', cta: 'Partner with SLN', route: 'Partner with SLN', ground: 'white', flip: false, pos: '50% 30%' },
+  { id: 'organisations-route', img: orgImg, alt: 'A team meeting around a long table in an office.', pre: 'I’m an', key: 'organisation', text: 'If you’re working on a social issue, a team of young people can help.', more: 'We partner with charities, schools, universities, businesses and public bodies. Projects last three, six or twelve months. Each partnership starts from what both sides want to achieve and what each can bring, so that it creates real opportunities for young people.', cta: 'Partner with SLN', route: 'Partner with SLN', ground: 'white', flip: false, pos: '50% 30%' },
 ];
 // The form's first question (live Join page), plus joining the SLN team, which the Leadership page links here.
-const choices = ['Build something', 'Lead something', 'Join or start a branch', 'Join the SLN team', 'Mentor or advise', 'Partner with SLN', 'Join the SLN Community', 'Submit an event', 'Still working it out'];
+const choices = ['Work on a social issue', 'Join or start a branch', 'Join the SLN team', 'Mentor or advise', 'Partner with SLN', 'Join the SLN Community', 'Submit an event', 'Still working it out'];
 const ages = ['Under 16', '16–18', '19–24', '25+', 'Prefer not to say'];
 // Partnering with SLN (live Join page).
 const partnerships = [
-  { title: 'Projects', text: 'Work with a branch on a project in your community.' },
-  { title: 'Events', text: 'Co-host a flagship, panel or skill clinic, or offer a space.' },
+  { title: 'Projects', text: 'Work with a branch on a social issue in your community.' },
+  { title: 'Events', text: 'Co-host a summit, panel or skill clinic, or offer a space.' },
   { title: 'Expertise', text: 'Mentoring, advice and skills.' },
   { title: 'Resources', text: 'Funding, sponsorship or in-kind support that helps branches deliver.' },
   { title: 'Access', text: 'Open doors to communities, students and opportunities.' },
-  { title: 'Research', text: 'Support evidence and advocacy on young people’s leadership.' },
+  { title: 'Research', text: 'Support evidence and advocacy on young people and social issues.' },
 ];
 ---
 
 <Base
   title="Get involved | Student Leadership Network"
-  description="Join SLN as a young leader, back young people as a professional, or partner with SLN as an organisation. Pick your route, or just get in touch."
+  description="Work on social issues as a young person, back young people as a professional, or partner with SLN as an organisation. Pick your route, or just get in touch."
 >
 
   <div class="pg-get-involved">
@@ -99,8 +99,9 @@ const partnerships = [
           <label for="gf-place">Where you’re based <input id="gf-place" name="location" type="text" required autocomplete="address-level2" placeholder="City and country" /></label>
           <label for="gf-age">Age group <select id="gf-age" name="age" required><option value="">Select…</option>{ages.map((a) => <option>{a}</option>)}</select></label>
         </div>
-        <label for="gf-msg">What do you want to build, or how would you like to help? <textarea id="gf-msg" name="message" required rows="4" placeholder="A few sentences is plenty."></textarea></label>
-        <label class="pg-consent"><input type="checkbox" name="consent" value="yes" required /><span>I’m happy for SLN to contact me about getting involved. We’ll only use your details to reply to you.</span></label>
+        <label for="gf-msg">What would you like to do, or what do you need help with? <textarea id="gf-msg" name="message" required rows="4" placeholder="A few sentences is plenty."></textarea></label>
+        <label class="pg-consent"><input type="checkbox" name="consent" value="yes" required /><span>I’m happy for SLN to contact me about getting involved. We’ll only use your details to reply to you and, if you join our community, to email you about the summit and the yearly vote. The newsletter is separate.</span></label>
+        <label class="pg-consent"><input type="checkbox" id="gf-list" value="yes" /><span>Send me the SLN community newsletter. (Optional. You can stop it at any time.)</span></label>
         <div class="pg-send">
           <button class="se-btn se-btn--lg gi-submit" type="submit">Send it <span aria-hidden="true">→</span></button>
           <p class="pg-status" id="gf-status" role="status" aria-live="polite"></p>
@@ -128,8 +129,13 @@ const partnerships = [
   };
   // Route buttons and ?route= links preselect the form's first question.
   document.querySelectorAll('.gi-pick[data-route]').forEach((a) => a.addEventListener('click', () => pickRoute(a.dataset.route)));
+  // Joining the community is a short step: the message becomes optional when that route is picked.
+  const msg = document.getElementById('gf-msg');
+  const syncMsg = () => { const c = form?.querySelector('input[name="route"]:checked')?.value === 'Join the SLN Community'; msg.required = !c; msg.placeholder = c ? 'Optional. Tell us which social issues you care about.' : 'A few sentences is plenty.'; };
+  form?.addEventListener('change', syncMsg);
   const q = new URLSearchParams(location.search).get('route');
   if (q) pickRoute(q);
+  syncMsg();
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -141,7 +147,10 @@ const partnerships = [
     btn.disabled = true;
     status.textContent = 'Sending…';
     try {
-      const res = await fetch('/', { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      const data = new FormData(form);
+      // The Worker stores only the fields it knows, so the newsletter choice travels inside the message.
+      data.set('message', `${String(data.get('message') || '').trim() || '(no message)'}\n\nNewsletter: ${document.getElementById('gf-list').checked ? 'yes' : 'no'}`);
+      const res = await fetch('/', { method: 'POST', body: new URLSearchParams(data) });
       if (!res.ok) throw new Error(String(res.status));
       form.hidden = true;
       done.hidden = false;
