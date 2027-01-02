@@ -6,9 +6,10 @@ import { createHash } from 'node:crypto';
 
 const dist = new URL('../dist/', import.meta.url);
 let pages = 0, scripts = 0;
-for (const name of readdirSync(dist)) {
+// Every page, including those in folders (the Portfolio profiles). recursive needs Node 20.
+for (const name of readdirSync(dist, { recursive: true })) {
   if (!name.endsWith('.html')) continue;
-  const file = new URL(name, dist);
+  const file = new URL(name.split('\\').join('/'), dist);
   let html = readFileSync(file, 'utf8');
   if (html.includes('http-equiv="Content-Security-Policy"')) continue;
   const hashes = new Set();
@@ -31,6 +32,7 @@ for (const name of readdirSync(dist)) {
     "form-action 'self'",
     "base-uri 'none'",
     "object-src 'none'",
+    "frame-src 'none'",
     'upgrade-insecure-requests',
   ].join('; ');
   html = html.replace(/<meta charset="utf-8"\s*\/?>/i, (m) => `${m}<meta http-equiv="Content-Security-Policy" content="${csp}">`);

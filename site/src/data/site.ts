@@ -19,6 +19,7 @@ export const primaryNav = [
   { label: 'Community', href: '/community' },
   { label: 'Advocacy', href: '/advocacy' },
   { label: 'Project 2030', href: '/project-2030' },
+  { label: 'Portfolio', href: '/portfolio' }, // Alex, 2 Jan 2027: the ventures as their own section, before Leadership
   { label: 'Leadership', href: '/leadership' },
 ];
 export const getInvolved = { label: 'Get involved', href: '/get-involved' };

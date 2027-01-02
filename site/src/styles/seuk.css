@@ -605,3 +605,7 @@ details[open] > :not(summary) { animation: se-open var(--se-med) var(--se-ease);
 .pg-branches__projects img { aspect-ratio: 16 / 9; }
 .pg-branches__projects h3 { font-size: 22px; line-height: 30px; }
 @media (max-width: 1000px) { .se-join.pg-branches__projects { grid-template-columns: 1fr !important; } }
+
+/* Six pages in the menu since Portfolio was added (2 Jan 2027): labels stay on one line and the gaps close up on narrower screens. */
+.sh nav a { white-space: nowrap; }
+.sh nav ul { gap: clamp(18px, 2.6vw, 56px); }

@@ -1,0 +1,135 @@
+---
+// Portfolio (Alex, 2 Jan 2027): a showcase of what people in our community are building, nothing more.
+// The page opener (photo, title, one line, one button), then a flat row of pictures, three on screen, that you swipe through ("loose the 3d element just have them flat
+// swiping"). Each card is the venture's name in one shared design, with one line beneath, and opens its profile.
+// The row is an ordinary sideways scroller, so touch, trackpad and keyboard all work without script; the script
+// only adds the count, the progress bar, the two arrow buttons and dragging with a mouse. The next picture always
+// shows cut off at the right edge, so nobody misses that there are more (Alex: "needs to be more clearly scroll").
+import Base from '../layouts/Base.astro';
+import PageOpener from '../components/PageOpener.astro';
+import { ventures } from '../data/portfolio';
+
+// Unsplash, free licence (~/sln-promo/CREDITS.md). Not used on any other page.
+import deskImg from '../assets/photos/technology/desk-white.webp';
+
+// ONE DESIGN FOR EVERY CARD (Alex, 2 Jan 2027: "something consistent rather than a display of the website page",
+// "use their logos", "dont invent a new design"). Every card is the same and carries nothing we made up: a card in the
+// venture's own colour ("bring back colour") with its own logo in the middle. The name sits below the card, above the
+// description, in San Francisco ("move the name to the bio, below the visual, and use a different font"). OrgVisor's logo is its name
+// written out, so it stands alone.
+---
+<Base
+  title="Portfolio | Student Leadership Network"
+  description="What people in the Student Leadership Network community are building beyond SLN."
+>
+  <PageOpener crumb="Portfolio" title="Portfolio." src={deskImg} pos="50% 55%" alt="A laptop open on a white desk by a window, with a second screen behind it.">
+    <p>People in our community are building beyond SLN.</p>
+    <div class="se-btns">
+      <a class="se-btn" href="#ventures">See the work</a>
+    </div>
+  </PageOpener>
+
+  <section class="pr" id="ventures" aria-label="The portfolio">
+    <ul class="pr__row" role="list" tabindex="0" aria-label="Portfolio">
+      {ventures.map((v) => {
+        return (
+          <li>
+            <a href={`/portfolio/${v.slug}`} draggable="false">
+              <span class:list={['pr__card', v.card.bg.toLowerCase() === '#ffffff' && 'pr__card--line']} style={`--bg:${v.card.bg};--ink:${v.card.ink ?? '#fff'}`}>
+                <span class="pr__mid">
+                  <img class:list={[v.wide && 'pr__wide']} src={(v.card.logo ?? v.logo).src} alt="" draggable="false" />
+                </span>
+              </span>
+              <strong class="pr__name">{v.name}</strong>
+              <span class="pr__line">{v.text}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="pr__foot">
+      <p class="pr__count" aria-live="polite"><b>1 to 3</b> of {ventures.length}</p>
+      <div class="pr__bar" aria-hidden="true"><span></span></div>
+      <div class="pr__nav">
+        <button type="button" data-step="-1" aria-label="Previous"><span aria-hidden="true">←</span></button>
+        <button type="button" data-step="1" aria-label="Next"><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const row = document.querySelector<HTMLElement>('.pr__row')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.pr__nav button')];
+  const oneCard = () => {
+    const a = row.children[0] as HTMLElement, b = row.children[1] as HTMLElement;
+    return b.offsetLeft - a.offsetLeft;
+  };
+  const count = document.querySelector<HTMLElement>('.pr__count b')!;
+  const thumb = document.querySelector<HTMLElement>('.pr__bar span')!;
+  // Says which pictures are on screen ("4 to 6"), moves the bar along, and greys an arrow at each end.
+  const ends = () => {
+    buttons[0].disabled = row.scrollLeft < 4;
+    buttons[1].disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 4;
+    const box = row.getBoundingClientRect();
+    const whole = [...row.children].map((li, k) => [k, li.getBoundingClientRect()] as const).filter(([, r]) => r.left >= box.left - 2 && r.right <= box.right + 2).map(([k]) => k + 1);
+    if (whole.length) count.textContent = whole.length > 1 ? `${whole[0]} to ${whole[whole.length - 1]}` : String(whole[0]);
+    thumb.style.width = (row.clientWidth / row.scrollWidth) * 100 + '%';
+    thumb.style.left = (row.scrollLeft / row.scrollWidth) * 100 + '%';
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => row.scrollBy({ left: Number(b.dataset.step) * oneCard(), behavior: 'smooth' })));
+  row.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends();
+
+  // Dragging with a mouse (touch and trackpad already scroll the row themselves).
+  let down = false, x0 = 0, s0 = 0, moved = 0;
+  row.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button) return; down = true; x0 = e.clientX; s0 = row.scrollLeft; moved = 0; });
+  addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const dx = e.clientX - x0; moved = Math.max(moved, Math.abs(dx));
+    if (moved > 6) { row.classList.add('is-dragging'); row.scrollLeft = s0 - dx; }
+  });
+  const up = () => { if (!down) return; down = false; row.classList.remove('is-dragging'); };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  row.addEventListener('click', (e) => { if (moved > 6) { e.preventDefault(); moved = 0; } }, true);
+</script>
+
+<style is:global>
+  .pr { /* the same side margins as the rest of the site (.se-wrap) */ --edge: max(clamp(20px, 8.33vw, 120px), calc((100vw - 1440px) / 2 + 120px)); scroll-margin-top: 76px; padding: clamp(28px, 5vh, 56px) 0 clamp(40px, 7vh, 80px); background: #fff; text-align: left; }
+  /* Under the row: which pictures are on screen, a bar showing how far along you are, and the two arrows. */
+  .pr__foot { display: flex; align-items: center; gap: clamp(16px, 3vw, 36px); padding: 0 var(--edge); margin-top: clamp(16px, 3vh, 28px); }
+  .pr__count { margin: 0; flex: none; font-size: 16px; line-height: 24px; color: #55555c; white-space: nowrap; }
+  .pr__count b { font-weight: 800; color: var(--se-ink); }
+  .pr__bar { position: relative; flex: 1; height: 4px; border-radius: 2px; background: #e3e5ea; overflow: hidden; }
+  .pr__bar span { position: absolute; top: 0; bottom: 0; left: 0; width: 33%; border-radius: 2px; background: var(--se-blue); }
+  .pr__nav { display: flex; gap: 12px; flex: none; }
+  .pr__nav button { width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--se-blue); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .pr__nav button:hover:not(:disabled) { background: var(--se-ink); }
+  .pr__nav button:disabled { background: #e3e5ea; color: #9a9ca5; cursor: default; }
+
+  /* Three pictures on screen; the row scrolls sideways and stops on a picture. */
+  .pr__row { display: flex; gap: 24px; margin: 0; padding: 4px var(--edge) 12px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; -webkit-overflow-scrolling: touch; cursor: grab; }
+  .pr ul.pr__row[role='list'] { padding: 4px var(--edge) 12px; }   /* the site's list reset clears padding; this puts the side margins back */
+  .pr__row::-webkit-scrollbar { display: none; }
+  .pr__row.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .pr__row li { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; min-width: 0; }
+  .pr__row a { display: block; color: inherit; text-decoration: none; -webkit-user-drag: none; }
+  .pr__card { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg, #0a0a0a); container-type: inline-size; }
+  .pr__card--line { outline: 1px solid #dcdfe6; outline-offset: -1px; }
+  .pr__card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .pr__mid { position: relative; display: grid; justify-items: center; gap: 3.4cqw; width: 100%; }
+  .pr__mid img { width: 27cqw; height: 27cqw; object-fit: contain; pointer-events: none; transition: transform .25s ease; }
+  .pr__mid img.pr__wide { width: 62cqw; height: auto; }
+  .pr__row a:hover .pr__mid img { transform: scale(1.05); }
+  /* The name, below the card, in San Francisco (Alex: "use like san francisco font"): Apple's system typeface, which
+     Apple devices already have. Apple does not license it for the web, so other devices show Helvetica or Arial. */
+  .pr__name { display: block; margin-top: 16px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 24px; line-height: 30px; font-weight: 600; letter-spacing: -.015em; color: var(--se-ink); }
+  .pr__row a:hover .pr__name { color: var(--se-blue); }
+  .pr__line { display: block; margin-top: 6px; font-size: 16px; line-height: 24px; color: #55555c; }
+
+  @media (max-width: 999px) { .pr__row li { flex-basis: calc((100% - 24px) / 2); } }
+  @media (max-width: 639px) {
+    .pr__row { gap: 16px; }
+    .pr__row li { flex-basis: 84%; }
+    .pr__nav button { width: 48px; height: 48px; font-size: 21px; }
+  }
+</style>

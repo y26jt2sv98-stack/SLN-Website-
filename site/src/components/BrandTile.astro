@@ -1,0 +1,26 @@
+---
+// The Portfolio card (Alex, 2 Jan 2027): every venture is shown the same way, its logo on a card of its own colour with its name
+// at the foot in the site's typeface ("bring back colour", after an earlier black-and-white pass). Nothing else varies.
+// wide: a wordmark rather than a square mark (OrgVisor) is shown wider so its letters read.
+import type { Venture } from '../data/portfolio';
+interface Props { v: Venture; big?: boolean }
+const { v, big = false } = Astro.props;
+---
+<span class:list={['bt', big && 'bt--big', v.card.bg.toLowerCase() === '#ffffff' && 'bt--line']} style={`--bt-bg:${v.card.bg};--bt-fg:${v.card.ink ?? '#fff'}`}>
+  <img class:list={[v.wide && 'bt__wide']} src={(v.card.logo ?? v.logo).src} alt="" width={v.wide ? 576 : 160} height={v.wide ? 68 : 160} loading={big ? 'eager' : 'lazy'} />
+  <strong class:list={[v.wide && 'bt__hid']}>{v.name}</strong>
+</span>
+<style is:global>
+  .bt { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--bt-bg, #0a0a0a); color: var(--bt-fg, #fff); overflow: hidden; }
+  .bt img { display: block; width: 34%; height: auto; aspect-ratio: 1; object-fit: contain; }
+  .bt img.bt__wide { width: 68%; aspect-ratio: 576 / 68; }
+  .bt strong { position: absolute; left: 7%; bottom: 7%; font-size: 20px; line-height: 26px; font-weight: 800; letter-spacing: 0; }
+  .bt--big { aspect-ratio: auto; height: min(56vh, 540px); }
+  .bt--big img { width: min(24vh, 230px); height: min(24vh, 230px); }
+  .bt--big img.bt__wide { width: min(56%, 620px); height: auto; }
+  .bt--big strong { left: clamp(20px, 8.33vw, 120px); bottom: 40px; font-size: 54px; line-height: 62px; font-weight: 900; }
+  @media (max-width: 1000px) { .bt--big { height: 300px; } .bt--big img { width: 120px; height: 120px; } .bt--big img.bt__wide { width: 70%; height: auto; } .bt--big strong { font-size: 36px; line-height: 42px; bottom: 24px; } }
+  /* A wordmark already says the name (Alex: "dont need the double orgvisor"): keep the name for screen readers only. */
+  .bt strong.bt__hid { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .bt--line { outline: 1px solid #dcdfe6; outline-offset: -1px; }
+</style>
